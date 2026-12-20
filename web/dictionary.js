@@ -15,7 +15,7 @@ const scoreText=(z,q)=>z===q?0:z.startsWith(q)?2:z.includes(q)?4:99;
 function dMatches(Q,s={}){
  dIndex();let col=s.where||'',q=Q.a;
  return scan(D.rows.length,i=>{
-  let r=D.rows[i];if(s.dlang&&r[0]!==s.dlang||s.db&&r[5]!==s.db||s.zh&&!r[3])return 99;if(!Q.q)return 0;
+  let r=D.rows[i];if(s.heard&&!Object.hasOwn(voices.other,r[0]+'|'+r[1]))return 99;if(s.dlang&&r[0]!==s.dlang||s.db&&r[5]!==s.db||s.zh&&!r[3])return 99;if(!Q.q)return 0;
   let z=index.d[i],score=99;
   if(!col||col==='orig')score=Math.min(score,s.whole?(z[0]===q?0:99):scoreText(z[0],q));
   if(!col||col==='roman')score=Math.min(score,s.whole?(z[1].split(' / ').includes(q)?0:99):scoreText(z[1],q));
@@ -34,19 +34,19 @@ function entryLink(r){
 function dTable(ids,short=false){
  return table(short?['语言','词形','释义']:['语言','词形与转写','中文 / 英文义','来源'],ids.map(i=>{
   let r=D.rows[i],s=D.meta.sources[r[5]];
-  let a=[btn('ddetail',e(dName(r[0])),'plain',i),btn('ddetail',nat(r[1]),'titlebtn',i)+(r[2]?hint(raw(r[2])):''),e(clip(r[3],short?38:155))+(r[4]?'<div class="'+(r[3]?'hint':'')+'">'+e(clip(r[4],short?60:190))+'</div>':'')+(!short&&r[6]?minor(nat(clip(r[6],90))):'')];
+  let a=[btn('ddetail',e(dName(r[0])),'plain',i),btn('ddetail',nat(r[1]),'titlebtn',i)+fieldSound(r[0],r[1])+(r[2]?hint(raw(r[2])):''),e(clip(r[3],short?38:155))+(r[4]?'<div class="'+(r[3]?'hint':'')+'">'+e(clip(r[4],short?60:190))+'</div>':'')+(!short&&r[6]?minor(nat(clip(r[6],90))):'')];
   if(!short)a.push(btn('ddetail','查看词条','plain',i)+minor(e(s.name)));return a
  }),'stacky tblword');
 }
 function dView(Q){
  let ids=dMatches(Q,state),p=page(ids);
- let control=sel('dlang','语言',[['','全部 '+N(C.dlangs)+' 个标签'],...Object.keys(index.dlangs).sort((a,b)=>index.dlangs[b]-index.dlangs[a]).map(k=>[k,dName(k)+' · '+N(index.dlangs[k])])],state.dlang)+sel('db','来源',[['','全部 '+N(C.dsrc)+' 组'],...Object.entries(D.meta.sources).map(([k,s])=>[k,s.name])],state.db)+sel('where','字段',[['','词形与释义'],['orig','原词形'],['roman','拉丁转写'],['cn','中文义'],['en','英文义'],['pron','词性与附注']],state.where)+check('zh','有中文义',state.zh)+check('whole','只看整词',state.whole);
+ let control=sel('dlang','语言',[['','全部 '+N(C.dlangs)+' 个标签'],...Object.keys(index.dlangs).sort((a,b)=>index.dlangs[b]-index.dlangs[a]).map(k=>[k,dName(k)+' · '+N(index.dlangs[k])])],state.dlang)+sel('db','来源',[['','全部 '+N(C.dsrc)+' 组'],...Object.entries(D.meta.sources).map(([k,s])=>[k,s.name])],state.db)+sel('where','字段',[['','词形与释义'],['orig','原词形'],['roman','拉丁转写'],['cn','中文义'],['en','英文义'],['pron','词性与附注']],state.where)+check('zh','有中文义',state.zh)+check('whole','只看整词',state.whole)+check('heard','有真人录音',state.heard);
  fileOut('双语词典',['语言','原词','拉丁转写','中文义','英文义','词性和注释','来源','版本','来源网址','许可'],()=>mapped(ids,i=>{let r=D.rows[i],s=D.meta.sources[r[5]];return [dName(r[0]),...r.slice(1,5),r[6],s.name,s.version,s.entry_prefix?s.entry_prefix+encodeURIComponent(r[s.entry_field||1].replaceAll(' ','_'))+(s.entry_suffix||''):s.url,s.license]}));
- return pane(title('双语词典',N(p.n)+' 条 · 全库 '+N(C.heads)+' 个分语种词头',sectionActions(p.n),1)+panescope(control)+(p.n?dTable(p.ids)+p.ctrl:empty(Q))+foot('可从汉语、英文、原文或拉丁转写查找。藏文末尾的音节点可省略，EWTS 转写依照拼写，不能直接当作现代读音。释义、反向对译和同一义集里的词均按来源分别列出。'));
+ return pane(title('双语词典',N(p.n)+' 条 · 全库 '+N(C.heads)+' 个分语种词头',sectionActions(p.n),1)+panescope(control)+'<div class="recordnav">'+jump('dic','','浏览真人录音 · '+Object.keys(voices.other).length+' 个词头','plain',{heard:1})+btn('sourcesaudio','音源说明','plain')+'</div>'+(p.n?dTable(p.ids)+p.ctrl:empty(Q))+foot('可从汉语、英文、原文或拉丁转写查找。藏文末尾的音节点可省略，EWTS 转写依照拼写，不能直接当作现代读音。释义、反向对译和同一义集里的词均按来源分别列出。'));
 }
 async function dDetail(i){
  await init('dic');let r=D.rows[i],s=D.meta.sources[r[5]],k=r[5],gl=r[3]||r[4],keys=uniq(gl.split(/[；;•、，,。\/]/).map(x=>x.trim()).filter(x=>x&&x.length<20)).slice(0,12);
- let html='<div class="line"><h2 class="hword">'+nat(r[1])+'</h2>'+copyBtn(r[1])+'</div>'+kv('语种 / 标签',e(dName(r[0])+' · '+r[0]))+kv('转写',r[2]?raw(r[2]):'')+kv('中文义',e(r[3]))+kv('英文义',e(r[4]))+kv('词性与附注',r[6]?nat(r[6]):'')+kv('来源',btn('dsource',e(s.name),'plain',k)+'　'+entryLink(r))+kv('许可标注',url(s.license_url,s.license))+hint(e(s.changes||''))+
+ let html='<div class="line"><h2 class="hword">'+nat(r[1])+'</h2>'+(fieldSound(r[0],r[1],'听录音')||minor('暂无录音'))+copyBtn(r[1])+'</div>'+kv('语种 / 标签',e(dName(r[0])+' · '+r[0]))+kv('转写',r[2]?raw(r[2]):'')+kv('中文义',e(r[3]))+kv('英文义',e(r[4]))+kv('词性与附注',r[6]?nat(r[6]):'')+kv('来源',btn('dsource',e(s.name),'plain',k)+'　'+entryLink(r))+kv('许可标注',url(s.license_url,s.license))+hint(e(s.changes||''))+
  group('继续查找','<div class="chiprow">'+jump('dic',r[1],'相同词形','chip',{where:'orig',whole:1})+jump('cmp',r[1],'比较表反查','chip',{mode:'form'})+jump('dic','','该语种全部记录','chip',{dlang:r[0]})+'</div>')+(keys.length?group('按义检索全库','<div class="chiprow">'+keys.map(x=>jump('all',x,e(x))).join('')+'</div>'):'');
  return [dName(r[0])+' · 词条',html];
 }
@@ -78,7 +78,7 @@ function hzMatches(Q,s={}){
  return orderHead(ids,Q,i=>H[i][0])
 }
 function hzTable(ids){
- return table(['字头','普通话 / 多音提示','粤拼','部首 / 总笔画','英文释义','关联资料'],ids.map(i=>{let r=H[i],c=r[0];return [btn('hdetail',e(c),'char han',i)+minor(cp(c)),raw(uniq((r[1]+' '+r[12]).trim().split(/\s+/)).join(' ')||'—'),e(r[2]),e((radical(r)||'—')+'　'+(r[4]||'—')),e(clip(r[3],192)),(byO.has(c)?btn('ocdetail','拟音','mini',byO.get(c))+' ':'')+jump('mc',c,'中古','mini')+' '+btn('hdetail','详情','plain',i)]}),'stacky');
+ return table(['字头','普通话 / 多音提示','粤拼','部首 / 总笔画','英文释义','关联资料'],ids.map(i=>{let r=H[i],c=r[0];return [btn('hdetail',e(c),'char han',i)+minor(cp(c)),pyList(r[1]+' '+r[12],c),e(r[2]),e((radical(r)||'—')+'　'+(r[4]||'—')),e(clip(r[3],192)),(byO.has(c)?btn('ocdetail','拟音','mini',byO.get(c))+' ':'')+jump('mc',c,'中古','mini')+' '+btn('hdetail','详情','plain',i)]}),'stacky');
 }
 function hzView(Q){
  let ids=hzMatches(Q,state),p=page(ids,'字');
@@ -89,7 +89,7 @@ function hzView(Q){
 async function hDetail(i){
  await init('oc');let r=H[i],c=r[0],others=alt(c),oid=byO.get(c);
  let html='<div class="line"><span class="hword han">'+e(c)+'</span>'+copyBtn(c)+'</div>'+kv('Unicode',url('https://www.unicode.org/cgi-bin/GetUnihanData.pl?codepoint='+c.codePointAt(0).toString(16),cp(c)))+
- kv('相关字形',others.map(x=>qbtn(x)).join('　'))+kv('部首及总笔画',e((radical(r)||'—')+' · '+(r[4]||'—')+' 画'))+kv('部首余笔',e(r[5]))+kv('普通话',raw(r[1]||'—'))+kv('多音提示',r[12]?raw(r[12]):'')+kv('粤拼',e(r[2]))+kv('英文释义',e(r[3]))+kv('反切',e(r[6]))+kv('唐音字段',e(r[7]))+kv('越南语',e(r[8]))+kv('日语',e(r[9]))+kv('韩语',e(r[10]))+kv('大字典索引',e(r[11]))+
+ kv('相关字形',others.map(x=>qbtn(x)).join('　'))+kv('部首及总笔画',e((radical(r)||'—')+' · '+(r[4]||'—')+' 画'))+kv('部首余笔',e(r[5]))+kv('普通话',pyList(r[1],c))+kv('多音提示',r[12]?pyList(r[12],c):'')+kv('粤拼',e(r[2]))+kv('英文释义',e(r[3]))+kv('反切',e(r[6]))+kv('唐音字段',e(r[7]))+kv('越南语',e(r[8]))+kv('日语',e(r[9]))+kv('韩语',e(r[10]))+kv('大字典索引',e(r[11]))+
  (oid!=null?group('本字拟音',ocTable([oid])):'')+group('关联栏目',ocCross(c))+
  hint('相关字形来自繁简关系与异写索引，不能据此判定同一词或同一读法。读音未收录的字仍可按码位、笔画或部首查找。');
  return ['汉字 · '+c,html]
@@ -133,7 +133,7 @@ function wTitle(x){
 function wTable(ids,short=false){
  return table(['词目',PUBLIC?'拼音':'拼音或注音',PUBLIC?'辞书 / 英文义':'辞书 / 释义'],ids.map(x=>{
   let m=x<T.length,r=m?T[x]:W[x-T.length];
-  return [btn('wdetail',e(wTitle(x)),'titlebtn wordtitle',x),raw(m?r[1]:r[2])+(m&&!short?minor(e(r[2])):''),m?tag('國語辭典')+'　'+btn('wdetail','义项与例证 '+icon('next'),'plain',x):tag('CC-CEDICT','grey')+' '+e(clip(r[3],short?67:164))]
+  return [btn('wdetail',e(wTitle(x)),'titlebtn wordtitle',x),raw(m?r[1]:r[2])+modernSound(m?r[1]:r[2],wTitle(x))+(m&&!short?minor(e(r[2])):''),m?tag('國語辭典')+'　'+btn('wdetail','义项与例证 '+icon('next'),'plain',x):tag('CC-CEDICT','grey')+' '+e(clip(r[3],short?67:164))]
  }),'stacky tblword');
 }
 const textFields=['def','type','quote','example','link','synonyms','antonyms'];
@@ -171,11 +171,11 @@ async function wDetail(x){
  if(m){
   body=hint('教育部《重編國語辭典修訂本》· 民國 110 年 11 月第六版　'+url('https://dict.revised.moe.edu.tw/search.jsp?word='+encodeURIComponent(w),'在线查考'))+
   (r.radical?kv('部首 / 笔画',e(r.radical+'　'+r.stroke_count+' 畫　部首外 '+r.non_radical_stroke_count+' 畫')):'')+
-  r.heteronyms.map((h,j)=>group((r.heteronyms.length>1?j+1+'　':'')+e(h.pinyin||'')+'　'+e(h.bopomofo||''),h.definitions.map((d,k)=>
+  r.heteronyms.map((h,j)=>group((r.heteronyms.length>1?j+1+'　':'')+e(h.pinyin||'')+modernSound(h.pinyin,w)+'　'+e(h.bopomofo||''),h.definitions.map((d,k)=>
    '<div class="def">'+(d.type?tag(d.type)+' ':'')+'<b>'+(k+1)+'. </b>'+e(d.def)+seq(d.quote).map(v=>'<blockquote>'+e(v)+'</blockquote>').join('')+seq(d.example).map(v=>'<blockquote>'+e(v)+'</blockquote>').join('')+
    (d.link?hint(seq(d.link).map(v=>e(v)).join('　')):'')+(d.synonyms?kv('相似詞',e(d.synonyms)):'')+(d.antonyms?kv('相反詞',e(d.antonyms)):'')+'</div>').join(''))).join('')+hint('原条按字段排版，文字保留原貌。'+url('https://creativecommons.org/licenses/by-nd/3.0/tw/','CC BY-ND 3.0 TW'));
  }else{
-  body=kv('繁体 / 简体',e(r[0]+' / '+r[1]))+kv('拼音',raw(r[2]))+group('英文义',r[3].split('/').map((t,j)=>'<div class="def"><b>'+(j+1)+'. </b>'+e(t)+'</div>').join(''))+hint(url('https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb='+encodeURIComponent(r[0]),'CC-CEDICT 社区')+'　'+url('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'));
+  body=kv('繁体 / 简体',e(r[0]+' / '+r[1]))+kv('拼音',raw(r[2])+modernSound(r[2],r[0]))+group('英文义',r[3].split('/').map((t,j)=>'<div class="def"><b>'+(j+1)+'. </b>'+e(t)+'</div>').join(''))+hint(url('https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb='+encodeURIComponent(r[0]),'CC-CEDICT 社区')+'　'+url('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0'));
  }
  return [wTitle(x),body+group('继续查找','<div class="chiprow">'+jump('all',w,'查全库')+jump('dic',w,'双语对译')+jump('oc',w,'逐字拟音')+jump('mc',w,'逐字中古音','chip',{what:'head'})+copyBtn(w)+'</div>')];
 }

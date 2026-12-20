@@ -7,7 +7,7 @@ function makeFilters(){
  const opt=document.createElement('details'),id=filterId();
  opt.className='mobileFilter';
  const lbl=document.createElement('summary');
- let names={oc:'限定来源、精确匹配',mc:'选择韵书和检索字段',cmp:'选择词表和样本',dic:'选择语言、词典和字段',hz:'部首、笔画与读音',word:'辞书、拼音或释义全文',bud:'译经团队和字段',tg:'字形、释义和拟音',root:'构拟层次和主题'};
+ let names={time:'分期与材料',evidence:'证据筛选',oc:'限定来源、精确匹配',mc:'选择韵书和检索字段',cmp:'选择词表和样本',dic:'选择语言、词典和字段',hz:'部首、笔画与读音',word:'辞书、拼音或释义全文',bud:'译经团队和字段',tg:'字形、释义和拟音',root:'构拟层次和主题'};
  let more=[];
  box.querySelectorAll('select').forEach(x=>{
   if(x.selectedIndex>0||state.view==='matrix'&&x.dataset.field==='src')more.push(x.options[x.selectedIndex].textContent.split(' · ')[0])

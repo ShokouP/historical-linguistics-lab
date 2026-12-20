@@ -54,7 +54,7 @@ function bView(Q){
 async function bDetail(i){
  await init('bud');let r=B[i];
  return [translator(r[0])+' · '+r[6],r.map((v,j)=>v?kv(bfields[j],j===0?e(translator(v)+' · '+v):j===6?e(v):raw(v)):'').join('')+
- group('逐字查音','<div class="chiprow">'+uniq([...r[6]].filter(isHan)).map(c=>qbtn(c)).join('')+'</div>')+hint('犍陀罗语 IPA 为试拟。原表行号 '+(+i+2)+'。')+infoBtn('bud')]
+ (r[6]==='阿迦貳吒'?studyGo('case','','查看三个位置的异文','btn'):'')+group('逐字查音','<div class="chiprow">'+uniq([...r[6]].filter(isHan)).map(c=>qbtn(c)).join('')+'</div>')+hint('犍陀罗语 IPA 为试拟。原表行号 '+(+i+2)+'。')+infoBtn('bud')]
 }
 let G;
 const tgNames=['西夏字','码位','书目编号','部件序号.总笔画','中文维基原义','英文维基原义','李范文','Miyake 2019','克恰诺夫','索夫罗诺夫','西田龙雄','数值','英文义辅助中译','中文修订号','字典索引','文献定位','部件结构','汉语检索词（索引）','日文维基原义','日文修订号'];

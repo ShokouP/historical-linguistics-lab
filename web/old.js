@@ -55,7 +55,7 @@ function rcell(r,j,compact=false){
  let flags=O.flag[r[0]]||[];
  return r[j].map((v,k)=>{let f=flags.filter(x=>x[0]===j&&x[1]===k).map(x=>x[2]).join('；');
  let note=(state.t==='oc'||state.t==='all')&&(!state.kind||state.kind==='sound')&&(!state.column||+state.column===j)&&state.q&&!isHan(state.q)&&hitOC(v,state.q,!!state.exact)?' found':'';
- return '<div class="reading'+note+'">'+raw(v)+(f?'<span class="warn" title="'+e(f)+'">注</span>':'')+'</div>'}).join('')||none
+ return '<div class="reading'+note+'">'+raw(v)+oldSound(j,v,f)+(f?'<span class="warn" title="'+e(f)+'">注</span>':'')+'</div>'}).join('')||none
 }
 function displayPy(c,Q,kind){
  let b=H[byH.get(c)];if(!b)return '';let all=uniq((b[1]+' '+b[12]).trim().split(/\s+/).filter(Boolean));
@@ -80,7 +80,7 @@ function ocView(Q){
  let controls=sel('kind','检索范围',[['','自动识别'],['char','字头 / 逐字'],['sound','拟音片段'],['py','现代拼音'],...(PUBLIC?[]:[['gloss','白沙英文义'],['bsoc','白沙作者表拟音']])],state.kind)+sel('column','限定来源',[['',PUBLIC?'上古与后汉':'全部 12 栏'],...allcol.map(i=>[i,oldnames[i]+' · '+N(C.columns[i-1])])],state.column)+(PUBLIC?check('pair','仅看两期均收',state.pair):check('four','仅看四家齐全',state.four))+check('exact','精确字头或音形（区分大小写）',state.exact);
  let withcols=PUBLIC?'':'<div class="checks">'+toggle('cols','','常用四家',cols.join()==='1,2,3,4')+toggle('cols',allcol.join(),'全部 12 栏',cols.length===12)+toggle('cols','3,7,8','许氏各表',cols.join()==='3,7,8')+toggle('cols','5,6,4','李方桂与白氏两版',cols.join()==='5,6,4')+details('自选列 · '+cols.length,'<div class="checks checkset">'+allcol.map(i=>'<label><input type="checkbox" data-col="'+i+'"'+(cols.includes(i)?' checked':'')+'>'+e(oldnames[i])+'</label>').join('')+'</div>',!!state.open)+'</div>';
  let context={...state};fileOut('历代拟音',['原字头','现代拼音提示','其他命中项',...cols.map(i=>oldnames[i]),'标注'],()=>mapped(ids,i=>{let r=O.a[i];return [r[0],displayPy(r[0],Q,context.kind),ocExtras(r,cols,Q,context).map(x=>x.join(' ')).join(' / '),...cols.map(j=>r[j].join(' / ')),(O.flag[r[0]]||[]).filter(f=>cols.includes(f[0])).map(f=>oldnames[f[0]]+' '+(f[1]+1)+' '+f[2]).join(' | ')]}));
- return pane(title('上古与后汉拟音',N(p.n)+' 个字头 · 全表 '+N(C.old),sectionActions(p.n),1)+panescope(controls)+
+ return pane(timeLinks(Q.q,'old')+title('上古与后汉拟音',N(p.n)+' 个字头 · 全表 '+N(C.old),sectionActions(p.n),1)+panescope(controls)+
  (withcols?'<div class="bar options">'+withcols+'</div>':'')+(state.kind==='bsoc'?'<div class="note">显示作者表原拟音与补注。精确模式按原栏首个拟式查找，旁边的白沙简表可能与作者表有别。</div>':'')+missing(Q,ids,i=>O.a[i][0])+
  (p.n?ocTable(p.ids,cols)+p.ctrl:empty(Q))+foot(PUBLIC?'点字头核对许思莱两表的原行号。精确查拟音可省去星号，英文字母区分大小写。横线表示本栏未收。各栏的多读按原表顺序排列，同一行中的读法不一定对应同一词义。':'点字头看全部资料、原书索引与标注。拟音默认检索 12 栏，白沙作者表的补充读法可切换字段另查。精确查音形时可省星号和末尾的 ❓，字母大小写有别。横线只表示本栏未收。各栏多读按原表次序排列，横向同一行未必对应同一词义。')+
  (cols.length>4?foot('表格可横向滚动。后汉音与上古音分期不同，许氏混编、许氏原表和斯氏两栏之间有重复材料。'):''));
@@ -91,11 +91,11 @@ function sagBox(rows){
 async function oldDetail(i){
  await init('oc');let [L,S]=await Promise.all([load('line'),load('oldsource')]),r=O.a[i],c=r[0],flags=O.flag[c]||[],lines=L[c]||[];
  let rows=allcol.filter(j=>r[j].length).map(j=>[e(oldnames[j]),r[j].map((v,k)=>{let f=flags.filter(x=>x[0]===j&&x[1]===k).map(x=>x[2]).join('；');
- return '<div class="entry">'+raw(v)+' '+btn('copy',icon('copy'),'plain',v,'复制拟音')+(f?'<div class="hint rust">'+e(f)+'</div>':'')+
+ return '<div class="entry">'+raw(v)+oldSound(j,v,f)+' '+btn('copy',icon('copy'),'plain',v,'复制拟音')+(f?'<div class="hint rust">'+e(f)+'</div>':'')+
  minor('原表行 '+lines.filter(x=>x[0]===j&&x[1]===k).map(x=>x[2]).join('、'))+'</div>'}).join(''),url(S[j].url,S[j].file)+minor(e(S[j].version))]);
  let au=indices(byAuth,c),sa=indices(bySag,c);
- let html=ocCross(c)+group('各栏读法与原文件位置',table(['来源','拟音与行号','转录版本'],rows));
- if(au.length)html+=group('白一平、沙加尔作者表 · '+au.length+' 条',hint('作者表保留词义、补注与改拟。上方的简表另据 RIME 转录。')+au.map(i=>{let a=O.auth[i];return '<div class="sourcebox"><b>'+e(a[1]||c)+'</b>　'+raw(a[4])+'　'+e(a[5])+kv('中古音',raw(a[2]+' '+a[3]))+kv('书目索引',e('GSR '+a[6]+'　《汉语大字典》'+a[7]))+kv('作者表',url('https://sites.lsa.umich.edu/ocbaxtersagart/','2015-10-13 表')+' 第 '+(i+2)+' 行　'+e(a[10]))+'</div>'}).join(''));
+ let html=ocCross(c)+timeLinks(c)+group('各栏读法与原文件位置',table(['来源','拟音与行号','转录版本'],rows));
+ if(au.length)html+=group('白一平、沙加尔作者表 · '+au.length+' 条',hint('作者表保留词义、补注与改拟。上方的简表另据 RIME 转录。')+au.map(i=>{let a=O.auth[i];return '<div class="sourcebox"><b>'+e(a[1]||c)+'</b>　'+raw(a[4])+oldSound(4,a[4])+'　'+e(a[5])+kv('中古音',raw(a[2]+' '+a[3]))+kv('书目索引',e('GSR '+a[6]+'　《汉语大字典》'+a[7]))+kv('作者表',url('https://sites.lsa.umich.edu/ocbaxtersagart/','2015-10-13 表')+' 第 '+(i+2)+' 行　'+e(a[10]))+'</div>'}).join(''));
  if(sa.length)html+=group('250 词表里的上古形式',sagBox(sa.map(i=>O.sag[i])));
  html+=group('核查提示',hint('字形相同也可能分属几个词。形式前的星号表示拟测，方括号、圆括号和字母的含义须查各家说明。')+infoBtn('oc'));
  return ['拟音详查 · '+c,html]
@@ -145,7 +145,7 @@ function mcSpelling(r){
 function mcTable(ids,short=false){
  let headers=['字头','韵书与小韵','反切 / 直音','音韵地位','转写'];if(!short)headers.push('原注摘录');
  return table(headers,ids.map(i=>{let r=M.g[i],sy=mcSpelling(r);
- let a=[btn('mcdetail',e(r[7]),'char han',i,'释义与同小韵字'),jump('mc',r[7],mcNames[r[0]]+' #'+e(r[1]),'plain',{group:r[0]+':'+r[1]})+minor('韵目 '+e(r[3])),r[5]?jump('mc',fqText(r),e(fqText(r)),'plain',{what:'fq'}):e(r[6]),jump('mc',r[4],e(r[4]),'plain',{what:'place'}),sy?raw(sy)+minor(r[0]?'切韵拼音':'PHONO-ML'):none];if(!short)a.push('<div class="extract">'+e(clip(r[9],42)||'—')+'</div>'+btn('mcdetail','查看详情','plain',i));return a
+ let a=[btn('mcdetail',e(r[7]),'char han',i,'释义与同小韵字')+demonstration('m2',middleSets.rows[i][2],'中古 · 潘悟云'),jump('mc',r[7],mcNames[r[0]]+' #'+e(r[1]),'plain',{group:r[0]+':'+r[1]})+minor('韵目 '+e(r[3])),r[5]?jump('mc',fqText(r),e(fqText(r)),'plain',{what:'fq'}):e(r[6]),jump('mc',r[4],e(r[4]),'plain',{what:'place'}),sy?raw(sy)+minor(r[0]?'切韵拼音':'PHONO-ML'):none];if(!short)a.push('<div class="extract">'+e(clip(r[9],42)||'—')+'</div>'+btn('mcdetail','查看详情','plain',i));return a
  }),'stacky mc');
 }
 function mcView(Q){
@@ -161,15 +161,15 @@ function mcView(Q){
   listTable=table(h,p.ids.map(i=>{let r=M[m][i];return [qbtn(r[0]),...r.slice(1).map(v=>raw(v))]})); fileOut(m==='m'?'中古转写':'韵镜',h,()=>mapped(ids,i=>M[m][i]));
  }
  let gr=state.group&&ids.length?M.g[ids[0]]:null;
- return pane(title(gr?'同小韵 · '+mcNames[gr[0]]+' '+e(gr[7])+' #'+e(gr[1]):m==='m'?'PHONO-ML 中古转写':m==='y'?'韵镜 · 古逸丛书本':m==='y2'?'韵镜 · 嘉吉本（未完）':'中古韵书',N(p.n)+' 条',sectionActions(p.n),1)+panescope(scope)+
+ return pane(timeLinks(Q.q,'mid')+title(gr?'同小韵 · '+mcNames[gr[0]]+' '+e(gr[7])+' #'+e(gr[1]):m==='m'?'PHONO-ML 中古转写':m==='y'?'韵镜 · 古逸丛书本':m==='y2'?'韵镜 · 嘉吉本（未完）':'中古韵书',N(p.n)+' 条',sectionActions(p.n),1)+panescope(scope)+
  (gr?'<div class="note">'+jump('mc',state.q,'← 返回字头检索','plain')+'　小韵首字和次序按所选韵书排列。</div>':'')+
  (p.n?listTable+p.ctrl:empty(Q))+foot('点字头看原文，点小韵号看同音小组，点反切或音韵地位可反查。王三为王仁昫《刊谬补缺切韵》第三种本。两部韵书的编号独立。')+
  foot('《广韵》按字头、反切、声母及声调匹配 PHONO-ML，仅连入唯一结果。两表编号独立。王三取原数据切韵拼音。两种转写按各自规则读。'));
 }
 async function mcDetail(i){
- await init('mc');let r=M.g[i],c=r[7],g=r[0]+':'+r[1],sib=indices(byGroup,g),ml=indices(byML,c),y=indices(byY,c);
+ await init('time');let r=M.g[i],c=r[7],g=r[0]+':'+r[1],sib=indices(byGroup,g),ml=indices(byML,c),y=indices(byY,c);
  let html='<div class="chiprow">'+qbtn(c)+jump('oc',c,'对照上古音')+jump('mc',c,'全部中古读音')+jump('mc',c,'同小韵 '+N(sib.length)+' 字次','chip',{group:g})+'</div>'+
- group('原表记录',kv('书名与编号',e(mcNames[r[0]]+' · 小韵 '+r[1]+' · 序号 '+r[2]))+kv('韵目',jump('mc',r[3],e(r[3]),'plain',{what:'rh'}))+kv('音韵地位',jump('mc',r[4],e(r[4]),'plain',{what:'place'}))+kv('反切 / 直音',e(fqText(r)),true)+kv('转写',raw(mcSpelling(r)||'—'))+kv('字头说明',e(r[8]))+kv('释义',e(r[9]),true)+kv('释义参照',e(r[10]))+(r[0]?kv('底本位置',e('第 '+r[13]+' 页，第 '+r[14]+' 行，第 '+r[15]+' 字'))+kv('铃木编号',e(r[11]+' / '+r[12])):''));
+ group('中古音值示意 · 潘悟云',raw(middleSets.rows[i][2])+demonstration('m2',middleSets.rows[i][2],'中古 · 潘悟云')+eraGo('mid',c,'对照七栏','plain'))+group('原表记录',kv('书名与编号',e(mcNames[r[0]]+' · 小韵 '+r[1]+' · 序号 '+r[2]))+kv('韵目',jump('mc',r[3],e(r[3]),'plain',{what:'rh'}))+kv('音韵地位',jump('mc',r[4],e(r[4]),'plain',{what:'place'}))+kv('反切 / 直音',e(fqText(r)),true)+kv('转写',raw(mcSpelling(r)||'—'))+kv('字头说明',e(r[8]))+kv('释义',e(r[9]),true)+kv('释义参照',e(r[10]))+(r[0]?kv('底本位置',e('第 '+r[13]+' 页，第 '+r[14]+' 行，第 '+r[15]+' 字'))+kv('铃木编号',e(r[11]+' / '+r[12])):''));
  let ids=r[0]?[]:indices(byFQ,r[1]);
  if(r[0]&&M.wf[r[1]]!=null){
   let v=M.wfs[M.wf[r[1]]];

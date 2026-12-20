@@ -69,7 +69,9 @@ const prepared={};
 function init(k){if(!prepared[k])prepared[k]=initialize(k).catch(x=>{delete prepared[k];throw x});return prepared[k]}
 async function initialize(k){
  await (A?null:load('aliases').then(x=>{A=x}));
- if(k==='hz'){
+ if(k==='time'){await timeInit()}
+ else if(k==='evidence'){await evidenceInit()}
+ else if(k==='hz'){
   H=await load('chars');byH=new Map(H.map((r,i)=>[r[0],i]));
  }else if(k==='oc'){
   await init('hz');O=await load('old');byO=new Map(O.a.map((r,i)=>[r[0],i]));byAuth=mmap(O.auth,r=>r[0]);bySag=mmap(O.sag,r=>r[2]);O.sag.forEach((r,i)=>{if(r[2].includes('='))for(let c of r[2].split('=')){if(!bySag.has(c))bySag.set(c,[]);bySag.get(c).push(i)}});
@@ -112,9 +114,9 @@ function cut(s){let a={};for(let [k,v]of new URLSearchParams(s))if(/^[a-zA-Z]{1,
  return {...a,t:Object.hasOwn(tabs,a.t)?a.t:'all',q:(a.q||'').trim().slice(0,200),p:Math.max(1,Math.trunc(+a.p)||1)}}
 function serialize(s){let t=new URLSearchParams();for(let k of Object.keys(s).sort())if(s[k]&&!(k==='p'&&s[k]==1))t.set(k,s[k]);return t.toString()}
 function notice(msg){clearTimeout(notification);let el=$('toast');($('drawer').open?$('drawer'):document.body).append(el);el.textContent=msg;el.hidden=false;notification=setTimeout(()=>{el.hidden=true},2400)}
-function close(){modalID++;hist=[];if($('drawer').open)$('drawer').close()}
+function close(){stopAudio();modalID++;hist=[];if($('drawer').open)$('drawer').close()}
 function modal(name,html,push=true){
- let d=$('drawer');if(d.open&&push)hist.push([$('drawerTitle').textContent,$('detail').innerHTML,d.scrollTop]);
+ stopAudio();let d=$('drawer');if(d.open&&push)hist.push([$('drawerTitle').textContent,$('detail').innerHTML,d.scrollTop]);
  $('drawerTitle').textContent=name;$('detail').innerHTML=html;$('dback').hidden=!hist.length;
  if(!d.open)d.showModal();d.scrollTop=0;$('dclose').focus({preventScroll:true});
 }

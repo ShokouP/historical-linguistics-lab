@@ -10,14 +10,14 @@ function hero(Q,hits){
  let large=h?'<div class="huge han">'+e(c)+'</div>':'';
  let hd=h?e(c)+'　'+raw(pinyin(c)||cp(c))+(h[2]?'<span class="minor">　粤拼 '+e(h[2])+'</span>':''):Q.q?nat(clip(Q.q,25)):'浏览全部资料';
  let brief=h?[radical(h)?radical(h)+'部':'',h[4]?h[4]+' 画':'',cp(c),clip(h[3],65)].filter(Boolean).map(x=>e(x)).join('　'):Q.q?'在 '+hits+' 类资料中找到相关记录。下方先列命中样例，进入各栏可展开、筛选和导出。':'从资料类型进入，或在搜索框输入一个词。';
- let extra=h?btn('hdetail','字形与读音 '+icon('next'),'plain',byH.get(c)):'';
+ let extra=h?modernSound(pinyin(c),c,'听今音')+btn('hdetail','字形与读音 '+icon('next'),'plain',byH.get(c)):'';
  let rel=h?alt(c).filter(x=>x!==c).slice(0,8):[];
  return pane(large+'<div class="leadinfo"><div class="eyebrow">'+(h?'单字检索':'全库检索')+'</div><h1>'+hd+'</h1><p>'+brief+'</p>'+
  (rel.length?'<div class="il" style="margin-top:6px">'+hint('相关字形')+rel.map(x=>qbtn(x,'chip')).join('')+'</div>':'')+(extra?'<div class="il" style="margin-top:7px">'+extra+'</div>':'')+'</div><div class="actions">'+favButton()+'</div>','lead')
 }
 function browseAll(){
  let ct=counts();
- return pane(title('资料目录','按栏目浏览全部收录内容',infoBtn('all'),1)+'<div class="catalog">'+Object.keys(tabs).filter(k=>k!=='all').map(k=>jump(k,'','<div><h2>'+e(tabs[k])+'</h2><div class="nums">'+N(ct[k][0])+' '+ct[k][1]+'</div>'+hint(desc[k])+'</div>'+icon('next'),'catlink')).join('')+'</div>'+foot('各库按各自统计单位计数。一次调查、一个词条或一个汉字可能在几个库里重复出现。'))
+ return pane(title('分期拟音与证据核对','按材料浏览',btn('sourcesaudio','音源与许可','plain'))+timeLinks('')+'<div class="evTools">'+studyGo('endings','','韵尾与声调')+studyGo('gloss','','东汉声训')+studyGo('trans','','汉代音译')+studyGo('case','','貳的异文')+jump('dic','','真人录音','chip',{heard:1})+'</div>')+pane(title('资料目录','按栏目浏览全部收录内容',infoBtn('all'),1)+'<div class="catalog">'+Object.keys(tabs).filter(k=>k!=='all').map(k=>jump(k,'','<div><h2>'+e(tabs[k])+'</h2><div class="nums">'+N(ct[k][0])+' '+ct[k][1]+'</div>'+hint(desc[k])+'</div>'+icon('next'),'catlink')).join('')+'</div>'+foot('各库按各自统计单位计数。一次调查、一个词条或一个汉字可能在几个库里重复出现。'))
 }
 function rightSide(Q,m){
  let ct=counts(),keys=Object.keys(tabs).filter(k=>k!=='all');
@@ -37,7 +37,7 @@ function overview(Q){
   cmp:{n:cmp.ids.length,label:'跨语对照',note:N(cmp.ids.length)+' 个义项 · '+N(cmp.nrows)+' 条词形',v:()=>{
    if(primary){
     let p=X.P[first],ls=sampleFew(first,cmp.idx(first),5);
-    return '<div class="matchline"><div>'+tag('教材 #'+(first+1))+'　<b>'+e(p[5])+'</b> · '+e(p[2])+'</div><div class="il">'+jump('cmp',labelP(first),'本表 '+F[first].length+' 条','plain',{ci:first,focus:1})+(p[3]?jump('cmp',labelP(first),'同编号跨表','plain',{cid:p[3],focus:1}):'')+'</div></div>'+cmpRows(ls.map(j=>[first,j]),true)+foot('沙加尔等 250 词表 · 编号是这份词表的分析，点击“详情”可查看出处与原注。');
+    return '<div class="matchline"><div>'+tag('教材 #'+(first+1))+'　<b>'+e(p[5])+'</b> · '+e(p[2])+'</div><div class="il">'+jump('cmp',labelP(first),'本表 '+F[first].length+' 条','plain',{ci:first,focus:1})+(p[3]?jump('cmp',labelP(first),'同编号跨表','plain',{cid:p[3],focus:1}):'')+'</div></div>'+relatedVoices(Q)+cmpRows(ls.map(j=>[first,j]),true)+foot('沙加尔等 250 词表 · 编号是这份词表的分析，点击“详情”可查看出处与原注。');
    }
    return cmp.ids.slice(0,2).map(i=>cmpCard(i,cmp,true)).join('')
   }},
@@ -65,7 +65,7 @@ function overview(Q){
   return 0;
  };
  keys.sort((a,b)=>priority(a)-priority(b));
- let html=hero(Q,keys.length);
+ let html=hero(Q,keys.length)+sonicPreview(Q);
  if(!keys.length&&PUBLIC)html+=pane(empty(Q,'试试单字、未加声调的拼音、原文或英文义。'));
  else if(!keys.length)html+=pane(empty(Q,'试试单字、未加声调的拼音、原文或英语。也可在汉语辞典查释义与例证全文。')+'<div class="note">'+jump('word',Q.q,'查辞典释义和引文','btn',{field:'full'})+'</div>');
  else html+=keys.map(k=>{

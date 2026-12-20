@@ -20,7 +20,7 @@ function conceptRank(Q,i,what=''){
 const isGroup=(pi,r)=>!!r[5]&&(X.P[pi][0]!==0||r[5]!=='0');
 function compareResults(Q,s={},brief=false){
  if(!s.ci&&!s.cid&&(!s.mode||s.mode==='sense')&&/[,，、;；]/.test(Q.q)&&Q.q.split(/[,，、;；]/).filter(x=>x.trim()).length>1)return multiCompare(Q,s);
- 
+
  let only=s.mode||'',byValue=!only||only==='form'||only==='char',src=s.src??'',include=s.ci===undefined&&!s.cid,where=s.lang?fold(s.lang).split(/[,，、;；|]+/).map(w=>w.trim()).filter(Boolean):[];
  let filterLang=where.length||s.lid!==undefined,filterRow=!!s.mark||!!s.cog||filterLang;
  let allowed=filterLang?index.L.map((n,i)=>s.lid!==undefined?i===+s.lid:where.some(w=>n.includes(w))):null;
@@ -106,6 +106,20 @@ function fCsv(i,j){
  let r=F[i][j],p=X.P[i],s=X.S[p[0]],l=X.L[r[0]];
  return [s.name,s.version,p[1],labelP(i),p[6],p[2],p[3],p[4],l[6],l[2],l[1],l[3],l[4],r[1],r[2]||r[1],r[3],r[5],p[0]===0?(r[8]?'true':'false'):'',r[6],r[7],r[4]]
 }
+function relatedVoices(Q){
+ if(!D||!Q.q||!voices||!Q.hanOnly&&!Q.p)return '';
+ if(!index.spoken)index.spoken=D.rows.filter(r=>Object.hasOwn(voices.other,r[0]+'|'+r[1]));
+ let rows=[],seen=new Set();
+ for(const r of index.spoken){
+  const id=r[0]+'|'+r[1];
+  if(seen.has(id)||![r[3],r[4]].some(v=>v.split(/[；;•，,、/]/).some(part=>fold(part)===Q.a)))continue;
+  seen.add(id);
+  rows.push(fieldSound(r[0],r[1],dName(r[0])+' · '+r[1]));
+  if(rows.length>=4)break
+ }
+ if(!rows.length)return '';
+ return '<div class="relatedVoices">'+hint('双语词典里义项相同的真人录音。录音者与下表的调查样本可能不同。')+'<div class="chiprow">'+rows.join('')+jump('dic',Q.q,'查录音词条','plain',{heard:1})+'</div></div>'
+}
 function cmpView(Q){
  if(state.view==='matrix')return matrixView(Q);
  if(state.view==='course')return courseView();
@@ -124,7 +138,7 @@ function cmpView(Q){
  if(state.cog)detail+='<div class="note">当前表内分组 '+em(state.cog)+'　'+btn('set','解除限定','plain','cog=')+'</div>';
  let count=N(ids.length)+' 个来源内义项 · '+N(res.nrows)+' 条词形';
  fileOut('跨语对照',fHeaders,function*(){for(let i of ids)for(let j of res.idx(i))yield fCsv(i,j)});
- return pane(title('跨语对照',count,sectionActions(p.n),1)+panescope(opts)+
+ return pane(title('跨语对照',count,sectionActions(p.n),1)+panescope(opts)+relatedVoices(Q)+
  '<div class="bar options"><div class="tabs">'+row+'</div>'+btn('samples','浏览 '+C.samples+' 个样本','plain')+'</div>'+detail+
  '<div class="noproof">分组编号只在各自词表和分析方法内有效。义项相同可以用来找材料，同源关系还要检验成组的语音对应。</div>'+
  (p.n?(asRows?cmpRows(p.ids):p.ids.map(i=>cmpCard(i,res)).join(''))+p.ctrl:empty(Q,'可换用近义词、英文词义，或检查样本和词表筛选。若想查日常词语，可转到双语词典。'))+

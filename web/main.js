@@ -1,7 +1,7 @@
 let tstart=performance.now();
 function nav(){
  let t=state.t,tip=sample[t]||sample.all;
- $('tabs').innerHTML=Object.entries(tabs).map(([k,v])=>btn('tab',v,t===k?'on':'',k,'',t===k?' aria-current="page"':'')).join('');
+ $('tabs').innerHTML=[['all',tabs.all],['time',tabs.time],['evidence',tabs.evidence],...Object.entries(tabs).slice(1)].map(([k,v])=>btn('tab',v,t===k?'on':'',k,'',t===k?' aria-current="page"':'')).join('');
  let x=$('tabs').querySelector('.on');if(x){let n=$('tabs');if(x.offsetLeft-n.scrollLeft<0||x.offsetLeft+x.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=x.offsetLeft-n.clientWidth*.35}
  $('tips').innerHTML='<span>试着查</span>'+tip.map((w,i)=>jump(t,w,e(w),i>5?'omit':'')).join('')+jump(t,'','浏览全部','')+btn('keyboard','音标输入','keyact','','',' aria-controls="tipkeys" aria-expanded="'+(!$('tipkeys').hidden)+'"')+
  '<span class="push">离线可用　·　按 / 聚焦搜索</span>';
@@ -22,11 +22,11 @@ async function render(next,move=true,record='push',from=''){
  let busy=$('out');busy.setAttribute('aria-busy','true');
  let ms=setTimeout(()=>{if(ticket===id)busy.innerHTML=pane(waitbox())},190);
  try{
-  let needs=[t];if(t==='cmp'||t==='all')needs.push('forms');if(t==='hz'||t==='cmp')needs.push('oc');
-  await Promise.all(needs.map(init));
+  let needs=[t];if(t==='all'||t==='mc')needs.push('time');if(t==='cmp')needs.push('dic');if(t==='cmp'||t==='all')needs.push('forms');if(t==='hz'||t==='cmp')needs.push('oc');
+  await Promise.all([audioInit(),...needs.map(init)]);
   if(id!==ticket)return;
   let Q=ask(q);
-  let view={all:overview,oc:ocView,mc:mcView,cmp:cmpView,dic:dView,hz:hzView,word:wordsView,root:rootView,bud:bView,tg:tgView}[t];
+  let view={time:timeView,evidence:evidenceView,all:overview,oc:ocView,mc:mcView,cmp:cmpView,dic:dView,hz:hzView,word:wordsView,root:rootView,bud:bView,tg:tgView}[t];
   let html=await view(Q,id);if(id!==ticket)return;
   busy.innerHTML=html;busy.setAttribute('aria-busy','false');
   document.title=(q?q+' · ':'')+tabs[t]+' | 汉藏语言对照大全';
@@ -37,6 +37,7 @@ async function render(next,move=true,record='push',from=''){
 }
 function set(k,v,from=''){
  let s={...state,[k]:v,p:1};
+ if(k==='pick'&&!s.q)delete s.status;
  if(k==='view'){for(let z of ['focus','ci','cid','cog','lid'])delete s[z];if(v==='matrix'){if(!s.src)s.src=String(index.firstSrc||0);s.mode=['form','char'].includes(s.mode)||index.formMode?'form':'sense';for(let z of ['mark','lang'])delete s[z]}}
  if(k==='src'){for(let z of ['ci','cog','lid','picks'])delete s[z];if(!s.cid)delete s.focus}
  if(k==='mode'&&s.view!=='matrix'){for(let z of ['ci','cid','focus','cog','lid'])delete s[z]}
@@ -47,7 +48,7 @@ function set(k,v,from=''){
 }
 function search(store='push'){
  if(composition)return;let q=$('q').value.trim();if(q===state.q&&store!=='push')return;
- let s=state.view==='course'&&q?{t:'cmp',q,p:1}:{...state,q,p:1};
+ let s=state.t==='evidence'&&state.topic==='case'?{t:'evidence',topic:'endings',q,p:1}:state.view==='course'&&q?{t:'cmp',q,p:1}:{...state,q,p:1};
  if(q!==state.q)for(let k of ['ci','cid','group','focus','cog'])delete s[k];
  render(s,true,store)
 }
@@ -58,7 +59,7 @@ function pageTo(v){
 async function showDetail(fn,v){
  let id=++modalID;try{let [name,html]=await fn(v);if(id===modalID)modal(name,html)}catch(err){if(id===modalID)reportError(err,true)}
 }
-const popups={ocdetail:oldDetail,mcdetail:mcDetail,rootdetail:rootDetail,bdetail:bDetail,tgdetail:tgDetail,hdetail:hDetail,wdetail:wDetail,ddetail:dDetail,sample:sampleDetail,form:formDetail,csource:cmpSourceDetail,dsource:dicSourceDetail,sources:help};
+const popups={erasources:openEraDetails,sourcesaudio:audioSources,ocdetail:oldDetail,mcdetail:mcDetail,rootdetail:rootDetail,bdetail:bDetail,tgdetail:tgDetail,hdetail:hDetail,wdetail:wDetail,ddetail:dDetail,sample:sampleDetail,form:formDetail,csource:cmpSourceDetail,dsource:dicSourceDetail,sources:help};
 async function action(d,v,el){
  if(Object.hasOwn(popups,d)){await showDetail(popups[d],v);return}
  switch(d){
@@ -66,7 +67,7 @@ async function action(d,v,el){
   case 'key':virtualKey(v,false);break;
   case 'erase':virtualKey('',true);break;
   case 'go':render(cut(v));break;
-  case 'tab':render({t:v,q:$('q').value.trim()});break;
+  case 'tab':render({t:v,q:v==='evidence'?'':$('q').value.trim()});break;
   case 'page':pageTo(v);break;
   case 'close':close();break;
   case 'back':back();break;
@@ -103,6 +104,7 @@ $('q').addEventListener('compositionstart',()=>{composition=true;clearTimeout(de
 $('q').addEventListener('compositionend',()=>{composition=false;requestInput()});
 document.addEventListener('keydown',ev=>{
  if(ev.isComposing||ev.keyCode===229)return;
+ if(ev.key==='Escape'&&!$('listening').hidden){ev.preventDefault();stopAudio();return}
  if($('drawer').open)return;
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='k'||ev.key==='/'&&!ev.target.closest('input,select,textarea')){ev.preventDefault();$('q').focus();$('q').select()}
  if(ev.target.id==='jumpTo'&&ev.key==='Enter'){ev.preventDefault();pageTo('pick')}

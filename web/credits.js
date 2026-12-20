@@ -18,6 +18,7 @@ const explain=[
 async function help(k){
  let [ss,lic,fonts]=await Promise.all([load('oldsource'),load('licenses'),load('fontnote'),init('cmp'),init('dic'),C.tg?init('tg'):null]);
  let top='<div class="ref"><div class="noproof">'+(PUBLIC?'公开版的词表、词典与文字资料可离线检索。带 ↗ 的外部文献需要联网。转载资料时，请按各库的许可保留来源、原作者、版本与改动说明。':'本文件供个人离线研习。检索不联网，标有 ↗ 的链接由你主动打开。各库有各自的版权与许可，未确认可公开再分发的资料请勿随整包发布。')+'</div>';
+ top+='<div class="evTools">'+btn('sourcesaudio','点读与录音许可','btn')+btn('erasources','历代拟音来源','btn')+studyGo('case','','音译校勘')+'</div>';
  let usage=group('从一个字开始',para('输入汉字、词义、拼音、拟音或原文，按回车检索。清空搜索框可浏览所选栏目的全部数据。按 / 或 Ctrl+K 返回搜索框，按 Esc 关闭详情。')+
  '<div class="chiprow">'+jump('oc','東冬','逐字查“東冬”')+jump('mc','德红切','按反切查字')+jump('cmp','水','对读五个样本','chip',{src:0,view:'matrix'})+jump('dic','ཆུ','藏文反查')+jump('cmp','大年三十','原字反查','chip',{mode:'char'})+jump('hz','U+6771','按码位查字')+jump('word','中国','查词头')+(C.tg?jump('tg','L2008-3058','西夏字典号'):'')+'</div>'+
  para('繁简、异写和别称只扩展入口。发、發、髮等相关字形分别显示。拼音可用 shuǐ、shui3 或 shui，ü 可写作 v。方括号、点号、星号和声调符号可以直接输入，也可以打开搜索框下的“音标输入”面板。')+

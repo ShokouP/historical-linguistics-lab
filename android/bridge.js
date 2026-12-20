@@ -35,7 +35,7 @@ function applyImported(){
  let d;try{d=JSON.parse(mobile.importText)}catch{}
  mobile.importText=null;
  if(!d||d.app!=='汉藏语言对照大全'||!Array.isArray(d.items))return notice('收藏备份格式不正确');
- let items=d.items.filter(x=>typeof x==='string'&&x.length<1800).map(x=>serialize(cut(x)));
+ let items=savedSearches(d.items).map(x=>serialize(cut(x)));
  let count=favorites.length;favorites=uniq(favorites.concat(items));
  try{localStorage.setItem(lsname,JSON.stringify(favorites))}catch{permanent=false}
  favCount();if($('drawer').open)openSaved(true);else openSaved();
@@ -84,6 +84,7 @@ async function exportNow(){
 }
 async function copyText(s){if(s)nativeSend('copy',String(s))}
 window.atlasBack=function(){
+ if($('listening')&&!$('listening').hidden){stopAudio();return true}
  if($('drawer').open){if(hist.length)back();else close();return true}
  if(!$('tipkeys').hidden){showKeys();return true}
  if(mobile.saving){notice('正在写入文件，请等待保存完成');return true}

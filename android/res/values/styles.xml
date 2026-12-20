@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">汉藏语言对照大全</string>
-    <string name="launcher_name">汉藏语系</string>
+    <string name="app_name">汉藏语言对照大全·公开</string>
+    <string name="launcher_name">汉藏·公开</string>
     <string name="tab_oc">历代拟音</string>
     <string name="tab_cmp">跨语对照</string>
     <string name="tab_dic">双语词典</string>
