@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">汉藏语言对照大全</string>
+    <string name="launcher_name">汉藏语系</string>
+    <string name="tab_oc">历代拟音</string>
+    <string name="tab_cmp">跨语对照</string>
+    <string name="tab_dic">双语词典</string>
+    <string name="tab_fav">我的收藏</string>
+    <color name="ink">#123341</color>
+    <color name="paper">#F7F6F0</color>
+    <color name="jade">#09695F</color>
+    <style name="Atlas" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:colorAccent">@color/jade</item>
+        <item name="android:colorPrimary">@color/ink</item>
+        <item name="android:colorPrimaryDark">@color/ink</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

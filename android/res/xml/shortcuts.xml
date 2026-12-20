@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="oc" android:enabled="true" android:shortcutShortLabel="@string/tab_oc" android:icon="@mipmap/ic_launcher">
+        <intent android:action="org.hanzang.atlas.OPEN_OC" android:targetPackage="org.hanzang.atlas" android:targetClass="org.hanzang.atlas.AtlasActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="cmp" android:enabled="true" android:shortcutShortLabel="@string/tab_cmp" android:icon="@mipmap/ic_launcher">
+        <intent android:action="org.hanzang.atlas.OPEN_CMP" android:targetPackage="org.hanzang.atlas" android:targetClass="org.hanzang.atlas.AtlasActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="dic" android:enabled="true" android:shortcutShortLabel="@string/tab_dic" android:icon="@mipmap/ic_launcher">
+        <intent android:action="org.hanzang.atlas.OPEN_DIC" android:targetPackage="org.hanzang.atlas" android:targetClass="org.hanzang.atlas.AtlasActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="fav" android:enabled="true" android:shortcutShortLabel="@string/tab_fav" android:icon="@mipmap/ic_launcher">
+        <intent android:action="org.hanzang.atlas.OPEN_FAV" android:targetPackage="org.hanzang.atlas" android:targetClass="org.hanzang.atlas.AtlasActivity" />
+    </shortcut>
+</shortcuts>
