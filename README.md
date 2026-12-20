@@ -11,7 +11,7 @@ Android 8.0 以上，建议使用较新的系统 WebView。电脑端将 HTML 保
 ## 1.1.5 更新
 
 - [文献上古音](research/pboc/)收录 Nulll (PBOC / Philology-Based Old Chinese) 的 [26.11.21 版](https://github.com/Qwert-ly/xtext/releases/tag/26.11.21)，共 11,353 条记录，涉及 10,045 个字形。查“行”可分读四条字义，再点谐声域查看同域字。
-- [汉末佛典译音校记](research/han/indic.md)保留 409 条底表。检索“识无边处”或 TG427，可以对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。20 条记录调整主栏，20 条补充对照，55 条待考。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.5/HanZang-indic-1.1.5.csv)可离线筛选。
+- [汉末佛典译音校记](research/han/indic.md)保留 409 条底表。检索“识无边处”或 TG427，可以对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。20 条记录校订梵语或巴利语，26 条以文献定位为主，21 条补充对照，56 条待考。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.5/HanZang-indic-1.1.5.csv)可离线筛选。
 - 1.1.5 沿用 1.1.0 的全部点读与读音索引。14,594 段拟音仍由 [ShokouTTS v0.5.0](https://github.com/ShokouP/ShokouTTSv0.5/tree/v0.5.0) 预制。PBOC 新条目用于查证与比较，未配新音。
 
 ## 五个入口

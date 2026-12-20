@@ -68,9 +68,9 @@ function bMatches(Q,s={}){
   let r=B[i],m=budInfo(i),loc=budFor(i);
   if(s.tr&&s.tr!==r[0])return 99;
   if(s.bflag==='any'&&!m||s.bflag==='original'&&m||s.bflag==='sa'&&!m?.changes[2]||
-     s.bflag==='pi'&&!m?.changes[3]||s.bflag==='diff'&&!m?.variant||
+     s.bflag==='pi'&&!m?.changes[3]||s.bflag==='loc'&&!m?.changes[1]||s.bflag==='diff'&&!m?.variant||
      s.bflag==='check'&&!['absent','near','elsewhere'].includes(loc[0])||
-     ['待考','对照','校订'].includes(s.bflag)&&m?.level!==s.bflag)return 99;
+     ['待考','对照','校订','定位'].includes(s.bflag)&&m?.level!==s.bflag)return 99;
   if(!Q.q)return 0;
   if(s.bf==='note')return score(budMemo[i],Q.a);
   if(s.bf)return Math.min(score(fold(r[+s.bf]),Q.a),score(fold(budBase[i][+s.bf]),Q.a),
@@ -94,10 +94,10 @@ function budReport(i){
 function bView(Q){
  let ids=bMatches(Q,state),p=page(ids);
  fileOut('佛典译音',[...bfields,'原表行号','校记类别','校记索引','原表位置','原表梵语','原表巴利语','经本对照字串','校读定位','校记','字面匹配','检索参考位置','资料链接'],()=>mapped(ids,budReport));
- const filter=sel('bflag','校勘',[['','全部记录'],['any','有校记'],['校订','主栏校订'],['sa','梵语校订'],['pi','巴利语校订'],['对照','异写与对照'],['待考','待考'],['diff','另有经本文字'],['check','原引位置未直接命中'],['original','未加校记']],state.bflag);
+ const filter=sel('bflag','校勘',[['','全部记录'],['any','有校记'],['校订','梵巴主栏校订'],['loc','位置显示有调整'],['定位','定位校记'],['sa','梵语校订'],['pi','巴利语校订'],['对照','异写与对照'],['待考','待考'],['diff','另有经本文字'],['check','原引位置未直接命中'],['original','未加校记']],state.bflag);
  return pane(title('汉末佛典译音',N(p.n)+' 条',sectionActions(p.n),1)+panescope(sel('tr','译经团队',[['','全部'],...Object.entries(trnames)],state.tr)+sel('bf','字段',[['','全字段'],...bfields.map((f,i)=>[i,f]).slice(1),['note','校记全文']],state.bf)+filter)+
- details('本版校记 · '+Object.keys(budEd.rows).length+' 条',para('原表 409 条。20 条调整了主栏，其中 15 条涉及梵语，9 条涉及巴利语，4 条兼有两者。20 条作对照，55 条有待复核。两种写法均可检索。未加校记的条目没有逐条获得外证。')+
- para('用 CBETA 固定版本查汉译字串。327 条在至少一处所引行或栏命中，15 条在同栏另行或同经别处命中，43 条未找到同字串，24 条未自动比较。经本读法、译音表异写与校者推定分列。')+
+ details('本版校记 · '+Object.keys(budEd.rows).length+' 条',para('底表 409 条。按校记主类分为梵巴校订 20 条、文献定位 26 条、对照 21 条、待考 56 条。梵语校读 15 条，巴利语校读 9 条，4 条兼有两者。跨类别共 29 条调整位置显示，包含整理倒数行号。两种写法均可检索。未加校记的条目没有逐条获得外证。')+
+ para('以下计数按底表原引统计。用 CBETA 固定版本查汉译字串。327 条在至少一处所引行或栏命中，15 条在同栏另行或同经别处命中，43 条未找到同字串，24 条未自动比较。经本读法、译音表异写与校者推定分列。')+
  '<div class="chiprow">'+jump('bud','','梵语校订','chip',{bflag:'sa'})+jump('bud','','待考条目','chip',{bflag:'待考'})+jump('bud','识无边处','识无边处')+jump('bud','阿波摩那','无量光天')+'</div>')+
  (p.n?bTable(p.ids)+p.ctrl:empty(Q))+foot('据 '+url(budEd.source,'Julien Baley · 汉末佛典译音表')+'。点击汉译字形查原表及校记。三种印度语言提供平行对照，译经底本的语言仍须另证。'))
 }
@@ -109,7 +109,7 @@ function budNote(i){
 }
 function budLocator(i){
  let a=budFor(i),hit=budLine(a),where=hit?url('https://cbetaonline.dila.edu.tw/zh/'+hit,hit):'';
- return hint('原表第 '+(+i+2)+' 行　·　'+e(locText[a[0]])+(where?'　'+where:'')+'　'+url(budEd.source,'原表'))+
+ return hint('原表第 '+(+i+2)+' 行　·　原引'+e(locText[a[0]])+(where?'　'+where:'')+'　'+url(budEd.source,'原表'))+
  hint('匹配只核字面。若有多个定位，取其中一处最相符者。未命中可能来自异体字、断行或不同版本。')
 }
 async function bDetail(i){

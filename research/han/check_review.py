@@ -18,7 +18,9 @@ def verify(target=None,xml=None):
     assert all(len(row)==17 for row in b)
     assert Counter(t[0]for t in loc['rows'])==dict(line=166,column=161,near=7,elsewhere=8,absent=43,unparsed=12,complex=9,blank=3)
     m=notes['rows']
-    assert Counter(t['level']for t in m.values())=={'校订':20,'对照':20,'待考':55}
+    assert Counter(t['level']for t in m.values())=={'校订':20,'定位':26,'对照':21,'待考':56}
+    assert {int(i)for i,t in m.items() if '1'in t['changes']}=={5,17,21,30,32,34,40,62,64,70,72,137,158,159,171,186,273,279,283,290,302,309,313,323,345,347,362,363,396}
+    assert sum(len(t.get('checks',[])) for t in m.values())==46
     assert {int(i)for i,t in m.items() if '2'in t['changes']}=={3,58,93,118,149,150,153,180,255,262,288,290,357,359,360}
     assert {int(i)for i,t in m.items() if '3'in t['changes']}=={109,123,153,174,300,357,358,359,360}
     assert all(re.fullmatch(r'https://[^\\\s]+',u)for n,u in notes['refs'].values())
@@ -36,7 +38,16 @@ def verify(target=None,xml=None):
         q=r[:]
         if t:
             assert [r[0],r[1],r[6]]==t['key'] and all(j in notes['refs']for j in t['refs'])
-            assert bool(t['changes'])==(t['level']=='校订')
+            assert bool(set(t['changes'])&{'2','3'})==(t['level']=='校订')
+            for ref in t.get('checks',[]):
+                vol,at=ref.split('.')
+                assert any(notes['refs'][slug][1].endswith('/'+vol+'_p'+at)for slug in t['refs'])
+                if xml:
+                    group=checked[vol]
+                    labels=list(group)
+                    idx=labels.index(at)
+                    text=''.join(group[k] for k in labels[idx:idx+3])
+                    assert 0<=text.find(t['variant']or r[6])<len(group[at]),(i,ref,r[6])
             for k,(a,z)in t['changes'].items():
                 assert k in {'1','2','3'}and r[int(k)]==a and a!=z and z
                 q[int(k)]=z
@@ -52,9 +63,11 @@ def verify(target=None,xml=None):
     assert fresh[357][2]=='apramāṇābha' and all(fresh[j-2][2]=='apramāṇaśubha'for j in (357,358,360))
     assert fresh[178][2]=="naivasaṃ (jñānāsaṃjñāyatanopaga)"
     assert fresh[357][3]=="appamāṇābha" and all(fresh[j-2][3]=="appamāṇasubha" for j in (357,358,360))
-    assert all(t.get("aliases",{}).keys() <= {"2","3"} for t in m.values())
+    assert all(t.get("aliases",{}).keys() <= {"1","2","3"} for t in m.values())
     assert all(r[4:]==v[4:]for r,v in zip(b,fresh))
-    assert sum(a!=b0 for a,b0 in zip(b,fresh))==20
+    assert sum(a!=b0 for a,b0 in zip(b,fresh))==48
+    for i,ref in [(34,'T101.496b13f'),(279,'T224.470a27'),(313,'T224.426a24'),(347,'T224.426c21')]:
+        assert fresh[i-2][1].split(';')[0]==ref
     if target:
         how={'line':'引行命中','column':'引栏命中','near':'同栏另行','elsewhere':'同经他处','absent':'同字串未命中','blank':'缺定位','complex':'异写或括注另核','unparsed':'未作行栏匹配'}
         with target.open('w',encoding='utf-8-sig',newline='')as f:
@@ -67,7 +80,7 @@ def verify(target=None,xml=None):
             check=list(csv.reader(f))
         assert len(check)==410 and all(len(z)==20 for z in check)
         assert check[2][4:6]==['vijñānānantyāyatana','vijñānāntyāyatana']
-    print('OK | 409 rows, 95 notes, 20 revised entries, 15 Sanskrit, 9 Pali, 4 shared. All 409 Gāndhārī fields kept.')
+    print('OK | 409 rows, 123 notes, 29 location changes, 20 revised Indic entries, 15 Sanskrit, 9 Pali, 4 shared. All 409 Gāndhārī fields kept.')
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Assertions required')
     p=argparse.ArgumentParser()
