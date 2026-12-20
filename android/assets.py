@@ -28,7 +28,8 @@ for match in chunks:
  assert k not in checks
  write('data/'+k+'.gz',data);checks[k]=hashlib.sha256(data).hexdigest()
 assert {'old','late','histidx','guide','midperiod','humidx','gloss','research','trans','creditsrec'}<=checks.keys()
-assert len(checks)==(192 if cnt.get('pair') else 420)
+assert {'pboc','indic'} <= checks.keys()
+assert len(checks)==(194 if cnt.get('pair') else 422)
 if cnt.get('pair'):
  assert not any(re.fullmatch('z[0-9]{3}',k) or k.startswith('moe') for k in checks)
  assert json.loads(gzip.decompress((out/'data/histidx.gz').read_bytes()))['count']==14594
@@ -44,7 +45,7 @@ write('fflate.js',fflate)
 top=source[:source.index('<style>')]
 body=source[source.index('</head>'):source.index('<style>',source.index('</head>'))]
 top=re.sub('(<meta http-equiv="Content-Security-Policy" content=")[^"]+(">)',r"""\1default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'\2""",top)
-body=body.replace('汉藏语系导论　/　比较资料集　·　2026.12','汉藏语言对照大全　·　安卓离线版 1.1.0')
+body=body.replace('汉藏语系导论　/　比较资料集　·　2026.12','汉藏语言对照大全　·　安卓离线版 1.1.5')
 body=body.replace('正在打开本地索引…','正在打开本地词表…')
 mark=load('icons/mark.svg').strip()
 logo=body.index('<svg ',body.index('<button id="home"'))
@@ -71,7 +72,7 @@ js=js.replace('本机浏览器，可另存 JSON 备份。','本机应用内，�
 js=js.replace("离线可用　·　按 / 聚焦搜索","离线可用").replace("'+(yes?'已收藏':'收藏检索')","'+(yes?'已收藏':'收藏检索')")
 js=js.replace('收藏保存在当前浏览器，建议导出备份。','收藏保存在本机应用内。卸载前请导出备份。').replace('浏览器禁止保存','当前无法保存')
 js=js.replace('本文件用浏览器内置','本应用优先用系统网页组件内置')
-js=js.replace("let top='<div class=\"ref\"><div class=\"noproof\">", """let top='<div class="ref"><div class="line" style="margin-bottom:12px"><b>汉藏语言对照大全</b>'+tag('安卓离线版 1.1.0')+'</div><div class="noproof">""")
+js=js.replace("let top='<div class=\"ref\"><div class=\"noproof\">", """let top='<div class="ref"><div class="line" style="margin-bottom:12px"><b>汉藏语言对照大全</b>'+tag('安卓离线版 1.1.5')+'</div><div class="noproof">""")
 js=js.replace('按 / 聚焦搜索','轻触搜索框开始')
 # Ranges avoid requiring a current Unicode property table on older Android System WebView versions.
 han=r'\u3400-\u4DBF\u4E00-\u9FFF\u{20000}-\u{2EE5F}\u{30000}-\u{3347F}'

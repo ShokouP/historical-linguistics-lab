@@ -17,6 +17,8 @@ def assets(base,rec,extra=None):
         if p.stem in ('humidx','creditsrec','histidx','research','late','eras','trans','gloss','midperiod','guide'):continue
         if re.fullmatch('(?:[hvz][0-9]{3}|intro_[a-z]+)',p.stem):continue
         out[p.stem]=p
+    out['pboc']=WEB/'data/pboc.gz'
+    out['indic']=gz(json.loads(read(ROOT/'research/han/indic-review.json')))
     out['research']=gz(check.compute(base))
     for name,f in [('late','late/late'),('midperiod','late/midperiod'),('eras','data'),('trans','transcriptions'),('gloss','glosses')]:
         out[name]=gz(json.loads(read(ROOT/'periods'/(f+'.json'))))
@@ -39,9 +41,10 @@ def build(output,base=None,counts=None,extra=None):
     if base is None:base=WEB/'data'
     if counts is None:counts=json.loads(read(base/'counts.json'))
     if not extra:assert counts['pair'] and counts['old']==7662 and counts['roots']==counts['bs']==counts['moe']==0
+    counts=dict(counts,pboc=11353)
     files=assets(base,ROOT/'recordings',extra)
     html=read(WEB/'page.html')
-    code='\n'.join(read(WEB/(part+'.js')) for part in 'base old compare lesson dictionary other overview credits keys sound time evidence main'.split())
+    code='\n'.join(read(WEB/(part+'.js')) for part in 'base old pboc compare lesson dictionary other overview credits keys sound time evidence main'.split())
     css='\n'.join(read(WEB/(part+'.css')) for part in 'ui polish study'.split())
     license_text=read(WEB/'vendor/pako.lic')
     replacements={'CSS':css,'FONTS':read(WEB/'fonts.css'),'COUNTS':compact(counts),'ZLIB':'/*! '+license_text+' */\n'+read(WEB/'vendor/pako.js'),'APP':code}

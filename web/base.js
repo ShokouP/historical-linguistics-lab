@@ -32,14 +32,14 @@ function load(k){
  }
  return cache.get(k);
 }
-const tabs={all:'全库总览',oc:'历代拟音',mc:'中古韵书',cmp:'跨语对照',dic:'双语词典',root:'词根索引',hz:'汉字检索',word:'汉语辞典',bud:'佛典译音'};
+const tabs={all:'全库总览',oc:'历代拟音',pboc:'文献上古音',mc:'中古韵书',cmp:'跨语对照',dic:'双语词典',root:'词根索引',hz:'汉字检索',word:'汉语辞典',bud:'佛典译音'};
 if(PUBLIC)delete tabs.root;
 if(C.tg)tabs.tg='西夏字';
 const sizes={tg:32,oc:25,mc:26,cmp:40,dic:32,root:35,hz:45,word:36,bud:24};
 const selected=['王力系','郑张尚芳','许思莱 OCM','白一平・沙加尔','李方桂','白一平 1992','许氏后汉音','许氏混编','周法高','金理新','斯氏晚期','斯氏诗韵'];
 const oldnames=['','王力系','郑张尚芳','许思莱 OCM（最简上古音）','白一平、沙加尔','李方桂','白一平 1992 系','许思莱后汉音','RIME 许氏混编','周法高','金理新','斯塔罗斯金 · 晚期上古','斯塔罗斯金 · 诗经韵脚'];
 const basics=PUBLIC?[3,7]:[1,2,3,4], allcol=PUBLIC?[3,7]:list(12).map(n=>n+1);
-const sample={tg:['水','天','山','一','𗋽','U+17000'],all:['水','鱼','马','東冬','天地玄黄','ཆུ','မီး','dragon'],oc:['水','五魚','東冬','愛','天地玄黄','*s.turʔ','*k.ruk','ŋʔ'],mc:['東','德红切','端一東平','tuwng','江','風','支韻'],cmp:['水','火','五，鱼，六','除夕','太阳','三','tɕʰu','water'],dic:['水','火','谢谢','電腦','ཆུ','བོད','မီး','river'],root:['水','星','五','*s-kəw','river','WIND'],hz:['马','發','行','U+6771','shui3','木','dragon'],word:['水','水火','黄河','红楼梦','shui3','dragon','bonfire'],bud:['安世高','支娄迦谶','佛','菩薩','拘利','bodhisattva','T101']};
+const sample={tg:['水','天','山','一','𗋽','U+17000'],all:['水','鱼','马','東冬','天地玄黄','ཆུ','မီး','dragon'],oc:['水','五魚','東冬','愛','天地玄黄','*s.turʔ','*k.ruk','ŋʔ'],mc:['東','德红切','端一東平','tuwng','江','風','支韻'],cmp:['水','火','五，鱼，六','除夕','太阳','三','tɕʰu','water'],dic:['水','火','谢谢','電腦','ཆུ','བོད','မီး','river'],root:['水','星','五','*s-kəw','river','WIND'],hz:['马','發','行','U+6771','shui3','木','dragon'],word:['水','水火','黄河','红楼梦','shui3','dragon','bonfire'],bud:['识无边处','安世高','阿波摩那','TG427','菩薩','拘利','bodhisattva']};
 if(PUBLIC){sample.oc=['水','五魚','東冬','愛','天地玄黄','*lhuiʔ','*śuiᴮ','*tôŋ'];delete sample.root}
 let state={t:'all',q:'水',p:1},ticket=0,currentExport=null,delay,notification,hist=[],modalID=0,composition=false;
 let A,H,O,M,X,F,D,W,T,R,B,byH,byO,byMC,byML,byY,byGroup,byFQ,byAuth,bySag,byCid,OCcols,MX,hasFonts;
@@ -70,6 +70,7 @@ function init(k){if(!prepared[k])prepared[k]=initialize(k).catch(x=>{delete prep
 async function initialize(k){
  await (A?null:load('aliases').then(x=>{A=x}));
  if(k==='time'){await timeInit()}
+ else if(k==='pboc'){await pbInit()}
  else if(k==='evidence'){await evidenceInit()}
  else if(k==='hz'){
   H=await load('chars');byH=new Map(H.map((r,i)=>[r[0],i]));
@@ -83,7 +84,7 @@ async function initialize(k){
  else if(k==='word'){[T,W]=await Promise.all([PUBLIC?[]:load('moe'),load('cedict')])}
  else if(k==='dic'){D=await load('dic')}
  else if(k==='root'){R=await load('roots');index.root=R.rows.map(r=>[fold(r[5]),low(r[2]),low(r[3])])}
- else if(k==='bud'){B=await load('buddhist');index.bud=B.map(r=>fold(r.join('\n')+' '+translator(r[0])))}
+ else if(k==='bud'){await budInit()}
  else if(k==='tg'){await tgInit()}
  else if(k==='all'){await Promise.all(Object.keys(tabs).filter(x=>x!=='all').map(init))}
 }

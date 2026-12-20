@@ -22,11 +22,11 @@ async function render(next,move=true,record='push',from=''){
  let busy=$('out');busy.setAttribute('aria-busy','true');
  let ms=setTimeout(()=>{if(ticket===id)busy.innerHTML=pane(waitbox())},190);
  try{
-  let needs=[t];if(t==='all'||t==='mc')needs.push('time');if(t==='cmp')needs.push('dic');if(t==='cmp'||t==='all')needs.push('forms');if(t==='hz'||t==='cmp')needs.push('oc');
+  let needs=[t];if(t==='time'||t==='oc')needs.push('pboc');if(t==='all'||t==='mc')needs.push('time');if(t==='cmp')needs.push('dic');if(t==='cmp'||t==='all')needs.push('forms');if(t==='hz'||t==='cmp')needs.push('oc');
   await Promise.all([audioInit(),...needs.map(init)]);
   if(id!==ticket)return;
   let Q=ask(q);
-  let view={time:timeView,evidence:evidenceView,all:overview,oc:ocView,mc:mcView,cmp:cmpView,dic:dView,hz:hzView,word:wordsView,root:rootView,bud:bView,tg:tgView}[t];
+  let view={time:timeView,evidence:evidenceView,all:overview,oc:ocView,pboc:pbView,mc:mcView,cmp:cmpView,dic:dView,hz:hzView,word:wordsView,root:rootView,bud:bView,tg:tgView}[t];
   let html=await view(Q,id);if(id!==ticket)return;
   busy.innerHTML=html;busy.setAttribute('aria-busy','false');
   document.title=(q?q+' · ':'')+tabs[t]+' | 汉藏语言对照大全';
@@ -59,7 +59,7 @@ function pageTo(v){
 async function showDetail(fn,v){
  let id=++modalID;try{let [name,html]=await fn(v);if(id===modalID)modal(name,html)}catch(err){if(id===modalID)reportError(err,true)}
 }
-const popups={erasources:openEraDetails,sourcesaudio:audioSources,ocdetail:oldDetail,mcdetail:mcDetail,rootdetail:rootDetail,bdetail:bDetail,tgdetail:tgDetail,hdetail:hDetail,wdetail:wDetail,ddetail:dDetail,sample:sampleDetail,form:formDetail,csource:cmpSourceDetail,dsource:dicSourceDetail,sources:help};
+const popups={erasources:openEraDetails,sourcesaudio:audioSources,ocdetail:oldDetail,pbdetail:pbDetail,mcdetail:mcDetail,rootdetail:rootDetail,bdetail:bDetail,tgdetail:tgDetail,hdetail:hDetail,wdetail:wDetail,ddetail:dDetail,sample:sampleDetail,form:formDetail,csource:cmpSourceDetail,dsource:dicSourceDetail,sources:help};
 async function action(d,v,el){
  if(Object.hasOwn(popups,d)){await showDetail(popups[d],v);return}
  switch(d){

@@ -16,7 +16,7 @@ foreach ($d in @('release','release\classes','release\dex','signing')) {New-Item
 Invoke-CheckedBuildTool 'python.exe' @('-u','assets.py')
 if(!$AssetsOnly){
  Invoke-CheckedBuildTool "$bt\aapt2.exe" @('compile','--dir','res','-o','release\res.zip')
- Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10100','--version-name','1.1.0','release\res.zip')
+ Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10105','--version-name','1.1.5','release\res.zip')
  Invoke-CheckedBuildTool 'javac.exe' @('-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-g:none','-classpath',$platform,'-d','release\classes','src\org\hanzang\atlas\AtlasActivity.java')
  Invoke-CheckedBuildTool 'jar.exe' @('cf','release\app.jar','-C','release\classes','.')
  Invoke-CheckedBuildTool 'java.exe' @('-Xmx768m','-classpath',"$bt\lib\d8.jar",'com.android.tools.r8.D8','--release','--min-api','26','--lib',$platform,'--output','release\dex','release\app.jar')

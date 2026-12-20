@@ -1,5 +1,5 @@
-const counts=()=>({oc:[C.old,'字头'],mc:[C.middle,'韵书字次'],cmp:[C.forms,'词形'],dic:[C.dic,'词典记录'],hz:[C.chars,'字头'],word:[C.moe+C.cedict,'辞书记录'],root:[C.roots,'词根条目'],bud:[C.bud,'译音'],tg:[C.tg,'字头']});
-const desc={oc:'并读王力、郑张、许氏与白沙等来源，查原表读法和附注。',mc:'按字头、反切、韵目或音韵地位查两部韵书，追索小韵和原释。',cmp:'查同一意思在各地的说法，或从词形反查。可自选样本并排比较。',dic:'原文、拉丁转写、汉英词义双向查找，保留词性、出处和标记。',root:'查看 STEDT 公开词根的拟形、词义、构拟层次和原条编号。',hz:'查多音字、粤拼、笔画、部首、码位与日韩越读音。',word:'查汉语词头、中英文义、汉语拼音和注音，另可检索辞典原文。',bud:'对读安世高、支娄迦谶和康孟详等译经团队的音译材料。',tg:'按西夏字、汉语检索词、拟音或书目编号定位资料。'};
+const counts=()=>({pboc:[C.pboc,'字音记录'],oc:[C.old,'字头'],mc:[C.middle,'韵书字次'],cmp:[C.forms,'词形'],dic:[C.dic,'词典记录'],hz:[C.chars,'字头'],word:[C.moe+C.cedict,'辞书记录'],root:[C.roots,'词根条目'],bud:[C.bud,'译音'],tg:[C.tg,'字头']});
+const desc={pboc:'PBOC · 按字音分读，查义项、谐声域、押韵标记和逐字考释。',oc:'并读王力、郑张、许氏与白沙等来源，查原表读法和附注。',mc:'按字头、反切、韵目或音韵地位查两部韵书，追索小韵和原释。',cmp:'查同一意思在各地的说法，或从词形反查。可自选样本并排比较。',dic:'原文、拉丁转写、汉英词义双向查找，保留词性、出处和标记。',root:'查看 STEDT 公开词根的拟形、词义、构拟层次和原条编号。',hz:'查多音字、粤拼、笔画、部首、码位与日韩越读音。',word:'查汉语词头、中英文义、汉语拼音和注音，另可检索辞典原文。',bud:'对读安世高、支娄迦谶和康孟详等译经团队的音译材料。',tg:'按西夏字、汉语检索词、拟音或书目编号定位资料。'};
 if(PUBLIC){
  desc.oc='对读许思莱的上古音和后汉音，按字头核对各读法的原表行号。';
  desc.word='查 CC-CEDICT 的繁简词头、普通话拼音和英文义。';
@@ -29,10 +29,11 @@ function rightSide(Q,m){
 }
 function overview(Q){
  if(!Q.q)return browseAll();
- let oc=ocMatches(Q),mc=mcMatches(Q),cmp=compareResults(Q,{},true),dic=dMatches(Q),root=PUBLIC?[]:rootMatches(Q),hz=hzMatches(Q),words=wMatches(Q),bud=bMatches(Q),tg=C.tg?tgMatches(Q):[];
+ let oc=ocMatches(Q),pb=pbMatches(Q),mc=mcMatches(Q),cmp=compareResults(Q,{},true),dic=dMatches(Q),root=PUBLIC?[]:rootMatches(Q),hz=hzMatches(Q),words=wMatches(Q),bud=bMatches(Q),tg=C.tg?tgMatches(Q):[];
  let first=cmp.ids[0],primary=first!=null&&X.P[first][0]===0&&cmp.ranks.get(first)===0;
  let m={
   oc:{n:oc.length,label:'历代拟音',v:()=>missing(Q,oc,i=>O.a[i][0])+ocTable(oc.slice(0,5))+foot(PUBLIC?'点字头可查看两期拟音的原表行号和标注。横线表示本栏未收。':'点击字头可核查 12 个来源栏、分读、原注和作者表。空白表示本栏未收。')},
+  pboc:{n:pb.length,label:pbHeading,v:()=>pbTable(pb.slice(0,4),true)},
   mc:{n:mc.ids.length,label:'中古韵书',v:()=>mcTable(mc.ids.slice(0,4),true)},
   cmp:{n:cmp.ids.length,label:'跨语对照',note:N(cmp.ids.length)+' 个义项 · '+N(cmp.nrows)+' 条词形',v:()=>{
    if(primary){
@@ -51,10 +52,11 @@ function overview(Q){
  let keys=Object.keys(m).filter(k=>m[k].n&&tabs[k]);
  let priority=(k)=>{
   if(k==='tg'&&/[\u{17000}-\u{18DFF}]/u.test(Q.q))return -9;
+  if(k==='pboc'&&(Q.hanOnly&&Q.chars.length===1||Q.q.startsWith('*')))return -.75;
   if(k==='cmp'&&primary&&Q.hanOnly)return -.5;
   if(k==='oc'&&Q.hanOnly&&oc.length&&Q.chars.length===1)return -1;
   if(k==='mc'&&/(?:切|反|韻|韵)$/.test(Q.q))return -7;
-  if(k==='bud'&&B[bud[0]]&&fold(B[bud[0]][6])===Q.a)return -5;
+  if(k==='bud'&&B[bud[0]]&&budStrong(bud[0],Q))return -5;
   if(k==='cmp'&&primary&&!Q.hanOnly)return -6;
   if(k==='oc'&&Q.q.startsWith('*'))return -8;
   if(k==='root'&&Q.q.startsWith('*')&&R.rows[root[0]]&&low(protoStr(R.rows[root[0]]))===Q.a)return -9;

@@ -67,7 +67,7 @@ function ocTable(ids,cols=basics){
  let extra=ids.map(i=>show?ocExtras(O.a[i],cols,Q,state):[]),any=extra.some(x=>x.length>0);
  return table(['字头',...(any?['其他命中项']:[]),...cols.map(i=>selected[i-1])],ids.map((i,k)=>{let r=O.a[i];return [btn('ocdetail',e(r[0]),'char han',i,'逐条核查 · '+r[0])+'<div class="pron">'+e(displayPy(r[0],Q,state.kind)||([...r[0]].length===1?cp(r[0]):''))+'</div>',...(any?[extra[k].map(x=>minor(e(x[0]))+raw(x[1])).join('')]:[]),...cols.map(j=>rcell(r,j))]}),'oc soundTable');
 }
-const ocCross=(c)=>'<div class="chiprow">'+jump('all',c,'查全库')+jump('mc',c,'中古韵书')+jump('hz',c,'汉字')+jump('word',c,'查词语')+jump('cmp',c,'跨语对照')+'</div>';
+const ocCross=(c)=>'<div class="chiprow">'+jump('all',c,'查全库')+pbChip(c,'文献上古音')+jump('mc',c,'中古韵书')+jump('hz',c,'汉字')+jump('word',c,'查词语')+jump('cmp',c,'跨语对照')+'</div>';
 function missing(Q,ids,fn){
  if(!Q.hanOnly||Q.chars.length<2)return '';if(state.t==='oc'&&state.exact)return '<div class="note">当前按整串字头匹配。取消精确选项即可逐字检索。</div>';
  let set=new Set(ids.map(fn)),no=Q.chars.filter(c=>![c,...alt(c)].some(x=>set.has(x)));
@@ -80,7 +80,7 @@ function ocView(Q){
  let controls=sel('kind','检索范围',[['','自动识别'],['char','字头 / 逐字'],['sound','拟音片段'],['py','现代拼音'],...(PUBLIC?[]:[['gloss','白沙英文义'],['bsoc','白沙作者表拟音']])],state.kind)+sel('column','限定来源',[['',PUBLIC?'上古与后汉':'全部 12 栏'],...allcol.map(i=>[i,oldnames[i]+' · '+N(C.columns[i-1])])],state.column)+(PUBLIC?check('pair','仅看两期均收',state.pair):check('four','仅看四家齐全',state.four))+check('exact','精确字头或音形（区分大小写）',state.exact);
  let withcols=PUBLIC?'':'<div class="checks">'+toggle('cols','','常用四家',cols.join()==='1,2,3,4')+toggle('cols',allcol.join(),'全部 12 栏',cols.length===12)+toggle('cols','3,7,8','许氏各表',cols.join()==='3,7,8')+toggle('cols','5,6,4','李方桂与白氏两版',cols.join()==='5,6,4')+details('自选列 · '+cols.length,'<div class="checks checkset">'+allcol.map(i=>'<label><input type="checkbox" data-col="'+i+'"'+(cols.includes(i)?' checked':'')+'>'+e(oldnames[i])+'</label>').join('')+'</div>',!!state.open)+'</div>';
  let context={...state};fileOut('历代拟音',['原字头','现代拼音提示','其他命中项',...cols.map(i=>oldnames[i]),'标注'],()=>mapped(ids,i=>{let r=O.a[i];return [r[0],displayPy(r[0],Q,context.kind),ocExtras(r,cols,Q,context).map(x=>x.join(' ')).join(' / '),...cols.map(j=>r[j].join(' / ')),(O.flag[r[0]]||[]).filter(f=>cols.includes(f[0])).map(f=>oldnames[f[0]]+' '+(f[1]+1)+' '+f[2]).join(' | ')]}));
- return pane(timeLinks(Q.q,'old')+title('上古与后汉拟音',N(p.n)+' 个字头 · 全表 '+N(C.old),sectionActions(p.n),1)+panescope(controls)+
+ return pane(timeLinks(Q.q,'old')+pbChip(Q.q,'PBOC · 文献上古音与考释')+title('上古与后汉拟音',N(p.n)+' 个字头 · 全表 '+N(C.old),sectionActions(p.n),1)+panescope(controls)+
  (withcols?'<div class="bar options">'+withcols+'</div>':'')+(state.kind==='bsoc'?'<div class="note">显示作者表原拟音与补注。精确模式按原栏首个拟式查找，旁边的白沙简表可能与作者表有别。</div>':'')+missing(Q,ids,i=>O.a[i][0])+
  (p.n?ocTable(p.ids,cols)+p.ctrl:empty(Q))+foot(PUBLIC?'点字头核对许思莱两表的原行号。精确查拟音可省去星号，英文字母区分大小写。横线表示本栏未收。各栏的多读按原表顺序排列，同一行中的读法不一定对应同一词义。':'点字头看全部资料、原书索引与标注。拟音默认检索 12 栏，白沙作者表的补充读法可切换字段另查。精确查音形时可省星号和末尾的 ❓，字母大小写有别。横线只表示本栏未收。各栏多读按原表次序排列，横向同一行未必对应同一词义。')+
  (cols.length>4?foot('表格可横向滚动。后汉音与上古音分期不同，许氏混编、许氏原表和斯氏两栏之间有重复材料。'):''));
@@ -89,12 +89,12 @@ function sagBox(rows){
  return rows.map(r=>'<div class="entry">'+tag('教材 #'+r[0])+' '+e(r[1])+'　'+e(r[2])+' '+raw(r[3]||'—')+(r[4]?hint(e(r[4])):'')+minor('Sagart 与 Ma 2020 · PDF 第 '+r[5]+' 页　'+jump('cmp','', '定位此概念','plain',{ci:r[0]-1,focus:1}))+'</div>').join('')
 }
 async function oldDetail(i){
- await init('oc');let [L,S]=await Promise.all([load('line'),load('oldsource')]),r=O.a[i],c=r[0],flags=O.flag[c]||[],lines=L[c]||[];
+ await init('pboc');let [L,S]=await Promise.all([load('line'),load('oldsource')]),r=O.a[i],c=r[0],flags=O.flag[c]||[],lines=L[c]||[];
  let rows=allcol.filter(j=>r[j].length).map(j=>[e(oldnames[j]),r[j].map((v,k)=>{let f=flags.filter(x=>x[0]===j&&x[1]===k).map(x=>x[2]).join('；');
  return '<div class="entry">'+raw(v)+oldSound(j,v,f)+' '+btn('copy',icon('copy'),'plain',v,'复制拟音')+(f?'<div class="hint rust">'+e(f)+'</div>':'')+
  minor('原表行 '+lines.filter(x=>x[0]===j&&x[1]===k).map(x=>x[2]).join('、'))+'</div>'}).join(''),url(S[j].url,S[j].file)+minor(e(S[j].version))]);
  let au=indices(byAuth,c),sa=indices(bySag,c);
- let html=ocCross(c)+timeLinks(c)+group('各栏读法与原文件位置',table(['来源','拟音与行号','转录版本'],rows));
+ let html=ocCross(c)+timeLinks(c)+pbLinks(c)+group('各栏读法与原文件位置',table(['来源','拟音与行号','转录版本'],rows));
  if(au.length)html+=group('白一平、沙加尔作者表 · '+au.length+' 条',hint('作者表保留词义、补注与改拟。上方的简表另据 RIME 转录。')+au.map(i=>{let a=O.auth[i];return '<div class="sourcebox"><b>'+e(a[1]||c)+'</b>　'+raw(a[4])+oldSound(4,a[4])+'　'+e(a[5])+kv('中古音',raw(a[2]+' '+a[3]))+kv('书目索引',e('GSR '+a[6]+'　《汉语大字典》'+a[7]))+kv('作者表',url('https://sites.lsa.umich.edu/ocbaxtersagart/','2015-10-13 表')+' 第 '+(i+2)+' 行　'+e(a[10]))+'</div>'}).join(''));
  if(sa.length)html+=group('250 词表里的上古形式',sagBox(sa.map(i=>O.sag[i])));
  html+=group('核查提示',hint('字形相同也可能分属几个词。形式前的星号表示拟测，方括号、圆括号和字母的含义须查各家说明。')+infoBtn('oc'));

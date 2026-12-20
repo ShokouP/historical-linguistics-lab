@@ -126,7 +126,7 @@ function oldCard(i){
  const plays=focus.filter(j=>r[j].length===1).map(j=>[j,r[j][0],oldFlag(r,j,0)]);
  return '<article class="timeMatch"><div class="entryHeader">'+btn('ocdetail',e(c),'char han',i)+
  '<div class="acTop"><b>'+e(pinyin(c)||'上古拟音')+'</b>'+minor(cols.length+' 个来源栏 · '+r.slice(1).flat().length+' 个读项')+'</div>'+
- listenList(plays,c+' · 单读栏对听','对听单读栏')+btn('ocdetail','原表行号','plain',i)+'</div>'+fields(focus)+
+ listenList(plays,c+' · 单读栏对听','对听单读栏')+btn('ocdetail','原表行号','plain',i)+'</div>'+fields(focus)+pbInline(c)+
  (others.length?details('其他来源栏 · '+others.length,fields(others),!focus.length):'')+'</article>'
 }
 function middleDisplay(i,choice=''){
@@ -168,7 +168,7 @@ function timeView(Q){
  if(near)fileOut('近古中原音',['类型','行序','字头','原地位或推导起点','反切',...nearSets.columns.map(c=>c.name),'注释'],()=>mapped(ids,i=>[i<nearStart?'整理表':'模型',i+1,...nearSets.rows[i].slice(1),nearSets.notes[i]||'']));
  let controls=mid?sel('period','时期',[['','全部时期'],...periods.map(p=>[p,p])],period):
  near?sel('scope','材料',[['','整理表与推导'],['book','只看整理表收字'],['model','只看推导']],scope):
- jump('oc',Q.q,'按来源查拟音','plain')+studyGo('trans',Q.q,'汉代音译','plain')+studyGo('gloss',Q.q,'东汉声训','plain');
+ jump('oc',Q.q,'按来源查拟音','plain')+pbChip(Q.q,'PBOC 文献上古音')+studyGo('trans',Q.q,'汉代音译','plain')+studyGo('gloss',Q.q,'东汉声训','plain');
  let body=isOld?para('各家方案在同一字头下并列。一个字可能兼有几个词义，横向读一行时要核对原注。后汉音单列。')+
  details('从晚商到南北朝 · 八组材料与年代',oldChronology()):
  mid?para('隋《切韵》（601 年）的三栏是平行方案。盛唐、中唐和北宋各用一套模型。北宋两栏分别显示表层音值与底层音位。')+hint('依《广韵》和王三的音韵地位逐条推导。三等、四等是韵图分类，不能直接换算成现代介音。'):

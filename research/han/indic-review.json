@@ -1,0 +1,4587 @@
+{
+ "version": "2026-12-20",
+ "refs": {
+  "btd": [
+   "Baley · 原表第 7 版",
+   "https://zenodo.org/records/14885154"
+  ],
+  "gram": [
+   "Baums · 语法 §2.1.6、§2.2.3",
+   "https://stefanbaums.com/baums_grammar_outline.pdf#page=3"
+  ],
+  "dsbc": [
+   "梵文佛典 · 四无色处",
+   "https://www.dsbcproject.org/canon-text/content/25/260"
+  ],
+  "mn111": [
+   "巴利《中部》111",
+   "https://suttacentral.net/mn111/pli/ms"
+  ],
+  "prajna": [
+   "GRETIL · 二万五千颂般若",
+   "https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/4_rellit/buddh/pspdut2u.htm"
+  ],
+  "d18": [
+   "辛嶋《道行般若经词典》· 阿波摩那等",
+   "https://glossaries.dila.edu.tw/data/lokaksema.dila.pdf#page=18"
+  ],
+  "d60": [
+   "辛嶋 · 波利陀天",
+   "https://glossaries.dila.edu.tw/data/lokaksema.dila.pdf#page=60"
+  ],
+  "d381": [
+   "辛嶋 · 健陀罗",
+   "https://glossaries.dila.edu.tw/data/lokaksema.dila.pdf#page=381"
+  ],
+  "d615": [
+   "辛嶋 · 优婆夷",
+   "https://glossaries.dila.edu.tw/data/lokaksema.dila.pdf#page=615"
+  ],
+  "dn16": [
+   "巴利《长部》16",
+   "https://suttacentral.net/dn16/pli/ms?lang=en"
+  ],
+  "sn1111": [
+   "《相应部》11.11 · 七愿",
+   "https://suttacentral.net/sn11.11/en/sujato"
+  ],
+  "indra": [
+   "84000 · Indra / Śakra",
+   "https://scholar.84000.co/authority/entity-41965"
+  ],
+  "west": [
+   "84000 · 西牛货洲",
+   "https://scholar.84000.co/authority/entity-41631"
+  ],
+  "gaya": [
+   "Monier-Williams · gayā-kāśyapa",
+   "https://sanskrit.uohyd.ac.in/SKT/MW/77.html"
+  ],
+  "gatha": [
+   "香港文化博物馆 · 偈",
+   "https://hk.heritage.museum/documents/Exhibitions/2024/Buddhist_2024/Lets%20talk%20about%20GATHA_Phone_en.pdf"
+  ],
+  "sr": [
+   "84000 · Ratnaśrī",
+   "https://84000.co/pdf-redirect/toh543_84000-the-root-manual-of-the-rites-of-manjusri.pdf#page=1635"
+  ],
+  "ti": [
+   "《翻梵语》卷中音释 · 992b13–15",
+   "https://web.ss.ncu.edu.tw/~calin/scripture/t54/T54n2130.pdf#page=34"
+  ],
+  "gd": [
+   "84000 · gandharva",
+   "https://scholar.84000.co/authority/16"
+  ],
+  "stream": [
+   "84000 · 入流者的诸写法",
+   "https://scholar.84000.co/authority/entity-35285"
+  ],
+  "dharani": [
+   "84000 · dhāraṇī",
+   "https://scholar.84000.co/authority/entity-43146"
+  ],
+  "dpd": [
+   "Digital Pāḷi Dictionary · visodheti",
+   "https://dpdict.net/?q=visodheti"
+  ],
+  "dps": [
+   "Digital Pāḷi Dictionary · satthar",
+   "https://dpdict.net/?q=satthar"
+  ],
+  "ko": [
+   "《杂阿含经》T101 研究 · 比丘名",
+   "https://ir.canterbury.ac.nz/server/api/core/bitstreams/9dff3800-3f20-48ee-9971-a442310ceffb/content"
+  ],
+  "core": [
+   "Baley 等 · 数据说明与来源语言",
+   "https://eprints.soas.ac.uk/39907/1/Baley%202023%20han%20transcription.pdf#page=7"
+  ],
+  "v6": [
+   "T02n0101.0494b23",
+   "https://cbetaonline.dila.edu.tw/zh/T02n0101_p0494b23"
+  ],
+  "v31": [
+   "T08n0224.0470a21",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0470a21"
+  ],
+  "v254": [
+   "T08n0224.0470a21",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0470a21"
+  ],
+  "v58": [
+   "T02n0101.0498a01",
+   "https://cbetaonline.dila.edu.tw/zh/T02n0101_p0498a01"
+  ],
+  "v93": [
+   "T04n0196.0150c17",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0150c17"
+  ],
+  "v118": [
+   "T04n0196.0151c17",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0151c17"
+  ],
+  "v149": [
+   "T13n0418.0906a07",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0906a07"
+  ],
+  "v150": [
+   "T08n0224.0438c12",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0438c12"
+  ],
+  "v153": [
+   "T08n0224.0431a15",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0431a15"
+  ],
+  "v244": [
+   "T10n0280.0445b29",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445b29"
+  ],
+  "v255": [
+   "T08n0224.0439c23",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0439c23"
+  ],
+  "v262": [
+   "T11n0313.0757a15",
+   "https://cbetaonline.dila.edu.tw/zh/T11n0313_p0757a15"
+  ],
+  "v288": [
+   "T08n0224.0425c06",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0425c06"
+  ],
+  "v290": [
+   "T10n0280.0445b25",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445b25"
+  ],
+  "v300": [
+   "T08n0224.0462a01",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0462a01"
+  ],
+  "v357": [
+   "T08n0224.0435a13",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a13"
+  ],
+  "v360": [
+   "T08n0224.0439c24",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0439c24"
+  ],
+  "v359": [
+   "T08n0224.0467b09",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0467b09"
+  ],
+  "v383": [
+   "T08n0224.0477a29",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0477a29"
+  ],
+  "v8": [
+   "T15n0607.0230c09",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0607_p0230c09"
+  ],
+  "v24": [
+   "T13n0397.0407a01",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0397_p0407a01"
+  ],
+  "v33": [
+   "T02n0109.0503b05",
+   "https://cbetaonline.dila.edu.tw/zh/T02n0109_p0503b05"
+  ],
+  "v44": [
+   "T02n0112.0504c29",
+   "https://cbetaonline.dila.edu.tw/zh/T02n0112_p0504c29"
+  ],
+  "v77": [
+   "T04n0196.0157b17",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0157b17"
+  ],
+  "v80": [
+   "T04n0196.0149c11",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0149c11"
+  ],
+  "v120": [
+   "T04n0196.0151c17",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0151c17"
+  ],
+  "v140": [
+   "T14n0458.0437b20",
+   "https://cbetaonline.dila.edu.tw/zh/T14n0458_p0437b20"
+  ],
+  "v142": [
+   "T10n0280.0446a07",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0446a07"
+  ],
+  "v148": [
+   "T10n0280.0446a09",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0446a09"
+  ],
+  "v154": [
+   "T13n0418.0905a29",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0905a29"
+  ],
+  "v155": [
+   "T10n0280.0445c03",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445c03"
+  ],
+  "v156": [
+   "T08n0224.0471c10",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0471c10"
+  ],
+  "v169": [
+   "T13n0418.0918c18",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0918c18"
+  ],
+  "v171": [
+   "T08n0224.0431a01",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0431a01"
+  ],
+  "v172": [
+   "T13n0418.0903a12",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0903a12"
+  ],
+  "v176": [
+   "T10n0280.0446a08",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0446a08"
+  ],
+  "v183": [
+   "T08n0224.0435a12",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a12"
+  ],
+  "v184": [
+   "T08n0224.0435a12",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a12"
+  ],
+  "v201": [
+   "T15n0626.0399a01",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0626_p0399a01"
+  ],
+  "v216": [
+   "T08n0224.0431b17",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0431b17"
+  ],
+  "v224": [
+   "T14n0458.0438b14",
+   "https://cbetaonline.dila.edu.tw/zh/T14n0458_p0438b14"
+  ],
+  "v235": [
+   "T08n0224.0435a11",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a11"
+  ],
+  "v238": [
+   "T08n0224.0435a11",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a11"
+  ],
+  "v257": [
+   "T15n0626.0391c02",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0626_p0391c02"
+  ],
+  "v265": [
+   "T08n0224.0431a01",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0431a01"
+  ],
+  "v281": [
+   "T11n0313.0753c02",
+   "https://cbetaonline.dila.edu.tw/zh/T11n0313_p0753c02"
+  ],
+  "v291": [
+   "T10n0280.0445c11",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445c11"
+  ],
+  "v301": [
+   "T08n0224.0438b25",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0438b25"
+  ],
+  "v308": [
+   "T15n0626.0393a02",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0626_p0393a02"
+  ],
+  "v327": [
+   "T14n0458.0435b10",
+   "https://cbetaonline.dila.edu.tw/zh/T14n0458_p0435b10"
+  ],
+  "v332": [
+   "T14n0458.0435b11",
+   "https://cbetaonline.dila.edu.tw/zh/T14n0458_p0435b11"
+  ],
+  "v333": [
+   "T08n0224.0427b29",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0427b29"
+  ],
+  "v334": [
+   "T08n0224.0430a14",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0430a14"
+  ],
+  "v373": [
+   "T10n0280.0445c02",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445c02"
+  ],
+  "v385": [
+   "T13n0418.0903a11",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0903a11"
+  ],
+  "v391": [
+   "T13n0418.0903a19",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0903a19"
+  ],
+  "v17": [
+   "T28n1557.0998c06",
+   "https://cbetaonline.dila.edu.tw/zh/T28n1557_p0998c06"
+  ],
+  "v128": [
+   "T03n0184.0469b05",
+   "https://cbetaonline.dila.edu.tw/zh/T03n0184_p0469b05"
+  ],
+  "v78": [
+   "T03n0184.0464a29",
+   "https://cbetaonline.dila.edu.tw/zh/T03n0184_p0464a29"
+  ],
+  "v105": [
+   "T03n0184.0468b11",
+   "https://cbetaonline.dila.edu.tw/zh/T03n0184_p0468b11"
+  ],
+  "v119": [
+   "T04n0196.0153b11",
+   "https://cbetaonline.dila.edu.tw/zh/T04n0196_p0153b11"
+  ],
+  "v379": [
+   "T10n0280.0445b28",
+   "https://cbetaonline.dila.edu.tw/zh/T10n0280_p0445b28"
+  ],
+  "v387": [
+   "T15n0626.0395c27",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0626_p0395c27"
+  ],
+  "v388": [
+   "T13n0418.0903c21",
+   "https://cbetaonline.dila.edu.tw/zh/T13n0418_p0903c21"
+  ],
+  "v405": [
+   "T11n0313.0758b18",
+   "https://cbetaonline.dila.edu.tw/zh/T11n0313_p0758b18"
+  ],
+  "v56": [
+   "T15n0607.0232c28",
+   "https://cbetaonline.dila.edu.tw/zh/T15n0607_p0232c28"
+  ],
+  "v186": [
+   "T08n0224.0425c08",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0425c08"
+  ],
+  "v191": [
+   "T08n0224.0435a14",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0435a14"
+  ],
+  "v227": [
+   "T08n0224.0425c08",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0425c08"
+  ],
+  "v396": [
+   "T08n0224.0425c07",
+   "https://cbetaonline.dila.edu.tw/zh/T08n0224_p0425c07"
+  ],
+  "an924": [
+   "巴利增支部 9.24 §9.1",
+   "https://suttacentral.net/an9.24/pli/ms#9.1"
+  ],
+  "sn96": [
+   "巴利相应部 9.6 §1.2",
+   "https://suttacentral.net/sn9.6/pli/ms#1.2"
+  ],
+  "mn120a": [
+   "巴利中部 120 §19.8",
+   "https://suttacentral.net/mn120/pli/ms#19.8"
+  ],
+  "mn120s": [
+   "巴利中部 120 §20.7",
+   "https://suttacentral.net/mn120/pli/ms#20.7"
+  ],
+  "ashta": [
+   "《八千颂般若》梵本 · 药草譬喻",
+   "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_aSTasAhasrikA-prajJApAramitA.htm"
+  ],
+  "nattier": [
+   "Nattier 2007，第 116–117 页",
+   "https://www.academia.edu/44579680/Reflecting_Mirrors_Perspectives_on_Huaya"
+  ],
+  "earlier": [
+   "较早的译音表 · 7905400",
+   "https://zenodo.org/records/7905400"
+  ]
+ },
+ "rows": {
+  "3": {
+   "key": [
+    "An Shigao",
+    "TG427",
+    "旬然那陀耶檀那"
+   ],
+   "level": "校订",
+   "label": "识无边处",
+   "note": "vijñāna（识）＋ ānantya（无边）＋ āyatana（处）。两处元音相接，合成 vijñānānantyāyatana。原表短写少了 na。巴利语保留中间的 t。犍陀罗语里，元音之间的单 t 可以弱化，转写作 d，试拟为 [ð]。第 41 行把“耶檀那”单列为 (ā)yatana 和 (a)yadana。三栏是平行对照，不能凭它们确定译者的底本语言。",
+   "refs": [
+    "dsbc",
+    "mn111",
+    "gram",
+    "btd"
+   ],
+   "changes": {
+    "2": [
+     "vijñānāntyāyatana",
+     "vijñānānantyāyatana"
+    ]
+   },
+   "variant": "",
+   "at": ""
+  },
+  "6": {
+   "key": [
+    "An Shigao",
+    "T101.494b23f",
+    "俱披犁"
+   ],
+   "level": "待考",
+   "label": "俱披犁比丘",
+   "note": "本段写调达一派的比丘。巴利语及犍陀罗语栏与 Kokālika 一系相近。研究者也讨论过不同汉译名，现存梵语栏 Gopālika 暂存。",
+   "refs": [
+    "ko",
+    "btd",
+    "v6"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T02n0101.0494b23"
+  },
+  "8": {
+   "key": [
+    "An Shigao",
+    "T607.230c9",
+    "僧伽羅刹"
+   ],
+   "level": "对照",
+   "label": "经本字形",
+   "note": "引文所用的电子本与底表有字形差异。此处并列两种写法，后汉音、上古音、中古音和拼音仍跟随原表汉字。",
+   "refs": [
+    "btd",
+    "v8"
+   ],
+   "changes": {},
+   "variant": "僧伽羅剎",
+   "at": "T15n0607.0230c09"
+  },
+  "17": {
+   "key": [
+    "An Shigao",
+    "T1557[29]998c6; T32.816c28",
+    "安般"
+   ],
+   "level": "对照",
+   "label": "《大安般》",
+   "note": "T32.816c28 的“安般”在行间注里，程序只核正文。T1557 的 998c6 正文亦见“安般”。",
+   "refs": [
+    "btd",
+    "v17"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T28n1557.0998c06"
+  },
+  "18": {
+   "key": [
+    "An Shigao",
+    "TG428",
+    "尼惟先若那先若耶檀那"
+   ],
+   "level": "对照",
+   "label": "āyatana 与 ayadana",
+   "note": "原表把巴利语和犍陀罗语分列。Baums 以 āyatana 对应 ayadana 为例，指出元音间的短齿塞音可弱化为 [ð]。这里保留 d。",
+   "refs": [
+    "gram",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "24": {
+   "key": [
+    "An Shigao",
+    "T397.407a1",
+    "摩竭提"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v24"
+   ],
+   "changes": {},
+   "variant": "摩竭國",
+   "at": "T13n0397.0407a01"
+  },
+  "31": {
+   "key": [
+    "An Shigao",
+    "T224.470a21",
+    "沙羅伊檀"
+   ],
+   "level": "待考",
+   "label": "六处 · 归属重出",
+   "note": "第 31、254 行同指 T224.470a21 的“沙羅伊檀”，两行译经团队却不同。T224 卷首题支娄迦谶译，宜先按同一经文位置计数。梵语栏又有复数形式和词干的区别。保留底表归属以便复核。",
+   "refs": [
+    "btd",
+    "v31"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0470a21"
+  },
+  "33": {
+   "key": [
+    "An Shigao",
+    "T109.503b5+c20",
+    "波羅奈"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v33"
+   ],
+   "changes": {},
+   "variant": "波羅㮈",
+   "at": "T02n0109.0503b05"
+  },
+  "41": {
+   "key": [
+    "An Shigao",
+    "TG427",
+    "耶檀那"
+   ],
+   "level": "对照",
+   "label": "āyatana 与 ayadana",
+   "note": "原表把巴利语和犍陀罗语分列。Baums 以 āyatana 对应 ayadana 为例，指出元音间的短齿塞音可弱化为 [ð]。这里保留 d。同一栏号 TG427 另收“旬然那陀耶檀那”，可查识无边处。",
+   "refs": [
+    "gram",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "44": {
+   "key": [
+    "An Shigao",
+    "T101; T112.504c29; T13.233b26; T150A.875b8; T150A.880b21; T150A.881a2; T32.814b11; T36.819c22; T48.837c24; T604; T98.922b8",
+    "舍衞"
+   ],
+   "level": "对照",
+   "label": "经本字形",
+   "note": "引文所用的电子本与底表有字形差异。此处并列两种写法，后汉音、上古音、中古音和拼音仍跟随原表汉字。",
+   "refs": [
+    "btd",
+    "v44"
+   ],
+   "changes": {},
+   "variant": "舍衛",
+   "at": "T02n0112.0504c29"
+  },
+  "56": {
+   "key": [
+    "An Shigao",
+    "T607.232c8",
+    "那替"
+   ],
+   "level": "对照",
+   "label": "行号对照",
+   "note": "电子本同一栏可见该词，起始行与原引不同。可能涉及跨行、概括引文或不同计行方法。",
+   "refs": [
+    "btd",
+    "v56"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T15n0607.0232c28"
+  },
+  "58": {
+   "key": [
+    "An Shigao",
+    "T101.498a1+2+8+10",
+    "釋"
+   ],
+   "level": "校订",
+   "label": "帝释 · 七愿",
+   "note": "T101.498a 说天上释在人间时曾发七愿，和巴利 Sakka 的故事相合。此处据神名 Śakra 校读，辨别于释迦族名 Śākya。",
+   "refs": [
+    "sn1111",
+    "indra",
+    "v58"
+   ],
+   "changes": {
+    "2": [
+     "śakya",
+     "śakra"
+    ]
+   },
+   "variant": "",
+   "at": "T02n0101.0498a01"
+  },
+  "63": {
+   "key": [
+    "An Shigao",
+    "TG426",
+    "阿竭舍(離)[難]遮耶檀那"
+   ],
+   "level": "对照",
+   "label": "空无边处",
+   "note": "可与第 3 行“识无边处”比较。两词共有 ānantya 与 āyatana，前面的名词分别是 ākāśa 和 vijñāna。",
+   "refs": [
+    "dsbc"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "65": {
+   "key": [
+    "An Shigao",
+    "TG427-8",
+    "阿臣禪然耶檀那"
+   ],
+   "level": "对照",
+   "label": "无所有处",
+   "note": "与第 63、3、18 行合看四无色处。保留原表的 ākiñcanya 拼法。",
+   "refs": [
+    "dsbc",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "74": {
+   "key": [
+    "An Shigao",
+    "KA243; KA246; KA247; KA281; T150A.877a12; TG457; TG459",
+    "須陀洹"
+   ],
+   "level": "对照",
+   "label": "入流 · 须陀洹",
+   "note": "śrotaāpanna、srotaāpanna、srotāpanna 等写法都见于佛教梵语资料。不同写法保留，避免机械删改。",
+   "refs": [
+    "stream"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "77": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.157.2",
+    "優塡"
+   ],
+   "level": "对照",
+   "label": "经本字形",
+   "note": "引文所用的电子本与底表有字形差异。此处并列两种写法，后汉音、上古音、中古音和拼音仍跟随原表汉字。",
+   "refs": [
+    "btd",
+    "v77"
+   ],
+   "changes": {},
+   "variant": "優填",
+   "at": "T04n0196.0157b17"
+  },
+  "78": {
+   "key": [
+    "Kang Mengxiang",
+    "T184.464.2",
+    "優曇鉢"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v78"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T03n0184.0464a29"
+  },
+  "80": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.149.3",
+    "優爲羅"
+   ],
+   "level": "对照",
+   "label": "经本字形",
+   "note": "引文所用的电子本与底表有字形差异。此处并列两种写法，后汉音、上古音、中古音和拼音仍跟随原表汉字。",
+   "refs": [
+    "btd",
+    "v80"
+   ],
+   "changes": {},
+   "variant": "優為羅",
+   "at": "T04n0196.0149c11"
+  },
+  "93": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.150.3",
+    "拘耶尼"
+   ],
+   "level": "校订",
+   "label": "西牛货洲 · 拘耶尼",
+   "note": "佛先南行阎浮提，继而西赴拘耶尼，随后北到郁单曰，语境是四洲。故取 Godānīya，亦称 Aparagodānīya。原表 Kauśāmbī 是城名，本行归属有疑。",
+   "refs": [
+    "west",
+    "btd",
+    "v93"
+   ],
+   "changes": {
+    "2": [
+     "kauśāmbī",
+     "godānīya"
+    ]
+   },
+   "variant": "",
+   "at": "T04n0196.0150c17"
+  },
+  "105": {
+   "key": [
+    "Kang Mengxiang",
+    "T184.468.1",
+    "瓶沙"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v105"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T03n0184.0468b11"
+  },
+  "109": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.161.2",
+    "維耶離"
+   ],
+   "level": "校订",
+   "label": "毗舍离 · 巴利词目",
+   "note": "地名按巴利词目 Vesālī 列出。经文里的 vesāliṃ、vesāliyaṃ 是随语法变化的形式，不能据此统一改写所有短 i。",
+   "refs": [
+    "dn16"
+   ],
+   "changes": {
+    "3": [
+     "Vesāli",
+     "Vesālī"
+    ]
+   },
+   "variant": "",
+   "at": ""
+  },
+  "118": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.151.3",
+    "迦耶迦華"
+   ],
+   "level": "校订",
+   "label": "伽耶迦叶",
+   "note": "人名 Gayā-kāśyapa 的第二部分为 Kāśyapa。CBETA 的 T196.151c17 与那提迦叶并列，末字作“葉”。保留原表“華”及配套汉音，另列经本字形。",
+   "refs": [
+    "gaya",
+    "v118"
+   ],
+   "changes": {
+    "2": [
+     "gayākaśyapa",
+     "gayākāśyapa"
+    ]
+   },
+   "variant": "迦耶迦葉",
+   "at": "T04n0196.0151c17"
+  },
+  "119": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.153.1",
+    "迦蘭陀"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v119"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T04n0196.0153b11"
+  },
+  "120": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.151.3",
+    "那提迦華"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "底表末字作“華”，本版电子经文作“葉”。第 118、120、327 行有同一差别。引用此本时应查“葉”，本条原拟音仍按“華”保留。",
+   "refs": [
+    "btd",
+    "v120"
+   ],
+   "changes": {},
+   "variant": "那提迦葉",
+   "at": "T04n0196.0151c17"
+  },
+  "123": {
+   "key": [
+    "Kang Mengxiang",
+    "T196.161.2",
+    "阿凡和利"
+   ],
+   "level": "校订",
+   "label": "庵婆波利 · 巴利词目",
+   "note": "按《长部》16 和原表第 343 行，巴利人名作 Ambapālī。梵语 āmrapālī 和犍陀罗语 Aṃbravali 各自保留。",
+   "refs": [
+    "dn16"
+   ],
+   "changes": {
+    "3": [
+     "āmbapālī",
+     "ambapālī"
+    ]
+   },
+   "variant": "",
+   "at": ""
+  },
+  "128": {
+   "key": [
+    "Kang Mengxiang",
+    "T184.469.2",
+    "阿蘭迦蘭"
+   ],
+   "level": "待考",
+   "label": "两名还是一名",
+   "note": "T184.469b5 的文字将阿兰、迦兰分开列为二名。原表将它们连读，检索须留意断句。",
+   "refs": [
+    "btd",
+    "v128"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T03n0184.0469b05"
+  },
+  "140": {
+   "key": [
+    "Lokakṣema",
+    "T458.437.2",
+    "三陂提"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v140"
+   ],
+   "changes": {},
+   "variant": "三陂諟",
+   "at": "T14n0458.0437b20"
+  },
+  "142": {
+   "key": [
+    "Lokakṣema",
+    "T280.446.1",
+    "世世漫陀"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v142"
+   ],
+   "changes": {},
+   "variant": "世世慢陀",
+   "at": "T10n0280.0446a07"
+  },
+  "143": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a1",
+    "乾陀羅"
+   ],
+   "level": "待考",
+   "label": "乾闼婆 · 元音长短",
+   "note": "原表已经标出元音长短或候选词的疑问。可参照第 150 行的 gandharva，保留本行的异写和问号。",
+   "refs": [
+    "gd",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "145": {
+   "key": [
+    "Lokakṣema",
+    "",
+    "佛"
+   ],
+   "level": "待考",
+   "label": "原表未给出经文位置",
+   "note": "本条底表的位置为空。其他栏的相似条目不能直接补作此处的出处。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "148": {
+   "key": [
+    "Lokakṣema",
+    "T280.446.1",
+    "俱譚滑提"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v148"
+   ],
+   "changes": {},
+   "variant": "俱䜖滑提",
+   "at": "T10n0280.0446a09"
+  },
+  "149": {
+   "key": [
+    "Lokakṣema",
+    "T418.906.1",
+    "偈"
+   ],
+   "level": "校订",
+   "label": "偈颂",
+   "note": "T418.906a7 是“颂偈”的语境。采用梵语通常词形 gāthā，保留原表 gadha 供核对，不据此改动其他语言栏。",
+   "refs": [
+    "gatha",
+    "prajna",
+    "v149"
+   ],
+   "changes": {
+    "2": [
+     "gadha",
+     "gāthā"
+    ]
+   },
+   "variant": "",
+   "at": "T13n0418.0906a07"
+  },
+  "150": {
+   "key": [
+    "Lokakṣema",
+    "T224.438c12",
+    "健陀羅"
+   ],
+   "level": "校订",
+   "label": "乾闼婆 · 天乐神",
+   "note": "T224.438c12 的上下文列举天众，原表同行的英文注也给出 gandharva。按此义使用短 a。",
+   "refs": [
+    "d381",
+    "gd",
+    "v150"
+   ],
+   "changes": {
+    "2": [
+     "gandhārva",
+     "gandharva"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0438c12"
+  },
+  "153": {
+   "key": [
+    "Lokakṣema",
+    "T224.431a15; T224.451a13",
+    "優婆夷"
+   ],
+   "level": "校订",
+   "label": "优婆夷 · 在家女弟子",
+   "note": "梵语和巴利语的女性词目均用 upāsikā。原表两栏均写作短 a，按词目补明末元音。犍陀罗语不随之改写。",
+   "refs": [
+    "d615",
+    "dn16",
+    "prajna",
+    "v153"
+   ],
+   "changes": {
+    "2": [
+     "upāsika",
+     "upāsikā"
+    ],
+    "3": [
+     "upāsika",
+     "upāsikā"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0431a15"
+  },
+  "154": {
+   "key": [
+    "Lokakṣema",
+    "T418.905.1",
+    "優婆洹"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v154"
+   ],
+   "changes": {},
+   "variant": "優陂洹",
+   "at": "T13n0418.0905a29"
+  },
+  "155": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.3",
+    "優波洹"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v155"
+   ],
+   "changes": {},
+   "variant": "優彼洹",
+   "at": "T10n0280.0445c03"
+  },
+  "156": {
+   "key": [
+    "Lokakṣema",
+    "T224.471c10",
+    "優鉢羅"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v156"
+   ],
+   "changes": {},
+   "variant": "優鉢蓮",
+   "at": "T08n0224.0471c10"
+  },
+  "162": {
+   "key": [
+    "Lokakṣema",
+    "T224.435.1; T224.446c5; T224.457c22; T224.460a6",
+    "剎"
+   ],
+   "level": "对照",
+   "label": "刹 · 佛土",
+   "note": "原表并列 kestra 与 kṣetra。梵语“国土”通常取 kṣetra，原表也用 Ks 标出这一释读，保留并列关系。",
+   "refs": [
+    "prajna",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "169": {
+   "key": [
+    "Lokakṣema",
+    "T418.918.3",
+    "和論"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v169"
+   ],
+   "changes": {},
+   "variant": "和輪",
+   "at": "T13n0418.0918c18"
+  },
+  "171": {
+   "key": [
+    "Lokakṣema",
+    "T224.431.a1",
+    "因坁"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v171"
+   ],
+   "changes": {},
+   "variant": "因坻",
+   "at": "T08n0224.0431a01"
+  },
+  "172": {
+   "key": [
+    "Lokakṣema",
+    "T418.903.1",
+    "因坁達"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v172"
+   ],
+   "changes": {},
+   "variant": "因坻達",
+   "at": "T13n0418.0903a12"
+  },
+  "174": {
+   "key": [
+    "Lokakṣema",
+    "T418.903.1",
+    "墮舍利"
+   ],
+   "level": "校订",
+   "label": "毗舍离 · 巴利词目",
+   "note": "地名按巴利词目 Vesālī 列出。经文里的 vesāliṃ、vesāliyaṃ 是随语法变化的形式，不能据此统一改写所有短 i。",
+   "refs": [
+    "dn16"
+   ],
+   "changes": {
+    "3": [
+     "Vesāli",
+     "Vesālī"
+    ]
+   },
+   "variant": "",
+   "at": ""
+  },
+  "176": {
+   "key": [
+    "Lokakṣema",
+    "T280.446.1",
+    "夷呵那坁提"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v176"
+   ],
+   "changes": {},
+   "variant": "夷阿那坭提",
+   "at": "T10n0280.0446a08"
+  },
+  "180": {
+   "key": [
+    "Lokakṣema",
+    "T224.465a7",
+    "尼惟先"
+   ],
+   "level": "校订",
+   "label": "非想非非想处 · 括注补全",
+   "note": "“尼惟先”只对应词首，括号标示补出的部分。梵语 āyatana 和 upaga 相接，末尾的 a 与开头的 u 合为 o。较早的译音表和《二万五千颂般若》都有 -āyatanopaga，规范连写为 naivasaṃjñānāsaṃjñāyatanopaga。巴利经文作 nevasaññānāsaññāyatanūpagā。犍陀罗语仍按底表保留 -yadana。",
+   "refs": [
+    "prajna",
+    "earlier",
+    "an924",
+    "gram",
+    "btd"
+   ],
+   "changes": {
+    "2": [
+     "naivasaṃ (jñānāsaṃjñāyatana-paga)",
+     "naivasaṃ (jñānāsaṃjñāyatanopaga)"
+    ]
+   },
+   "variant": "",
+   "at": "",
+   "aliases": {
+    "2": [
+     "naivasaṃjñānāsaṃjñāyatanopaga"
+    ],
+    "3": [
+     "nevasaññānāsaññāyatanūpaga",
+     "nevasaññānāsaññāyatanūpagā"
+    ]
+   }
+  },
+  "183": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a12; T224.439c23",
+    "廅"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "此本以“𤸱”起首，原表作“廅”。可对看第 359 行的无量光天。",
+   "refs": [
+    "btd",
+    "v183"
+   ],
+   "changes": {},
+   "variant": "𤸱",
+   "at": "T08n0224.0435a12"
+  },
+  "184": {
+   "key": [
+    "Lokakṣema",
+    "T224.435.1; T224.439c23",
+    "廅波摩那"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "此本以“𤸱”起首，原表作“廅”。可对看第 359 行的无量光天。",
+   "refs": [
+    "btd",
+    "v184"
+   ],
+   "changes": {},
+   "variant": "𤸱波摩那",
+   "at": "T08n0224.0435a12"
+  },
+  "186": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c6; T224.438a-16",
+    "彌勒"
+   ],
+   "level": "对照",
+   "label": "行号对照",
+   "note": "电子本同一栏可见该词，起始行与原引不同。可能涉及跨行、概括引文或不同计行方法。",
+   "refs": [
+    "btd",
+    "v186"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0425c08"
+  },
+  "188": {
+   "key": [
+    "Lokakṣema",
+    "T224.434a16",
+    "忉利迦翼"
+   ],
+   "level": "待考",
+   "label": "语种栏位待考",
+   "note": "巴利《相应部》9.6 有 tāvatiṁsakāyikā devatā，可对读其中的 kāyikā。原表巴利栏写 °kayiga，近于第 326 行的犍陀罗语 kayiga。经文可以说明巴利语的写法，但原表用意仍待核实。",
+   "refs": [
+    "sn96",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "",
+   "aliases": {
+    "3": [
+     "tāvatiṁsakāyikā",
+     "tāvatiṃsakāyikā",
+     "kāyikā"
+    ]
+   }
+  },
+  "191": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a13f",
+    "惟于潘"
+   ],
+   "level": "对照",
+   "label": "行号对照",
+   "note": "电子本同一栏可见该词，起始行与原引不同。可能涉及跨行、概括引文或不同计行方法。",
+   "refs": [
+    "btd",
+    "v191"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0435a14"
+  },
+  "192": {
+   "key": [
+    "Lokakṣema",
+    "T224.446.2",
+    "惟夷羅"
+   ],
+   "level": "待考",
+   "label": "定位待核",
+   "note": "按原表标出的 T224.446.2，当前电子本未检出连续的“惟夷羅”。未找到把握足够的对应字串，暂存原文。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "197": {
+   "key": [
+    "Lokakṣema",
+    "T626.404.2",
+    "惟首陀"
+   ],
+   "level": "待考",
+   "label": "语种栏位待考",
+   "note": "visodheti 见于巴利语。两列 viśose(di)? 与 visodhe(ti?) 的归属值得检查，原表均有问号，此处不自行交换。",
+   "refs": [
+    "dpd",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "198": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.3",
+    "𢜪那師利"
+   ],
+   "level": "待考",
+   "label": "智吉 · 人名词素",
+   "note": "Nattier 第 117 页所拟 Jñānaśrī 与本行梵语相合。第 307 行的梵语也相同，犍陀罗语栏却分别写 ñatva+śiri 和 ñana+śiri，首项对应待考。",
+   "refs": [
+    "nattier",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "199": {
+   "key": [
+    "Lokakṣema",
+    "T418.917.3",
+    "拘利"
+   ],
+   "level": "待考",
+   "label": "原表附注编码损坏",
+   "note": "原表犍陀罗语附注含三个替代字符，不能由此恢复犍陀罗字母。保留能读出的 koḍ²i，缺文不作猜补。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "201": {
+   "key": [
+    "Lokakṣema",
+    "T626.399.1",
+    "拘束"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v201"
+   ],
+   "changes": {},
+   "variant": "拘速",
+   "at": "T15n0626.0399a01"
+  },
+  "207": {
+   "key": [
+    "Lokakṣema",
+    "T313.753.3",
+    "揵沓惒"
+   ],
+   "level": "待考",
+   "label": "乾闼婆 · 元音长短",
+   "note": "原表已经标出元音长短或候选词的疑问。可参照第 150 行的 gandharva，保留本行的异写和问号。",
+   "refs": [
+    "gd",
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "216": {
+   "key": [
+    "Lokakṣema",
+    "T224.431b17",
+    "摩祇"
+   ],
+   "level": "待考",
+   "label": "解毒药草 · 汉字异文",
+   "note": "《八千颂般若》的 maghī 是能解毒的药草，本处经文也讲蛇与解毒。梵语药名有据，保留 maghī。汉译字形在译音表作“摩祇”，所查 CBETA 经文作“摩舐”，用字仍需比对其他版本。",
+   "refs": [
+    "ashta",
+    "btd",
+    "v216"
+   ],
+   "changes": {},
+   "variant": "摩舐",
+   "at": "T08n0224.0431b17"
+  },
+  "224": {
+   "key": [
+    "Lokakṣema",
+    "T458.438.2",
+    "摩訶迦樓那"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v224"
+   ],
+   "changes": {},
+   "variant": "摩呵迦婁那",
+   "at": "T14n0458.0438b14"
+  },
+  "227": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c6",
+    "文殊師利"
+   ],
+   "level": "对照",
+   "label": "行号对照",
+   "note": "电子本同一栏可见该词，起始行与原引不同。可能涉及跨行、概括引文或不同计行方法。",
+   "refs": [
+    "btd",
+    "v227"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0425c08"
+  },
+  "235": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a11",
+    "梵弗逮"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v235"
+   ],
+   "changes": {},
+   "variant": "梵弗還",
+   "at": "T08n0224.0435a11"
+  },
+  "238": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a11",
+    "梵波產"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v238"
+   ],
+   "changes": {},
+   "variant": "梵波𤸱",
+   "at": "T08n0224.0435a11"
+  },
+  "244": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.2",
+    "檀那師利"
+   ],
+   "level": "待考",
+   "label": "檀那师利",
+   "note": "原表 dhanśrī 可能缺少元音。Nattier 对读 T280、T281 后拟为 Dhanaśrī（第 116 页北方一栏）。《翻梵语》释“施吉”，另可从 dāna 和 śrī 理解，拟为 Dānaśrī。两者均属复原，保留原表，供分别检索。",
+   "refs": [
+    "nattier",
+    "ti",
+    "btd",
+    "v244"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T10n0280.0445b29",
+   "aliases": {
+    "2": [
+     "Dhanaśrī",
+     "Dānaśrī"
+    ]
+   }
+  },
+  "254": {
+   "key": [
+    "Lokakṣema",
+    "T224.470a21",
+    "沙羅伊檀"
+   ],
+   "level": "待考",
+   "label": "六处 · 归属重出",
+   "note": "第 31、254 行同指 T224.470a21 的“沙羅伊檀”，两行译经团队却不同。T224 卷首题支娄迦谶译，宜先按同一经文位置计数。梵语栏又有复数形式和词干的区别。保留底表归属以便复核。",
+   "refs": [
+    "btd",
+    "v254"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0470a21"
+  },
+  "255": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a11; T224.439c23",
+    "波利陀"
+   ],
+   "level": "校订",
+   "label": "少光天",
+   "note": "原表写 parittābaha，同行原注及梵文天名序列支持 parīttābha。后半是 ābha（光），不能多分出一个 a。",
+   "refs": [
+    "d60",
+    "prajna",
+    "v255"
+   ],
+   "changes": {
+    "2": [
+     "parittābaha",
+     "parīttābha"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0439c23"
+  },
+  "257": {
+   "key": [
+    "Lokakṣema",
+    "T626.391.3",
+    "波坁槃拘利"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v257"
+   ],
+   "changes": {},
+   "variant": "波坻槃拘利",
+   "at": "T15n0626.0391c02"
+  },
+  "262": {
+   "key": [
+    "Lokakṣema",
+    "T313.757.1",
+    "波羅尼蜜和耶越"
+   ],
+   "level": "校订",
+   "label": "他化自在天",
+   "note": "第 263 行与般若经的梵文天名都支持 vaśavartin。此处把原表 vasa 中的 s 校作 ś。",
+   "refs": [
+    "prajna",
+    "btd",
+    "v262"
+   ],
+   "changes": {
+    "2": [
+     "paranirmitavasavartin",
+     "paranirmitavaśavartin"
+    ]
+   },
+   "variant": "",
+   "at": "T11n0313.0757a15"
+  },
+  "265": {
+   "key": [
+    "Lokakṣema",
+    "T224.431a1",
+    "波耶和提"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v265"
+   ],
+   "changes": {},
+   "variant": "波那和提",
+   "at": "T08n0224.0431a01"
+  },
+  "281": {
+   "key": [
+    "Lokakṣema",
+    "T313.753.3",
+    "眞陀羅"
+   ],
+   "level": "对照",
+   "label": "经本字形",
+   "note": "引文所用的电子本与底表有字形差异。此处并列两种写法，后汉音、上古音、中古音和拼音仍跟随原表汉字。",
+   "refs": [
+    "btd",
+    "v281"
+   ],
+   "changes": {},
+   "variant": "真陀羅",
+   "at": "T11n0313.0753c02"
+  },
+  "288": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c4; T224.478b9",
+    "羅閱祇"
+   ],
+   "level": "校订",
+   "label": "王舍城",
+   "note": "Rājagṛha 的后半是 gṛha（房舍）。ṛ 是成音节的元音，梵文经首有处格 rājagṛhe。巴利语 rājagaha 和犍陀罗语 rayagaha 保持原写。",
+   "refs": [
+    "prajna",
+    "v288"
+   ],
+   "changes": {
+    "2": [
+     "rājagrha",
+     "rājagṛha"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0425c06"
+  },
+  "290": {
+   "key": [
+    "Lokakṣema",
+    "T280445.1",
+    "羅隣師利"
+   ],
+   "level": "校订",
+   "label": "罗邻师利 · 转写和定位",
+   "note": "沿用原表 ratna 的分析，末尾 śrí 按通行转写校为 śrī。原表位置缺分隔符，CBETA 在 445b25 作“羅隣師利”，446b11 又作“羅鄰師利”。《翻梵语》另释“人王吉”，人名还原仍有分歧。",
+   "refs": [
+    "sr",
+    "ti",
+    "v290"
+   ],
+   "changes": {
+    "1": [
+     "T280445.1",
+     "T280.445b25"
+    ],
+    "2": [
+     "ratnaśrí",
+     "ratnaśrī"
+    ]
+   },
+   "variant": "",
+   "at": "T10n0280.0445b25"
+  },
+  "291": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.3",
+    "羅隣洹"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v291"
+   ],
+   "changes": {},
+   "variant": "羅憐洹",
+   "at": "T10n0280.0445c11"
+  },
+  "300": {
+   "key": [
+    "Lokakṣema",
+    "T224.462a1; T224.462a10",
+    "舍怛羅"
+   ],
+   "level": "校订",
+   "label": "师 · 巴利语",
+   "note": "原表英文注把巴利语 satthar 与试拟的犍陀罗语 *śatthar 分开。巴利语栏按词干 satthar 校读，常见主格为 satthā。",
+   "refs": [
+    "dps",
+    "btd",
+    "v300"
+   ],
+   "changes": {
+    "3": [
+     "śatthar",
+     "satthar"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0462a01"
+  },
+  "301": {
+   "key": [
+    "Lokakṣema",
+    "T224.438b25",
+    "般泥曰"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "此处原文连写四字，末字的切分需要参照全句。原表的三字形式中间少一个“洹”。",
+   "refs": [
+    "btd",
+    "v301"
+   ],
+   "changes": {},
+   "variant": "般泥洹曰",
+   "at": "T08n0224.0438b25"
+  },
+  "304": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c8",
+    "般若波羅蜜"
+   ],
+   "level": "对照",
+   "label": "般若波罗蜜 · 重出",
+   "note": "第 304、305 行的字形、译经团队和定位一致。Coblin 拟音、编号与英文注的完整度不同。保留两条资料，统计经文例证时宜合计为一处。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "305": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c8",
+    "般若波羅蜜"
+   ],
+   "level": "对照",
+   "label": "般若波罗蜜 · 重出",
+   "note": "第 304、305 行的字形、译经团队和定位一致。Coblin 拟音、编号与英文注的完整度不同。保留两条资料，统计经文例证时宜合计为一处。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "308": {
+   "key": [
+    "Lokakṣema",
+    "T626.393.1",
+    "茶毘"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v308"
+   ],
+   "changes": {},
+   "variant": "荼毘",
+   "at": "T15n0626.0393a02"
+  },
+  "327": {
+   "key": [
+    "Lokakṣema",
+    "T458.435.2",
+    "迦華"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "底表末字作“華”，本版电子经文作“葉”。第 118、120、327 行有同一差别。引用此本时应查“葉”，本条原拟音仍按“華”保留。",
+   "refs": [
+    "btd",
+    "v327"
+   ],
+   "changes": {},
+   "variant": "迦葉",
+   "at": "T14n0458.0435b10"
+  },
+  "332": {
+   "key": [
+    "Lokakṣema",
+    "T458.435.2",
+    "邠耨文陀弗"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v332"
+   ],
+   "changes": {},
+   "variant": "邠利文陀弗",
+   "at": "T14n0458.0435b11"
+  },
+  "333": {
+   "key": [
+    "Lokakṣema",
+    "T224.427b29",
+    "邠那文陀弗"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v333"
+   ],
+   "changes": {},
+   "variant": "邠祁文陀弗",
+   "at": "T08n0224.0427b29"
+  },
+  "334": {
+   "key": [
+    "Lokakṣema",
+    "T224.430a14",
+    "邠那文陀羅弗"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v334"
+   ],
+   "changes": {},
+   "variant": "邠祁文陀羅弗",
+   "at": "T08n0224.0430a14"
+  },
+  "352": {
+   "key": [
+    "Lokakṣema",
+    "",
+    "阿會波羅"
+   ],
+   "level": "待考",
+   "label": "原表未给出经文位置",
+   "note": "本条底表的位置为空。其他栏的相似条目不能直接补作此处的出处。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "356": {
+   "key": [
+    "Lokakṣema",
+    "",
+    "阿波修天"
+   ],
+   "level": "待考",
+   "label": "原表未给出经文位置",
+   "note": "本条底表的位置为空。其他栏的相似条目不能直接补作此处的出处。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "357": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a13",
+    "阿波摩修"
+   ],
+   "level": "校订",
+   "label": "无量净天",
+   "note": "原表的 n 按第 358 行和梵文天名校为 ṇ。词尾 śubha 对应“净”。须与第 359 行的无量光天区分。巴利《中部》120 §20.7 有 appamāṇasubhā devā，主栏列词干。原表的 appamaññā+subha 是构词提示，保留供查对。",
+   "refs": [
+    "mn120s",
+    "d18",
+    "prajna",
+    "v357"
+   ],
+   "changes": {
+    "2": [
+     "apramānaśubha",
+     "apramāṇaśubha"
+    ],
+    "3": [
+     "appamaññā+subha",
+     "appamāṇasubha"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0435a13",
+   "aliases": {
+    "3": [
+     "appamāṇasubhā"
+    ]
+   }
+  },
+  "358": {
+   "key": [
+    "Lokakṣema",
+    "T280.446.1",
+    "阿波摩羞"
+   ],
+   "level": "校订",
+   "label": "无量净天",
+   "note": "本行保留原表的 ṇ。对看第 357、360 行，同一个天名在转写时出现了 n 和 ṇ 两种标法。巴利《中部》120 §20.7 有 appamāṇasubhā devā，主栏列词干。原表的 appamaññā+subha 是构词提示，保留供查对。",
+   "refs": [
+    "mn120s",
+    "prajna",
+    "d18"
+   ],
+   "changes": {
+    "3": [
+     "appamaññā+subha",
+     "appamāṇasubha"
+    ]
+   },
+   "variant": "",
+   "at": "",
+   "aliases": {
+    "3": [
+     "appamāṇasubhā"
+    ]
+   }
+  },
+  "359": {
+   "key": [
+    "Lokakṣema",
+    "T224.467b9",
+    "阿波摩那"
+   ],
+   "level": "校订",
+   "label": "无量光天 · 对应词存疑",
+   "note": "依辛嶋对 T224.467b9 的校读，梵语首选 apramāṇābha（无量光天）。巴利《中部》120 §19.8 见 appamāṇābhā devā，主栏依此列词干。原表的 appamaññā+subha 是另一组构词提示。犍陀罗语与试拟 IPA 仍照录旧配词，不能作为新校词的对应音。",
+   "refs": [
+    "mn120a",
+    "d18",
+    "prajna",
+    "v359"
+   ],
+   "changes": {
+    "2": [
+     "apramānaśubha",
+     "apramāṇābha"
+    ],
+    "3": [
+     "appamaññā+subha",
+     "appamāṇābha"
+    ]
+   },
+   "variant": "",
+   "at": "T08n0224.0467b09",
+   "aliases": {
+    "3": [
+     "appamāṇābhā"
+    ]
+   }
+  },
+  "360": {
+   "key": [
+    "Lokakṣema",
+    "T224.439c24",
+    "阿波摩首訶"
+   ],
+   "level": "校订",
+   "label": "无量净天",
+   "note": "原表的 n 按第 358 行和梵文天名校为 ṇ。词尾 śubha 对应“净”。须与第 359 行的无量光天区分。本版 CBETA 作“訶波摩首訶”，音译表与词典另作“阿”。巴利《中部》120 §20.7 有 appamāṇasubhā devā，主栏列词干。原表的 appamaññā+subha 是构词提示，保留供查对。",
+   "refs": [
+    "mn120s",
+    "d18",
+    "prajna",
+    "v360"
+   ],
+   "changes": {
+    "2": [
+     "apramānaśubha",
+     "apramāṇaśubha"
+    ],
+    "3": [
+     "appamaññā+subha",
+     "appamāṇasubha"
+    ]
+   },
+   "variant": "訶波摩首訶",
+   "at": "T08n0224.0439c24",
+   "aliases": {
+    "3": [
+     "appamāṇasubhā"
+    ]
+   }
+  },
+  "373": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.3",
+    "阿輪那"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v373"
+   ],
+   "changes": {},
+   "variant": "阿輸那",
+   "at": "T10n0280.0445c02"
+  },
+  "379": {
+   "key": [
+    "Lokakṣema",
+    "T280.445.1",
+    "阿闍"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v379"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T10n0280.0445b28"
+  },
+  "383": {
+   "key": [
+    "Lokakṣema",
+    "T224.477a29",
+    "阿隣尼"
+   ],
+   "level": "对照",
+   "label": "陀罗尼 · 长短异写",
+   "note": "原表注释也采用短 i 的写法。常见词目作 dhāraṇī，参第 388 行。短式不机械改长。CBETA 此处作“陀隣尼”。",
+   "refs": [
+    "dharani",
+    "btd",
+    "v383"
+   ],
+   "changes": {},
+   "variant": "陀隣尼",
+   "at": "T08n0224.0477a29"
+  },
+  "385": {
+   "key": [
+    "Lokakṣema",
+    "T418.903.1",
+    "阿難邠坁"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v385"
+   ],
+   "changes": {},
+   "variant": "阿難邠坻",
+   "at": "T13n0418.0903a11"
+  },
+  "387": {
+   "key": [
+    "Lokakṣema",
+    "T626.395.1",
+    "阿鼻"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v387"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T15n0626.0395c27"
+  },
+  "388": {
+   "key": [
+    "Lokakṣema",
+    "T418.903.1",
+    "陀憐尼"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v388"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T13n0418.0903c21"
+  },
+  "391": {
+   "key": [
+    "Lokakṣema",
+    "T418.903.1",
+    "難頭和頭"
+   ],
+   "level": "待考",
+   "label": "经本候选",
+   "note": "这里列出引文范围内的近似字串，供核对异文、用字与切分。音译表可能据另一底本或校读，暂保留其字形与拟音。",
+   "refs": [
+    "btd",
+    "v391"
+   ],
+   "changes": {},
+   "variant": "難頭和難",
+   "at": "T13n0418.0903a19"
+  },
+  "396": {
+   "key": [
+    "Lokakṣema",
+    "T224.425c5; T224.438a-16",
+    "須菩提"
+   ],
+   "level": "对照",
+   "label": "行号对照",
+   "note": "电子本同一栏可见该词，起始行与原引不同。可能涉及跨行、概括引文或不同计行方法。",
+   "refs": [
+    "btd",
+    "v396"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T08n0224.0425c07"
+  },
+  "397": {
+   "key": [
+    "Lokakṣema",
+    "T224.435a15",
+    "須䠠"
+   ],
+   "level": "待考",
+   "label": "犍陀罗语对照待考",
+   "note": "原表在 sagara 后标出两个问号。该词还见于第 253 行“沙竭”，此处对应的是天名 Sudṛśa。未经核实，暂不据此推出音变。",
+   "refs": [
+    "btd"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": ""
+  },
+  "405": {
+   "key": [
+    "Lokakṣema",
+    "T313.752.2",
+    "魔羅"
+   ],
+   "level": "待考",
+   "label": "同经另见",
+   "note": "本版电子经文的原引栏内未直接找到这串字，另处可见相同字形。重出不等于同一处，经文位置暂依原表。",
+   "refs": [
+    "btd",
+    "v405"
+   ],
+   "changes": {},
+   "variant": "",
+   "at": "T11n0313.0758b18"
+  }
+ },
+ "source": "https://zenodo.org/records/14885154",
+ "loci": [
+  [
+   "complex"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0394b12",
+   "0394b12"
+  ],
+  [
+   "line",
+   "T02n0112",
+   "0504c29",
+   "0504c29"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494b23",
+   "0494b23"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0495a03",
+   "0495a03"
+  ],
+  [
+   "absent",
+   "T15n0607",
+   "0230c09",
+   ""
+  ],
+  [
+   "line",
+   "T02n0099",
+   "0025c03",
+   "0025c03"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494a18",
+   "0494a18"
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503c18",
+   "0503c18"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0493a13",
+   "0493a13"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0238b26",
+   "0238b26"
+  ],
+  [
+   "line",
+   "T15n0607",
+   "0230c09",
+   "0230c09"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0877c29",
+   "0877c29"
+  ],
+  [
+   "absent",
+   "T01n0032",
+   "0816c28",
+   ""
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494a19",
+   "0494a19"
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503c17",
+   "0503c17"
+  ],
+  [
+   "line",
+   "T01n0031",
+   "0813a08",
+   "0813a08"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0493a07",
+   "0493a07"
+  ],
+  [
+   "line",
+   "T01n0014",
+   "0241c25",
+   "0241c25"
+  ],
+  [
+   "absent",
+   "T13n0397",
+   "0407a01",
+   ""
+  ],
+  [
+   "complex"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0877a11",
+   "0877a11"
+  ],
+  [
+   "line",
+   "T15n0607",
+   "0232c27",
+   "0232c27"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0234b13",
+   "0234b13"
+  ],
+  [
+   "line",
+   "T02n0112",
+   "0505a23",
+   "0505a23"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0495a17",
+   "0495a17"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470a21",
+   "0470a21"
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503c11",
+   "0503c11"
+  ],
+  [
+   "absent",
+   "T02n0109",
+   "0503b05",
+   ""
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503b16",
+   "0503b16"
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0405a20",
+   "0405a20"
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503c18",
+   "0503c18"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494b26",
+   "0494b26"
+  ],
+  [
+   "line",
+   "T01n0032",
+   "0814b27",
+   "0814b27"
+  ],
+  [
+   "line",
+   "T02n0112",
+   "0504c29",
+   "0504c29"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0238c14",
+   "0238c14"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T01n0098",
+   "0922b09",
+   "0922b09"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0233b27",
+   "0233b27"
+  ],
+  [
+   "absent",
+   "T02n0112",
+   "0504c29",
+   ""
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0395b03",
+   "0395b03"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0493a09",
+   "0493a09"
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0405a22",
+   "0405a22"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0879b15",
+   "0879b15"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494b24",
+   "0494b24"
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0395a25",
+   "0395a25"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0875c26",
+   "0875c26"
+  ],
+  [
+   "line",
+   "T15n0607",
+   "0236b16",
+   "0236b16"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "near",
+   "T15n0607",
+   "0232c08",
+   "0232c28"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0238b23",
+   "0238b23"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0498a01",
+   "0498a01"
+  ],
+  [
+   "line",
+   "T13n0397",
+   "0395a28",
+   "0395a28"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0879b15",
+   "0879b15"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0496b17",
+   "0496b17"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T02n0109",
+   "0503c13",
+   "0503c13"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0498b26",
+   "0498b26"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0494b28",
+   "0494b28"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T01n0014",
+   "0241c26",
+   "0241c26"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0496b16",
+   "0496b16"
+  ],
+  [
+   "line",
+   "T02n0101",
+   "0496b22",
+   "0496b22"
+  ],
+  [
+   "line",
+   "T02n0150A",
+   "0877a12",
+   "0877a12"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "line",
+   "T01n0013",
+   "0234b13",
+   "0234b13"
+  ],
+  [
+   "absent",
+   "T04n0196",
+   "0157b",
+   ""
+  ],
+  [
+   "elsewhere",
+   "T03n0184",
+   "0464b",
+   "0464a29"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0153c",
+   "0153c04"
+  ],
+  [
+   "absent",
+   "T04n0196",
+   "0149c",
+   ""
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0465c",
+   "0465c05"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0472b",
+   "0472b13"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0469c",
+   "0469c02"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0461a",
+   "0461a07"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0155b",
+   "0155b20"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0461a",
+   "0461a14"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0148a",
+   "0148a24"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c27"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0161b",
+   "0161b23"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0153c",
+   "0153c04"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c26"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0150c",
+   "0150c17"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0461b",
+   "0461b17"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c08"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c27"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0462b",
+   "0462b20"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0161b",
+   "0161b12"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0149c",
+   "0149c19"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c21"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c08"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0147c",
+   "0147c29"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0462b",
+   "0462b19"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0149c",
+   "0149c18"
+  ],
+  [
+   "elsewhere",
+   "T03n0184",
+   "0468a",
+   "0468b11"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0163b",
+   "0163b18"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0157a",
+   "0157a15"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0156c",
+   "0156c17"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0161b",
+   "0161b23"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0163b",
+   "0163b19"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0462b",
+   "0462b21"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0462b",
+   "0462b21"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0465c",
+   "0465c07"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0461a",
+   "0461a07"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0154a",
+   "0154a27"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0463c",
+   "0463c18"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0151c",
+   "0151c29"
+  ],
+  [
+   "absent",
+   "T04n0196",
+   "0151c",
+   ""
+  ],
+  [
+   "elsewhere",
+   "T04n0196",
+   "0153a",
+   "0153b11"
+  ],
+  [
+   "absent",
+   "T04n0196",
+   "0151c",
+   ""
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0153c",
+   "0153c01"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0150c",
+   "0150c07"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0161b",
+   "0161b24"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0464a",
+   "0464a28"
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0468a",
+   "0468a12"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0150c",
+   "0150c17"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0155a",
+   "0155a12"
+  ],
+  [
+   "absent",
+   "T03n0184",
+   "0469b",
+   ""
+  ],
+  [
+   "column",
+   "T03n0184",
+   "0465b",
+   "0465b17"
+  ],
+  [
+   "column",
+   "T04n0196",
+   "0163b",
+   "0163b19"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0405a",
+   "0405a26"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0902c",
+   "0902c29"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0427c",
+   "0427c01"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0437b",
+   "0437b22"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0400a",
+   "0400a01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0426b01",
+   "0426b01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429a28",
+   "0429a28"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0908c",
+   "0908c01"
+  ],
+  [
+   "absent",
+   "T14n0458",
+   "0437b",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c11",
+   "0471c11"
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0446a",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a01",
+   "0435a01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a02",
+   "0431a02"
+  ],
+  [
+   "blank"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439b11",
+   "0439b11"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a19"
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0446a",
+   ""
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0906a",
+   "0906a07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0438c12",
+   "0438c12"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0427b",
+   "0427b29"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a15",
+   "0431a15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a15",
+   "0431a15"
+  ],
+  [
+   "absent",
+   "T13n0418",
+   "0905a",
+   ""
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0445c",
+   ""
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0471c10",
+   ""
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445a",
+   "0445a02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c06",
+   "0439c06"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a04",
+   "0435a04"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0454a21",
+   "0454a21"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0754a",
+   "0754a11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0446c05",
+   "0446c05"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0913c",
+   "0913c14"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a10"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b29"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c12",
+   "0471c12"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a09"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0759a",
+   "0759a07"
+  ],
+  [
+   "absent",
+   "T13n0418",
+   "0918c",
+   ""
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a12"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0431a01",
+   ""
+  ],
+  [
+   "absent",
+   "T13n0418",
+   "0903a",
+   ""
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a09"
+  ],
+  [
+   "elsewhere",
+   "T13n0418",
+   "0903a",
+   "0905a27"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c07"
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0446a",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0451a15",
+   "0451a15"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0438a",
+   "0438a10"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434b03",
+   "0434b03"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0465a07",
+   "0465a07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c11",
+   "0439c11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470c22",
+   "0470c22"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0435a12",
+   ""
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0435a",
+   ""
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a18"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0425c06",
+   "0425c08"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0430a25",
+   "0430a25"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434a16",
+   "0434a16"
+  ],
+  [
+   "complex"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0389a",
+   "0389a23"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0435a13",
+   "0435a14"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0446b",
+   ""
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0394b",
+   "0394b04"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0404b",
+   "0404b23"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434b04",
+   "0434b04"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c11"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0404b",
+   "0404b23"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c19"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0917c",
+   "0917c26"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c10",
+   "0471c10"
+  ],
+  [
+   "absent",
+   "T15n0626",
+   "0399a",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429a19",
+   "0429a19"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0401c",
+   "0401c28"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a07",
+   "0431a07"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0405a",
+   "0405a18"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753b",
+   "0753b15"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753c",
+   "0753c01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470c22",
+   "0470c22"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470a12",
+   "0470a12"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c05",
+   "0471c05"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753c",
+   "0753c02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0430a14",
+   "0430a14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a11",
+   "0435a11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0430a15",
+   "0430a15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0438c12",
+   "0438c12"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0431b17",
+   ""
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445a",
+   "0445a06"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0425c",
+   "0425c05"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0468c12",
+   "0468c12"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0435b",
+   "0435b11"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0902c",
+   "0902c27"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0427b15",
+   "0427b15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0427c29",
+   "0427c29"
+  ],
+  [
+   "absent",
+   "T14n0458",
+   "0438b",
+   ""
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a10"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a19"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0425c06",
+   "0425c08"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0465c09",
+   "0465c09"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a10"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c23",
+   "0471c23"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0455a23",
+   "0455a23"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a01",
+   "0431a01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c22",
+   "0439c22"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0435a11",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a27",
+   "0431a27"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c22",
+   "0439c22"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0435a11",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429a12",
+   "0429a12"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c18"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b21"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0389a",
+   "0389a21"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434b03",
+   "0434b03"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b29"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a19"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0756a",
+   "0756a09"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c10"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a14",
+   "0431a14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0432b02",
+   "0432b02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a14",
+   "0431a14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c25",
+   "0439c25"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0397a",
+   "0397a13"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a19"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470a21",
+   "0470a21"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a11",
+   "0435a11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c24",
+   "0439c24"
+  ],
+  [
+   "absent",
+   "T15n0626",
+   "0391c",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434a09",
+   "0434a09"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a13",
+   "0435a13"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a25"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0468b09",
+   "0468b09"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0757a",
+   "0757a15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a08",
+   "0435a08"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0430b24",
+   "0430b24"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0431a01",
+   ""
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b25"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0757a",
+   "0757a01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0440b14",
+   "0440b14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434a09",
+   "0434a09"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c15"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c07"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0391a",
+   "0391a14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0433c07",
+   "0433c07"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c19"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c01",
+   "0439c01"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a20"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c07"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a26"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0438c12",
+   "0438c12"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0435b",
+   "0435b10"
+  ],
+  [
+   "absent",
+   "T11n0313",
+   "0753c",
+   ""
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0438c",
+   "0438c02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0428c10",
+   "0428c10"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434b05",
+   "0434b05"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a07"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0399a",
+   "0399a01"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0393a",
+   "0393a02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0478b09",
+   "0478b09"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0404b",
+   "0404b07"
+  ],
+  [
+   "unparsed"
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0445c",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0467c01",
+   "0467c01"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0438a",
+   "0438a15"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0760b",
+   "0760b29"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a26"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c03"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0434b04",
+   "0434b04"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0478b10",
+   "0478b10"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0919b",
+   "0919b22"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0462a01",
+   "0462a01"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0438b25",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0426b17",
+   "0426b17"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0902c",
+   "0902c23"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0425c08",
+   "0425c05"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0425c08",
+   "0425c05"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0433b29",
+   "0433b29"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0389a",
+   "0389a19"
+  ],
+  [
+   "absent",
+   "T15n0626",
+   "0393a",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0425c08",
+   "0425c08"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a02"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0448a18",
+   "0448a18"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0433a",
+   "0433a07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0427c16",
+   "0427c16"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0470c21",
+   "0470c21"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b17"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a11"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0437b",
+   "0437b03"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0913c",
+   "0913c16"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0917c",
+   "0917c27"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c23"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0426a07",
+   "0426a07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0477b13",
+   "0477b13"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0438c12",
+   "0438c12"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0475b18",
+   "0475b18"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753c",
+   "0753c02"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0434a",
+   "0434a16"
+  ],
+  [
+   "absent",
+   "T14n0458",
+   "0435b",
+   ""
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0440b",
+   "0440b17"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a18"
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0404c",
+   "0404c27"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0447b07",
+   "0447b07"
+  ],
+  [
+   "absent",
+   "T14n0458",
+   "0435b",
+   ""
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0427b29",
+   ""
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0430a14",
+   ""
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a09"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0758c",
+   "0758c11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429a11",
+   "0429a11"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a10",
+   "0431a10"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429c19",
+   "0429c19"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0432a26",
+   "0432a26"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0427c05",
+   "0427c05"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0757a",
+   "0757a02"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0905a",
+   "0905a29"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0905a",
+   "0905a07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0441a16",
+   "0441a16"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a14",
+   "0435a14"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0426a17",
+   "0426a17"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0465c21",
+   "0465c21"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445c",
+   "0445c06"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0431a16",
+   "0431a16"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a25"
+  ],
+  [
+   "blank"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0751c",
+   "0751c20"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c25",
+   "0439c25"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0757a",
+   "0757a01"
+  ],
+  [
+   "blank"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a13",
+   "0435a13"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a26"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0467b09",
+   "0467b09"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0439c24",
+   ""
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0394a",
+   "0394a17"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429a28",
+   "0429a28"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0426a06",
+   "0426a06"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0757a",
+   "0757a01"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0462a03",
+   "0462a03"
+  ],
+  [
+   "column",
+   "T08n0224",
+   "0432a",
+   "0432a13"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0432a13",
+   "0432a13"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0437b24",
+   "0437b24"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0437a09",
+   "0437a09"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a20"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753c",
+   "0753c24"
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0440a",
+   "0440a02"
+  ],
+  [
+   "absent",
+   "T10n0280",
+   "0445c",
+   ""
+  ],
+  [
+   "column",
+   "T15n0626",
+   "0404b",
+   "0404b22"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a15",
+   "0435a15"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0445b",
+   "0445b16"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0429b09",
+   "0429b09"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0458a19",
+   "0458a19"
+  ],
+  [
+   "elsewhere",
+   "T10n0280",
+   "0445a",
+   "0445b28"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0452b10",
+   "0452b10"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a15",
+   "0435a15"
+  ],
+  [
+   "absent",
+   "T08n0224",
+   "0477a29",
+   ""
+  ],
+  [
+   "column",
+   "T14n0458",
+   "0435b",
+   "0435b11"
+  ],
+  [
+   "absent",
+   "T13n0418",
+   "0903a",
+   ""
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753c",
+   "0753c01"
+  ],
+  [
+   "elsewhere",
+   "T15n0626",
+   "0395a",
+   "0395c27"
+  ],
+  [
+   "elsewhere",
+   "T13n0418",
+   "0903a",
+   "0903c21"
+  ],
+  [
+   "column",
+   "T11n0313",
+   "0753b",
+   "0753b09"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c19",
+   "0471c19"
+  ],
+  [
+   "absent",
+   "T13n0418",
+   "0903a",
+   ""
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0465c22",
+   "0465c22"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0471c11",
+   "0471c11"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0905a",
+   "0905a09"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a10"
+  ],
+  [
+   "near",
+   "T08n0224",
+   "0425c05",
+   "0425c07"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a15",
+   "0435a15"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a15",
+   "0435a15"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0913c",
+   "0913c04"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0905a",
+   "0905a28"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c26",
+   "0439c26"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0435a12",
+   "0435a12"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0439c25",
+   "0439c25"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0440a01",
+   "0440a01"
+  ],
+  [
+   "elsewhere",
+   "T11n0313",
+   "0752b",
+   "0758b18"
+  ],
+  [
+   "line",
+   "T08n0224",
+   "0475b19",
+   "0475b19"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0912c",
+   "0912c14"
+  ],
+  [
+   "column",
+   "T13n0418",
+   "0903a",
+   "0903a12"
+  ],
+  [
+   "column",
+   "T10n0280",
+   "0446a",
+   "0446a20"
+  ],
+  [
+   "complex"
+  ]
+ ]
+}

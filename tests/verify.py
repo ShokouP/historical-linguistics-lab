@@ -13,7 +13,7 @@ def verify(path,apk):
         key=x[1].decode()
         assert key not in blobs
         blobs[key]=audio(x[2])
-    assert len(blobs)==192
+    assert len(blobs)==194
     assert not any(re.fullmatch(r'z\d{3}|moe(_\d+)?',k) for k in blobs)
     assert b"connect-src 'none'" in html
     common=json.loads(re.search(rb'const COUNT=([^;]+);',html)[1])
@@ -21,6 +21,11 @@ def verify(path,apk):
     assert not any(common[k] for k in ['roots','moe','bs'])
     def load(k):return unpack(blobs[k])
     for p in (ROOT/'web/data').glob('*.gz'):assert blobs[p.stem]==p.read_bytes()
+    pb=load('pboc')
+    assert pb['version']=='26.11.21' and len(pb['rows'])==11353
+    assert len({r[0] for r in pb['rows']})==10045 and common['pboc']==11353
+    assert [r[1] for r in pb['rows'] if r[0]=='行']==['gˤaŋ','gˤaŋh','gˤraŋ','gˤraŋh']
+    assert load('indic')==json.loads((ROOT/'research/han/indic-review.json').read_text('utf-8-sig'))
     old=load('old')
     assert not old['auth'] and all(not any(r[j]for j in (1,2,4,5,6,8,9,10,11,12))for r in old['a'])
     assert sum(len(r[3])+len(r[7]) for r in old['a'])==20114

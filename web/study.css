@@ -114,3 +114,21 @@ body:has(>#listening:not([hidden])){padding-bottom:235px}
  .evSwitch button{font-size:12px}.evSwitch{gap:1px}
  .evNums{font-size:11px;gap:10px}.evNums strong{font-size:17px}
 }
+.pbInline,.pbSiblings,.pbPron{display:flex;align-items:center;gap:7px;flex-wrap:wrap;overflow-wrap:anywhere}
+.pbInline b{color:var(--teal,#225f58);font-size:.83rem;margin-right:5px}
+.timeMatch .pbInline{margin-top:12px}
+.pbText{line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+ol.pbText{margin:8px 0;padding-left:1.6em}
+.pbText li{margin-bottom:.5em}
+.pbPron{font-size:1.35em;padding:0 0 10px}
+.pbSiblings{margin-bottom:12px}
+.pbRead.plain{height:auto;text-align:left;white-space:normal;display:inline;line-height:1.65;padding:1px 0}
+.pbList .char{font-size:1.55em}
+.pbList small,.pbInline small{white-space:normal;overflow-wrap:anywhere}
+.pbSiblings .chip,.pbInline .chip{white-space:normal;min-width:0;overflow-wrap:anywhere;height:auto}
+.pbList td:last-child{max-width:26em}
+.budNote{padding:12px 15px;margin:13px 0;line-height:1.8;border-left:3px solid #337669;background:#f0f6f3;color:#1c3936;border-radius:3px 9px 9px 3px;overflow-wrap:anywhere}
+.budNote p{margin:.4em 0}
+.budNote a{color:#175b53;text-decoration:underline}
+.budOrig{margin:.3em 0;font-size:.88em;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:720px){.pbList td:last-child{max-width:none}.pbRead.plain{max-width:100%}.pbList .chip{font-size:13px}.pbList .char{min-height:32px}}

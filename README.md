@@ -4,9 +4,15 @@
 
 从一个字、一个词义或一条异文开始，核对汉藏语系的词表、拟音与原文。本仓库还收有 [汉藏和印欧研习读本](books/) 和 [南岛语比较资料](austronesian/)。
 
-**[下载 Android 公开版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.0/HanZang-open-1.1.0.apk) · [下载离线单页](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.0/HanZang-open-1.1.0.html) · [版本说明与校验值](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.1.0)**
+**[下载 Android 公开版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.5/HanZang-open-1.1.5.apk) · [下载离线单页](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.5/HanZang-open-1.1.5.html) · [版本说明与校验值](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.1.5)**
 
 Android 8.0 以上，建议使用较新的系统 WebView。电脑端将 HTML 保存到本地后用现代浏览器打开。词表、查读和音频均可离线使用。查阅标有 ↗ 的外部原典需要联网。公开版包名为 `org.hanzang.atlas.open`，可以与原个人研习版并存，收藏各自保存，可用 JSON 迁移。
+
+## 1.1.5 更新
+
+- [文献上古音](research/pboc/)收录 Nulll (PBOC / Philology-Based Old Chinese) 的 [26.11.21 版](https://github.com/Qwert-ly/xtext/releases/tag/26.11.21)，共 11,353 条记录，涉及 10,045 个字形。查“行”可分读四条字义，再点谐声域查看同域字。
+- [汉末佛典译音校记](research/han/indic.md)保留 409 条底表。检索“识无边处”或 TG427，可以对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。20 条记录调整主栏，20 条补充对照，55 条待考。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.1.5/HanZang-indic-1.1.5.csv)可离线筛选。
+- 1.1.5 沿用 1.1.0 的全部点读与读音索引。14,594 段拟音仍由 [ShokouTTS v0.5.0](https://github.com/ShokouP/ShokouTTSv0.5/tree/v0.5.0) 预制。PBOC 新条目用于查证与比较，未配新音。
 
 ## 五个入口
 
@@ -35,6 +41,8 @@ Android 8.0 以上，建议使用较新的系统 WebView。电脑端将 HTML 保
 ```sh
 python web/build.py
 python tests/verify.py
+python research/han/check_review.py --csv dist/HanZang-indic-1.1.5.csv
+python research/pboc/import_data.py --offline
 ```
 
 输出为 `dist/atlas.html`。Android 工具链和签名方法见 [Android 构建说明](android/README.md)。[ShokouTTSv0.5](https://github.com/ShokouP/ShokouTTSv0.5) 是独立的规则式声学合成项目。阅读器不需要安装合成器，不接受自由文本合成，不调用外部语音服务。

@@ -14,7 +14,8 @@
 | 西夏字 | Unicode, Inc. [TangutSources](https://www.unicode.org/Public/18.0.0/ucd/TangutSources.txt)，[tinbreaker 的 tangutdata](https://github.com/tinbreaker/tangutdata/blob/b97b82f2dd10a42776e3ae4e0b739a4e8e262d76/LICENSE)，[英文维基词典模块](https://en.wiktionary.org/wiki/Module:txg/data)及英、中、日文维基词典贡献者 | 字头资料适用 Unicode License v3，tinbreaker 整理的数据为 MIT，维基摘录、重排、辅助翻译为 CC BY-SA 4.0。保留各栏来源、历史版本号、改动说明及三份声明全文。 |
 | 历史音 | Axel Schuessler 的[上古和后汉音表](https://zenodo.org/records/14567004)，Laurent Sagart、Kun Ma 的[上古汉语 250 词](https://zenodo.org/records/4548984) | 许氏两表为 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，整理整音节并补加星号。250 词表采用 CC BY 4.0，合并原表换行，保留页号。 |
 | 中古音及韵书 | [nk2028 的切韵资料](https://github.com/nk2028/tshet-uinh-data)，Alexander Delaporte、Guillaume Jacques 的 [PHONO-ML v1.0.0](https://zenodo.org/records/17349283) | 韵书与韵图 CC0 1.0。转写表 CC BY 4.0，按字头、反切、声母和声调建立唯一对应的索引。 |
-| 汉末佛典 | Julien Baley 的[译音对照资料](https://zenodo.org/records/14885154) | CC BY 4.0。取 17 个有效字段，增补译者中文检索名，附注损坏处加缺字说明。 |
+| 文献上古音 | Nulll (PBOC / Philology-Based Old Chinese) · [26.11.21 版](https://github.com/Qwert-ly/xtext/releases/tag/26.11.21) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。保留 15 个原始字段，未取外部维基词典栏。按原表顺序、拟音、谐声域、释义和注释建立索引。[字段与复查说明](../research/pboc/) |
+| 汉末佛典 | Julien Baley 的[译音对照资料](https://zenodo.org/records/14885154) | CC BY 4.0。取 17 个有效字段，增补译者中文检索名，附注损坏处加缺字说明。95 条资料另作[校记与对照](../research/han/indic.md)，不改底表。 |
 | 字形与拼音 | [Unicode, Inc. 的 UCD](https://www.unicode.org/Public/18.0.0/ucd/)、[OpenCC](https://github.com/BYVoid/OpenCC)、[python-pinyin](https://github.com/mozillazg/python-pinyin) | 选取单字字段，合并繁简异体与拼音。分别保留 Unicode License v3、Apache 2.0、MIT 署名和许可。 |
 
 ## 不随公开数据提供
@@ -25,4 +26,3 @@
 - [RIME 上古音转录](https://github.com/Hulenkius/RIME_OC_collections)和[白一平、沙加尔作者表](https://sites.lsa.umich.edu/ocbaxtersagart/)未确认可再分发的明确许可，不附转录、原行号与标记。另行发布的许氏表与 250 词资料依各自授权保留。
 
 以上收录项目未见单独的 CC BY-NC 限制。字体、程序组件与音频的授权各自独立。
-

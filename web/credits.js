@@ -28,7 +28,7 @@ async function help(k){
  para('收藏包括栏目与筛选条件。收藏存于本机浏览器，可另存 JSON 备份。CSV 导出当前筛选的全部结果。'+(PUBLIC?'导入其他版本的收藏时，不适用的筛选将移除。':'汉语辞典仅导出索引。')+'CSV 使用 UTF-8，文本若以可能被表格软件解释为公式的字符开头，会加英文单引号保护。')+
  para('资料包括 IPA 与多种文字字体子集。生僻字、组合符和私用区仍依赖系统字库。程序不会用外形相似的字替换缺字。'));
  let stat=table(['资料','收录口径','说明'],Object.entries(counts()).filter(([v])=>tabs[v]).map(([v,[n,u]])=>[jump(v,'',tabs[v],'plain'),N(n)+' '+u,e(desc[v])]));
- let groups={};
+ let groups={pboc:pbAbout()};
  groups.oc=(PUBLIC?
   para('许思莱的简式上古音与后汉音共有 '+N(C.old)+' 个不同字头，两期均收 '+N(C.pair)+' 个。'+N(C.raw)+' 条原行按来源、字头及拟音去重为 '+N(C.ocs)+' 条，不同读法仍按各表原有顺序排列。')+
   para(url('https://zenodo.org/records/14567004','Axel Schuessler · OCMtab 与 LHantab')+'，'+url('https://creativecommons.org/publicdomain/zero/1.0/','CC0 1.0')+'。提取原字头和整音节，补星号并保留行号。')+
@@ -51,7 +51,7 @@ async function help(k){
  para(url('https://www.mdbg.net/chinese/dictionary?page=cc-cedict','CC-CEDICT')+' 起于 Paul Denisowski，现由社区维护，'+url('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'。2026-12-19 v1 数据 '+N(C.cedict)+' 条，按繁简、拼音、英文义拆栏，改编数据沿用相同许可。')+
  (PUBLIC?para('按繁体原词头去重后有 '+N(C.wordunion)+' 个，同一词头可有多个读音或义项。'):para('两库按原词头字符串取并集共 '+N(C.wordunion)+' 项，此数保留不同字形。不同辞书的同形义项分开显示。')+details('教育部原始署名与使用条件',pre(lic['moedict_README.md'])));
  if(!PUBLIC)groups.root=para('J. A. Matisoff 等，'+url('https://larc-iu.github.io/stedt/about/','Sino-Tibetan Etymological Dictionary and Thesaurus')+'。取 '+url('https://github.com/larc-iu/stedt','STEDT 数据库')+' 中公开且标为 KEEP 的 '+N(C.roots)+' 条文献索引。仅提供定位所需的编号、拟形、英文标签、组别与主题，原条论证通过链接访问。')+para('中文检索词按英文标签另行编写，未经 STEDT 编者审订。拟形前统一显示星号。重新发布许可仍须查资料方的现行说明。');
- groups.bud=para(url('https://zenodo.org/records/14885154','Julien Baley 2025 · 汉末佛典音译材料')+'，'+by4+'。收 '+N(C.bud)+' 行，保留 17 个字段。译者栏另配中文检索名。原表“拘利”条的犍陀罗语括注有缺字符，以文字提示标明。');
+ groups.bud=para(url('https://zenodo.org/records/14885154','Julien Baley 2025 · 汉末佛典音译材料')+'，'+by4+'。收 '+N(C.bud)+' 行，保留 17 个字段。译者栏另配中文检索名。修订栏按原表序号叠加，详情列明原字、依据与保留意见，CSV 另附底本值。原表“拘利”条的犍陀罗语括注有缺字符，以文字提示标明。');
  if(C.tg){
   let h=G.meta;
   groups.tg=para('西夏字头 '+N(C.tg)+' 个，其中 '+N(C.tgs)+' 个有拟音或转写。'+e(h.license)+' '+noteBtn('tangut'))+
