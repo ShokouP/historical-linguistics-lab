@@ -12,6 +12,8 @@
 
 ## 预制拟音
 
+可用[离线复现工具](../tools/replay/)从公开底表重新生成索引和全部拟音，核对每条音频的字节，或单独导出未支持的拟式。
+
 [ShokouTTSv0.5](https://github.com/ShokouP/ShokouTTSv0.5/tree/v0.5.0) 用声源和共振峰模拟选定音段。公开版按 35,789 个“方案加拟式”索引共用 14,594 段 MP3。符号解释、保留的假设、略去的成分列在每条索引的注记中。模拟波形由本项目制作，原创部分以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名 ShokouP。底表出处见[各子库](../compare/other-sources.md)及[分期方案](../periods/late/)。
 
 - 许氏 OCM 的帽号只记 A 类，后汉的上标调类不指定声调曲线。未知前辅音、存疑成分或省略段在单条播放时另加提示。
