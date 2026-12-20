@@ -1,4 +1,5 @@
 'use strict';
+const PUBLIC=!!COUNT.pair;
 const $=s=>document.getElementById(s), C=COUNT, cache=new Map(), chunks=[], index={}, N=n=>Number(n).toLocaleString('en-US'), list=n=>Array.from({length:n},(_,i)=>i);
 const e=v=>String(v??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
 const clip=(v,n=80)=>[...String(v||'')].slice(0,n).join('')+([...String(v||'')].length>n?'…':'');
@@ -32,12 +33,14 @@ function load(k){
  return cache.get(k);
 }
 const tabs={all:'全库总览',oc:'历代拟音',mc:'中古韵书',cmp:'跨语对照',dic:'双语词典',root:'词根索引',hz:'汉字检索',word:'汉语辞典',bud:'佛典译音'};
+if(PUBLIC)delete tabs.root;
 if(C.tg)tabs.tg='西夏字';
 const sizes={tg:32,oc:25,mc:26,cmp:40,dic:32,root:35,hz:45,word:36,bud:24};
 const selected=['王力系','郑张尚芳','许思莱 OCM','白一平・沙加尔','李方桂','白一平 1992','许氏后汉音','许氏混编','周法高','金理新','斯氏晚期','斯氏诗韵'];
 const oldnames=['','王力系','郑张尚芳','许思莱 OCM（最简上古音）','白一平、沙加尔','李方桂','白一平 1992 系','许思莱后汉音','RIME 许氏混编','周法高','金理新','斯塔罗斯金 · 晚期上古','斯塔罗斯金 · 诗经韵脚'];
-const basics=[1,2,3,4], allcol=list(12).map(n=>n+1);
+const basics=PUBLIC?[3,7]:[1,2,3,4], allcol=PUBLIC?[3,7]:list(12).map(n=>n+1);
 const sample={tg:['水','天','山','一','𗋽','U+17000'],all:['水','鱼','马','東冬','天地玄黄','ཆུ','မီး','dragon'],oc:['水','五魚','東冬','愛','天地玄黄','*s.turʔ','*k.ruk','ŋʔ'],mc:['東','德红切','端一東平','tuwng','江','風','支韻'],cmp:['水','火','五，鱼，六','除夕','太阳','三','tɕʰu','water'],dic:['水','火','谢谢','電腦','ཆུ','བོད','မီး','river'],root:['水','星','五','*s-kəw','river','WIND'],hz:['马','發','行','U+6771','shui3','木','dragon'],word:['水','水火','黄河','红楼梦','shui3','dragon','bonfire'],bud:['安世高','支娄迦谶','佛','菩薩','拘利','bodhisattva','T101']};
+if(PUBLIC){sample.oc=['水','五魚','東冬','愛','天地玄黄','*lhuiʔ','*śuiᴮ','*tôŋ'];delete sample.root}
 let state={t:'all',q:'水',p:1},ticket=0,currentExport=null,delay,notification,hist=[],modalID=0,composition=false;
 let A,H,O,M,X,F,D,W,T,R,B,byH,byO,byMC,byML,byY,byGroup,byFQ,byAuth,bySag,byCid,OCcols,MX,hasFonts;
 const isHan=s=>/\p{Unified_Ideograph}|[〇々\uF900-\uFAFF\u{2F800}-\u{2FA1F}]/u.test(s), cp=c=>c?'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'):'';
@@ -75,7 +78,7 @@ async function initialize(k){
  }else if(k==='cmp'){
   X=await load('cmp');byCid=mmap(X.P,r=>r[3]);index.P=X.P.map(r=>[fold(r[5]),low(r[2]),low(r[4]),fold(r[7]||''),low(r[1])]);index.L=X.L.map(r=>joinKey(r,[1,2,3,4,5,6]));
  }else if(k==='forms'){await init('cmp'); F=await load('forms')}
- else if(k==='word'){[T,W]=await Promise.all([load('moe'),load('cedict')])}
+ else if(k==='word'){[T,W]=await Promise.all([PUBLIC?[]:load('moe'),load('cedict')])}
  else if(k==='dic'){D=await load('dic')}
  else if(k==='root'){R=await load('roots');index.root=R.rows.map(r=>[fold(r[5]),low(r[2]),low(r[3])])}
  else if(k==='bud'){B=await load('buddhist');index.bud=B.map(r=>fold(r.join('\n')+' '+translator(r[0])))}
@@ -92,6 +95,20 @@ const check=(k,label,v)=>'<label><input type="checkbox" data-field="'+k+'"'+(v?'
 function sel(k,label,values,value=''){return '<label>'+label+'<select data-field="'+k+'" aria-label="'+e(label||'选择范围')+'">'+values.map(([v,tx])=>'<option value="'+e(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+e(tx)+'</option>').join('')+'</select></label>'}
 function field(k,label,pl){return '<label>'+label+'<input class="field" data-text="'+k+'" aria-label="'+e(label)+'" placeholder="'+e(pl)+'" value="'+e(state[k]||'')+'"></label>'}
 function cut(s){let a={};for(let [k,v]of new URLSearchParams(s))if(/^[a-zA-Z]{1,15}$/.test(k)&&v&&v.length<=300&&k!=='constructor')a[k]=v;
+ if(PUBLIC){
+  // Old links and imported searches may refer to tables outside this edition.
+  if(a.t==='root')a={t:'all',q:a.q||''};
+  if(a.t==='oc'){
+   if(!['char','sound','py'].includes(a.kind))delete a.kind;
+   if(!allcol.includes(+a.column))delete a.column;
+   delete a.four;delete a.cols;delete a.open;
+  }
+  if(a.t==='word'){
+   if(!['title','py','en'].includes(a.field))delete a.field;
+   delete a.source;
+  }
+  if(a.t==='dic'&&a.db==='HT')delete a.db;
+ }
  return {...a,t:Object.hasOwn(tabs,a.t)?a.t:'all',q:(a.q||'').trim().slice(0,200),p:Math.max(1,Math.trunc(+a.p)||1)}}
 function serialize(s){let t=new URLSearchParams();for(let k of Object.keys(s).sort())if(s[k]&&!(k==='p'&&s[k]==1))t.set(k,s[k]);return t.toString()}
 function notice(msg){clearTimeout(notification);let el=$('toast');($('drawer').open?$('drawer'):document.body).append(el);el.textContent=msg;el.hidden=false;notification=setTimeout(()=>{el.hidden=true},2400)}
@@ -132,9 +149,21 @@ async function exportNow(){
  saveFile(csv.join('\r\n'),'汉藏对照_'+x.name+'_'+query.replace(/[<>:"/\\|?*\x00-\x1f]/g,'').slice(0,32)+'.csv','text/csv;charset=utf-8');notice('已导出 '+N(i)+' 条。引用或转发请保留署名并核对来源许可。');
 }
 function* mapped(arr,fn){for(let x of arr)yield fn(x)}
-const lsname='ht.archive.v2.saved';
+const legacySaved='ht.archive.v2.saved',lsname=PUBLIC?legacySaved+'.public':legacySaved;
+function savedSearches(rows){
+ if(!Array.isArray(rows))return [];
+ let ids=rows.filter(x=>typeof x==='string'&&x.length<1800);
+ if(PUBLIC)ids=ids.filter(v=>new URLSearchParams(v).has('t')).map(x=>serialize(cut(x)));
+ return uniq(ids)
+}
 let favorites=[],permanent=true;
-try{favorites=JSON.parse(localStorage.getItem(lsname)||'[]');if(!Array.isArray(favorites))favorites=[];favorites=favorites.filter(x=>typeof x==='string'&&x.length<1800)}catch{permanent=false}
+try{
+ let rawSaved=localStorage.getItem(lsname);
+ // Read the legacy list once. Never overwrite the complete edition's storage.
+ if(PUBLIC&&rawSaved===null)rawSaved=localStorage.getItem(legacySaved);
+ favorites=savedSearches(JSON.parse(rawSaved||'[]'));
+ if(PUBLIC&&rawSaved!==null)localStorage.setItem(lsname,JSON.stringify(favorites))
+}catch{permanent=false}
 function starId(){let s={...state,p:1};return serialize(s)}
 function favButton(){let id=starId(),yes=favorites.includes(id);return btn('fav',icon('star')+(yes?'已收藏':'收藏检索'),'btn fav'+(yes?' on':''),id)}
 function favCount(){$('nSaved').textContent=favorites.length?N(favorites.length):''}
@@ -145,7 +174,7 @@ function toggleFav(id){
 }
 function openSaved(reset=false){
  let rows=favorites.map(v=>{let s=cut(v);return [btn('go',e(s.q||'全部记录'),'titlebtn',v),e(tabs[s.t])+(Object.keys(s).length>3?' · 含筛选':''),btn('remove','移出','plain',v)]});
- modal('我的收藏 · '+rows.length,hint('保存检索词、栏目与筛选条件。收藏存于当前浏览器，移动或重命名文件后可能无法读取。请及时导出备份。')+(rows.length?table(['检索词','范围','操作'],rows):'<div class="empty">点击结果标题旁的“收藏检索”保存常用查询。</div>')+'<div class="actions" style="margin-top:18px">'+(rows.length?btn('savefav','导出收藏','btn'):'')+btn('importfav','导入收藏','btn')+'<input id="favFile" type="file" accept=".json" hidden></div>',!reset)
+ modal('我的收藏 · '+rows.length,hint('收藏保存在当前浏览器，建议导出备份。'+(PUBLIC?'公开版单独保存收藏。从旧版导入时，未收录的栏目改为全库查询，不适用的筛选会移除。':'保存内容包括检索词、栏目和筛选条件。'))+(rows.length?table(['检索词','范围','操作'],rows):'<div class="empty">点击结果标题旁的“收藏检索”保存常用查询。</div>')+'<div class="actions" style="margin-top:18px">'+(rows.length?btn('savefav','导出收藏','btn'):'')+btn('importfav','导入收藏','btn')+'<input id="favFile" type="file" accept=".json" hidden></div>',!reset)
 }
 async function copyText(s){
  try{await navigator.clipboard.writeText(s)}catch{

@@ -128,7 +128,7 @@ document.addEventListener('change',async ev=>{
    if(el.files[0].size>2000000)throw Error();
    let d=JSON.parse(await el.files[0].text());
    if(d.app!=='汉藏语言对照大全'||!Array.isArray(d.items))throw Error();
-   let ids=d.items.filter(x=>typeof x==='string'&&x.length<1800).map(x=>serialize(cut(x)));
+   let ids=savedSearches(d.items).map(x=>serialize(cut(x)));
    favorites=uniq(favorites.concat(ids));try{localStorage.setItem(lsname,JSON.stringify(favorites))}catch{permanent=false}
    favCount();openSaved(true);notice(permanent?'收藏已合并':'收藏已合并，仅本次打开时有效');
    document.querySelectorAll('#out button.fav').forEach(x=>x.outerHTML=favButton());

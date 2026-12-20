@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.jsonl
+*.source.json
+/abvd-v1.0-cldf/
+/acd-v2.0-cldf/

@@ -131,7 +131,7 @@ function wTitle(x){
  let m=x<T.length,r=m?T[x]:W[x-T.length];return r[0]+(!m&&r[1]!==r[0]?' / '+r[1]:'')
 }
 function wTable(ids,short=false){
- return table(['词目','拼音或注音','辞书 / 释义'],ids.map(x=>{
+ return table(['词目',PUBLIC?'拼音':'拼音或注音',PUBLIC?'辞书 / 英文义':'辞书 / 释义'],ids.map(x=>{
   let m=x<T.length,r=m?T[x]:W[x-T.length];
   return [btn('wdetail',e(wTitle(x)),'titlebtn wordtitle',x),raw(m?r[1]:r[2])+(m&&!short?minor(e(r[2])):''),m?tag('國語辭典')+'　'+btn('wdetail','义项与例证 '+icon('next'),'plain',x):tag('CC-CEDICT','grey')+' '+e(clip(r[3],short?67:164))]
  }),'stacky tblword');
@@ -152,9 +152,15 @@ async function fullMoe(Q,id){
  fullCache={a:Q.a,ids};return ids
 }
 async function wordsView(Q,id){
- let ft=state.field==='full',ids=ft?await fullMoe(Q,id):wMatches(Q,state);
+ let ft=!PUBLIC&&state.field==='full',ids=ft?await fullMoe(Q,id):wMatches(Q,state);
  if(id!==ticket)return '';
- let p=page(ids,'条'),controls=sel('field','范围',[['','词目、拼音、注音和英义'],['title','汉语词目'],['py','拼音'],['bpmf','注音'],['en','英文义'],['full','國語辭典释义与例证全文']],state.field)+
+ let p=page(ids,'条');
+ if(PUBLIC){
+  let controls=sel('field','范围',[['','词目、拼音和英文义'],['title','汉语词目'],['py','拼音'],['en','英文义']],state.field)+sel('wmatch','匹配',[['','包含'],['start','只看前缀'],['exact','整项']],state.wmatch);
+  fileOut('汉语辞典',['来源','繁体','简体','拼音','英文义','许可','词典网址'],()=>mapped(ids,x=>['CC-CEDICT',...W[x],'CC BY-SA 4.0','https://www.mdbg.net/chinese/dictionary?page=cc-cedict']));
+  return pane(title('汉语辞典',N(p.n)+' 条 · CC-CEDICT',sectionActions(p.n),1)+panescope(controls)+(p.n?wTable(p.ids)+p.ctrl:empty(Q))+foot('点词目查繁简字形、拼音和英文义。来源为 CC-CEDICT 社区，整理后的词典数据沿用 CC BY-SA 4.0。'));
+ }
+ let controls=sel('field','范围',[['','词目、拼音、注音和英义'],['title','汉语词目'],['py','拼音'],['bpmf','注音'],['en','英文义'],['full','國語辭典释义与例证全文']],state.field)+
  (ft?hint('全文检索含释义、引文、例句及相关词，结果按原表顺序排列。'):sel('source','辞书',[['','两部辞书'],['moe','重編國語辭典修訂本'],['cc','CC-CEDICT']],state.source)+sel('wmatch','匹配',[['','包含'],['start','只看前缀'],['exact','整项']],state.wmatch));
  fileOut('汉语辞典索引',['来源','原词目','简体栏','拼音','注音','英文义'],()=>mapped(ids,x=>{let m=x<T.length,r=m?T[x]:W[x-T.length];return m?['教育部《重編國語辭典修訂本》',r[0],'',r[1],r[2],'']:['CC-CEDICT',r[0],r[1],r[2],'',r[3]]}));
  return pane(title('汉语辞典',N(p.n)+' 条 · 两部辞书分列',sectionActions(p.n),1)+panescope(controls)+(p.n?wTable(p.ids)+p.ctrl:empty(Q))+foot('点词目打开原条。繁简只用来扩展检索，词条按来源保留。导出为词目索引，汉语长释文与例证仅供阅读。')+foot('教育部《重編國語辭典修訂本》第六版 · CC BY-ND 3.0 TW　｜　CC-CEDICT 社区 · CC BY-SA 4.0'));

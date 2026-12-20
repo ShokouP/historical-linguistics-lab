@@ -117,7 +117,7 @@ function cmpView(Q){
  let row=toggle('view','','按义项',!asRows)+toggle('view','rows','逐条看',asRows)+toggle('view','matrix','样本并排',false)+jump('cmp','','教材练习','sub',{view:'course',unit:'a'});
  let detail='';
  if(pin){
-  let i=+state.ci;detail='<article class="cardrow cfirst">'+compareHead(i,false)+'<div class="chiprow" style="margin-top:10px">'+jump('cmp',Q.q||labelP(i),'← 查看全部匹配')+btn('csource','词表说明','chip',pin[0])+jump('dic',labelP(i),'查双语词典')+jump('root',labelP(i),'查词根索引')+'</div></article>';
+  let i=+state.ci;detail='<article class="cardrow cfirst">'+compareHead(i,false)+'<div class="chiprow" style="margin-top:10px">'+jump('cmp',Q.q||labelP(i),'← 查看全部匹配')+btn('csource','词表说明','chip',pin[0])+jump('dic',labelP(i),'查双语词典')+(PUBLIC?'':jump('root',labelP(i),'查词根索引'))+'</div></article>';
   if(i<250&&O){let sag=O.sag.filter(x=>+x[0]===i+1);if(sag.length)detail+='<div class="cardrow compact">'+details('对读 Sagart 与 Ma 的上古词表',sagBox(sag))+'</div>'}
  }else if(cid)detail='<div class="cardrow cfirst">'+tag('Concepticon '+cid)+'　'+e(X.P[ids[0]]?.[4]||'')+'　'+jump('cmp',Q.q,'返回关键词','plain')+hint('下面各表共用此概念编号。仍需核对义项范围和语言样本，同一材料可能被多次采用。')+'</div>';
  if(state.lid!==undefined&&X.L[+state.lid])detail+='<div class="note">样本限定为 '+em(nameL(+state.lid))+'　'+btn('set','解除限定','plain','lid=')+'</div>';

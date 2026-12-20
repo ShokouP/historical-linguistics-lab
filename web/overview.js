@@ -1,5 +1,10 @@
 const counts=()=>({oc:[C.old,'字头'],mc:[C.middle,'韵书字次'],cmp:[C.forms,'词形'],dic:[C.dic,'词典记录'],hz:[C.chars,'字头'],word:[C.moe+C.cedict,'辞书记录'],root:[C.roots,'词根条目'],bud:[C.bud,'译音'],tg:[C.tg,'字头']});
 const desc={oc:'并读王力、郑张、许氏与白沙等来源，查原表读法和附注。',mc:'按字头、反切、韵目或音韵地位查两部韵书，追索小韵和原释。',cmp:'查同一意思在各地的说法，或从词形反查。可自选样本并排比较。',dic:'原文、拉丁转写、汉英词义双向查找，保留词性、出处和标记。',root:'查看 STEDT 公开词根的拟形、词义、构拟层次和原条编号。',hz:'查多音字、粤拼、笔画、部首、码位与日韩越读音。',word:'查汉语词头、中英文义、汉语拼音和注音，另可检索辞典原文。',bud:'对读安世高、支娄迦谶和康孟详等译经团队的音译材料。',tg:'按西夏字、汉语检索词、拟音或书目编号定位资料。'};
+if(PUBLIC){
+ desc.oc='对读许思莱的上古音和后汉音，按字头核对各读法的原表行号。';
+ desc.word='查 CC-CEDICT 的繁简词头、普通话拼音和英文义。';
+ delete desc.root;
+}
 function hero(Q,hits){
  let h=Q.hanOnly&&Q.chars.length===1&&[...Q.q].length===1?H[byH.get(Q.q)]:null,c=h?.[0];
  let large=h?'<div class="huge han">'+e(c)+'</div>':'';
@@ -17,17 +22,17 @@ function browseAll(){
 function rightSide(Q,m){
  let ct=counts(),keys=Object.keys(tabs).filter(k=>k!=='all');
  let top=pane('<div class="sidehead"><h2>各库命中</h2></div><div class="sidelinks">'+keys.map(k=>jump(k,Q.q,'<span><strong>'+e(tabs[k])+'</strong></span><em>'+N(m[k]?.n||0)+' '+(k==='cmp'?'项':k==='hz'||k==='oc'||k==='tg'?'字头':'条')+'</em>'+icon('next'),'',{},'进入'+tabs[k])).join('')+'</div><div class="dash">计数含繁简关联与部分匹配。不同资料的计量单位和收录范围各有区别。</div>');
- let guide=Q.q==='水'?'<h3>读懂“水”的三种证据</h3><p>字头表记录各家如何拟音。比较词表显示不同语言怎样说“水”。词根索引还列出研究者提出的多条解释，适用范围各有不同。</p>'+jump('cmp','水','并排看五个样本 '+icon('next'),'plain',{view:'matrix',src:0}):
+ let guide=Q.q==='水'?(PUBLIC?'<h3>“水”的两期拟音</h3><p>上古音表列 *lhuiʔ，后汉音表列 *śuiᴮ 和 *tśuiᴮ。点“水”查看各读法的原表行号。跨语对照里还可以比较不同语言的水字说法。</p>':'<h3>读懂“水”的三种证据</h3><p>字头表记录各家如何拟音。比较词表显示不同语言怎样说“水”。词根索引还列出研究者提出的多条解释，适用范围各有不同。</p>')+jump('cmp','水','并排看五个样本 '+icon('next'),'plain',{view:'matrix',src:0}):
  '<h3>从词义到词形</h3><p>按义项找出相近材料后，可以并排看几个样本的原词形，检查哪些读音反复对应。一个相像的词还不足以确定同源关系。</p>'+jump('cmp','五','并排看“五” '+icon('next'),'plain',{view:'matrix',src:0});
  return top+pane(guide,'tipbox')+pane('<div class="sidehead"><h2>资料范围</h2></div><div class="sidefacts">'+
- [['比较词表',C.sources+' 份'],['来源内样本',N(C.samples)+' 个'],['比较词形',N(C.forms)+' 条'],['双语词头',N(C.heads)+' 个'],['上古与后汉拟音',N(C.ocs)+' 条'],['四家齐全',N(C.four)+' 个字头'],['汉语词目并集',N(C.wordunion)+' 个']].map(a=>'<div class="line"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('')+'</div><div class="dash">'+btn('sources','阅读收录说明与版本 '+icon('next'),'plain')+'</div>');
+ [['比较词表',C.sources+' 份'],['来源内样本',N(C.samples)+' 个'],['比较词形',N(C.forms)+' 条'],['双语词头',N(C.heads)+' 个'],['上古与后汉拟音',N(C.ocs)+' 条'],[PUBLIC?'两期均收':'四家齐全',N(PUBLIC?C.pair:C.four)+' 个字头'],[PUBLIC?'汉语词头':'汉语词目并集',N(C.wordunion)+' 个']].map(a=>'<div class="line"><span>'+a[0]+'</span><strong>'+a[1]+'</strong></div>').join('')+'</div><div class="dash">'+btn('sources','阅读收录说明与版本 '+icon('next'),'plain')+'</div>');
 }
 function overview(Q){
  if(!Q.q)return browseAll();
- let oc=ocMatches(Q),mc=mcMatches(Q),cmp=compareResults(Q,{},true),dic=dMatches(Q),root=rootMatches(Q),hz=hzMatches(Q),words=wMatches(Q),bud=bMatches(Q),tg=C.tg?tgMatches(Q):[];
+ let oc=ocMatches(Q),mc=mcMatches(Q),cmp=compareResults(Q,{},true),dic=dMatches(Q),root=PUBLIC?[]:rootMatches(Q),hz=hzMatches(Q),words=wMatches(Q),bud=bMatches(Q),tg=C.tg?tgMatches(Q):[];
  let first=cmp.ids[0],primary=first!=null&&X.P[first][0]===0&&cmp.ranks.get(first)===0;
  let m={
-  oc:{n:oc.length,label:'历代拟音',v:()=>missing(Q,oc,i=>O.a[i][0])+ocTable(oc.slice(0,5))+foot('点击字头可核查 12 个来源栏、分读、原注和作者表。空白表示本栏未收。')},
+  oc:{n:oc.length,label:'历代拟音',v:()=>missing(Q,oc,i=>O.a[i][0])+ocTable(oc.slice(0,5))+foot(PUBLIC?'点字头可查看两期拟音的原表行号和标注。横线表示本栏未收。':'点击字头可核查 12 个来源栏、分读、原注和作者表。空白表示本栏未收。')},
   mc:{n:mc.ids.length,label:'中古韵书',v:()=>mcTable(mc.ids.slice(0,4),true)},
   cmp:{n:cmp.ids.length,label:'跨语对照',note:N(cmp.ids.length)+' 个义项 · '+N(cmp.nrows)+' 条词形',v:()=>{
    if(primary){
@@ -61,7 +66,8 @@ function overview(Q){
  };
  keys.sort((a,b)=>priority(a)-priority(b));
  let html=hero(Q,keys.length);
- if(!keys.length)html+=pane(empty(Q,'试试单字、未加声调的拼音、原文或英语。也可在汉语辞典查释义与例证全文。')+'<div class="note">'+jump('word',Q.q,'查辞典释义和引文','btn',{field:'full'})+'</div>');
+ if(!keys.length&&PUBLIC)html+=pane(empty(Q,'试试单字、未加声调的拼音、原文或英文义。'));
+ else if(!keys.length)html+=pane(empty(Q,'试试单字、未加声调的拼音、原文或英语。也可在汉语辞典查释义与例证全文。')+'<div class="note">'+jump('word',Q.q,'查辞典释义和引文','btn',{field:'full'})+'</div>');
  else html+=keys.map(k=>{
   let v=m[k],note=v.note||N(v.n)+(k==='oc'||k==='hz'||k==='tg'?' 个字头':' 条');
   return pane(title(v.label,note,jump(k,Q.q,'查看全部 '+icon('next'),'plain',{},'查看全部'+tabs[k]))+v.v())

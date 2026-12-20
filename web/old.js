@@ -29,7 +29,7 @@ function ocMatches(Q,s={}){
  if(!Q.hanOnly&&!index.oc){index.oc=O.a.map(r=>low(r.slice(1).flat().join('\n')));index.au=O.a.map(r=>low(indices(byAuth,r[0]).map(i=>O.auth[i][5]).join('\n')))}
  ids=scan(O.a.length,i=>{
   let r=O.a[i],c=r[0];
-  if((s.four&&!basics.every(x=>r[x].length))||(source&&!r[source]?.length))return 99;
+  if(((PUBLIC?s.pair:s.four)&&!basics.every(x=>r[x].length))||(source&&!r[source]?.length))return 99;
   if(!Q.q)return 0;
   if(!kind||kind==='char'){
    if(c===Q.q)return 0;if(!exact&&!Q.code&&Q.ch.has(c))return 1;
@@ -77,12 +77,12 @@ function ocView(Q){
  let ids=ocMatches(Q,state),p=page(ids,'个字头');
  let cols=state.cols?uniq(state.cols.split(',').map(Number).filter(i=>allcol.includes(i))):basics.slice();
  if(!cols.length)cols=basics.slice();if(+state.column&&allcol.includes(+state.column)&&!cols.includes(+state.column))cols.push(+state.column);
- let controls=sel('kind','检索范围',[['','自动识别'],['char','字头 / 逐字'],['sound','拟音片段'],['py','现代拼音'],['gloss','白沙英文义'],['bsoc','白沙作者表拟音']],state.kind)+sel('column','限定来源',[['','全部 12 栏'],...allcol.map(i=>[i,oldnames[i]+' · '+N(C.columns[i-1])])],state.column)+check('four','仅看四家齐全',state.four)+check('exact','精确字头或音形（区分大小写）',state.exact);
- let withcols='<div class="checks">'+toggle('cols','','常用四家',cols.join()==='1,2,3,4')+toggle('cols',allcol.join(),'全部 12 栏',cols.length===12)+toggle('cols','3,7,8','许氏各表',cols.join()==='3,7,8')+toggle('cols','5,6,4','李方桂与白氏两版',cols.join()==='5,6,4')+details('自选列 · '+cols.length,'<div class="checks checkset">'+allcol.map(i=>'<label><input type="checkbox" data-col="'+i+'"'+(cols.includes(i)?' checked':'')+'>'+e(oldnames[i])+'</label>').join('')+'</div>',!!state.open)+'</div>';
+ let controls=sel('kind','检索范围',[['','自动识别'],['char','字头 / 逐字'],['sound','拟音片段'],['py','现代拼音'],...(PUBLIC?[]:[['gloss','白沙英文义'],['bsoc','白沙作者表拟音']])],state.kind)+sel('column','限定来源',[['',PUBLIC?'上古与后汉':'全部 12 栏'],...allcol.map(i=>[i,oldnames[i]+' · '+N(C.columns[i-1])])],state.column)+(PUBLIC?check('pair','仅看两期均收',state.pair):check('four','仅看四家齐全',state.four))+check('exact','精确字头或音形（区分大小写）',state.exact);
+ let withcols=PUBLIC?'':'<div class="checks">'+toggle('cols','','常用四家',cols.join()==='1,2,3,4')+toggle('cols',allcol.join(),'全部 12 栏',cols.length===12)+toggle('cols','3,7,8','许氏各表',cols.join()==='3,7,8')+toggle('cols','5,6,4','李方桂与白氏两版',cols.join()==='5,6,4')+details('自选列 · '+cols.length,'<div class="checks checkset">'+allcol.map(i=>'<label><input type="checkbox" data-col="'+i+'"'+(cols.includes(i)?' checked':'')+'>'+e(oldnames[i])+'</label>').join('')+'</div>',!!state.open)+'</div>';
  let context={...state};fileOut('历代拟音',['原字头','现代拼音提示','其他命中项',...cols.map(i=>oldnames[i]),'标注'],()=>mapped(ids,i=>{let r=O.a[i];return [r[0],displayPy(r[0],Q,context.kind),ocExtras(r,cols,Q,context).map(x=>x.join(' ')).join(' / '),...cols.map(j=>r[j].join(' / ')),(O.flag[r[0]]||[]).filter(f=>cols.includes(f[0])).map(f=>oldnames[f[0]]+' '+(f[1]+1)+' '+f[2]).join(' | ')]}));
  return pane(title('上古与后汉拟音',N(p.n)+' 个字头 · 全表 '+N(C.old),sectionActions(p.n),1)+panescope(controls)+
- '<div class="bar options">'+withcols+'</div>'+(state.kind==='bsoc'?'<div class="note">显示作者表原拟音与补注。精确模式按原栏首个拟式查找，旁边的白沙简表可能与作者表有别。</div>':'')+missing(Q,ids,i=>O.a[i][0])+
- (p.n?ocTable(p.ids,cols)+p.ctrl:empty(Q))+foot('点字头看全部资料、原书索引与标注。拟音默认检索 12 栏，白沙作者表的补充读法可切换字段另查。精确查音形时可省星号和末尾的 ❓，字母大小写有别。横线只表示本栏未收。各栏多读按原表次序排列，横向同一行未必对应同一词义。')+
+ (withcols?'<div class="bar options">'+withcols+'</div>':'')+(state.kind==='bsoc'?'<div class="note">显示作者表原拟音与补注。精确模式按原栏首个拟式查找，旁边的白沙简表可能与作者表有别。</div>':'')+missing(Q,ids,i=>O.a[i][0])+
+ (p.n?ocTable(p.ids,cols)+p.ctrl:empty(Q))+foot(PUBLIC?'点字头核对许思莱两表的原行号。精确查拟音可省去星号，英文字母区分大小写。横线表示本栏未收。各栏的多读按原表顺序排列，同一行中的读法不一定对应同一词义。':'点字头看全部资料、原书索引与标注。拟音默认检索 12 栏，白沙作者表的补充读法可切换字段另查。精确查音形时可省星号和末尾的 ❓，字母大小写有别。横线只表示本栏未收。各栏多读按原表次序排列，横向同一行未必对应同一词义。')+
  (cols.length>4?foot('表格可横向滚动。后汉音与上古音分期不同，许氏混编、许氏原表和斯氏两栏之间有重复材料。'):''));
 }
 function sagBox(rows){
