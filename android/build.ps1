@@ -1,4 +1,4 @@
-﻿param([switch]$AssetsOnly)
+param([switch]$AssetsOnly)
 $ErrorActionPreference = 'Stop'
 if (!(Test-Path -LiteralPath "$env:ANDROID_HOME\platforms\android-36\android.jar")) {throw "Set ANDROID_HOME to an Android SDK with platform 36 and build-tools 36.0.0"}
 if ($env:JAVA_HOME) { $env:Path="$env:JAVA_HOME\bin;$env:Path" }
@@ -16,7 +16,7 @@ foreach ($d in @('release','release\classes','release\dex','signing')) {New-Item
 Invoke-CheckedBuildTool 'python.exe' @('-u','assets.py')
 if(!$AssetsOnly){
  Invoke-CheckedBuildTool "$bt\aapt2.exe" @('compile','--dir','res','-o','release\res.zip')
- Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10105','--version-name','1.1.5','release\res.zip')
+ Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10200','--version-name','1.2.0','release\res.zip')
  Invoke-CheckedBuildTool 'javac.exe' @('-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-g:none','-classpath',$platform,'-d','release\classes','src\org\hanzang\atlas\AtlasActivity.java')
  Invoke-CheckedBuildTool 'jar.exe' @('cf','release\app.jar','-C','release\classes','.')
  Invoke-CheckedBuildTool 'java.exe' @('-Xmx768m','-classpath',"$bt\lib\d8.jar",'com.android.tools.r8.D8','--release','--min-api','26','--lib',$platform,'--output','release\dex','release\app.jar')
@@ -25,8 +25,13 @@ Invoke-CheckedBuildTool 'python.exe' @('package_apk.py')
 Invoke-CheckedBuildTool "$bt\zipalign.exe" @('-f','-P','16','4','release\raw.apk','release\aligned.apk')
 # Keep an independent private signing key for same-key upgrades in this workspace.
 # Its passphrase is wrapped with DPAPI for the current Windows account.
-$ks = "$PSScriptRoot\signing\atlas-release.p12"
-$pw = "$PSScriptRoot\signing\password.dpapi"
+$signing = "$PSScriptRoot\signing"
+if ($env:ATLAS_SIGNING_DIR) {
+ $signing = (Resolve-Path -LiteralPath $env:ATLAS_SIGNING_DIR).Path
+ if (!(Test-Path -LiteralPath "$signing\atlas-release.p12") -or !(Test-Path -LiteralPath "$signing\password.dpapi")) {throw 'Expected an existing signing pair'}
+}
+$ks = "$signing\atlas-release.p12"
+$pw = "$signing\password.dpapi"
 if (!(Test-Path -LiteralPath $pw)){
  if(Test-Path -LiteralPath $ks) {throw "Missing local key passphrase"}
  $buf=[byte[]]::new(36)

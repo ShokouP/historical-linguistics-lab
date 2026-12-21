@@ -4,7 +4,7 @@ const pbHeading='文献上古音 · PBOC';
 const pbVersion='26.11.21';
 const pbSource='https://github.com/Qwert-ly/xtext/releases/tag/'+pbVersion;
 const pbCredit='Nulll (PBOC / Philology-Based Old Chinese)';
-sample.pboc=['水','行','羊','貳','長','stujʔ','TUJ'];
+sample.pboc=['方','亡','水','行','羊','貳','長','stujʔ','TUJ'];
 sizes.pboc=20;
 async function pbInit(){
  await init('oc');
@@ -15,6 +15,15 @@ async function pbInit(){
 }
 function pbGloss(r){
  return r[13]?[r[13][0],...r[13][1]].filter(Boolean):[]
+}
+function pbRecording(r){
+ const map=arts?.pboc;
+ return map&&r[1]&&Object.hasOwn(map,r[1])?map[r[1]]:null
+}
+function pbButton(r){
+ const i=pbRecording(r);
+ if(i===null)return '';
+ return soundButton(['b'+i],r[0]+' · PBOC *'+r[1],'SkTTS v0.7 · OC26D 整音节示意。按本条拟式匹配，不推定古代实际音值。','','recon')
 }
 function pbSound(r){
  if(!r[1])return tag('未列拟音','grey');
@@ -30,7 +39,7 @@ function pbMatches(Q,s={}){
   const r=PB[i],k=pbKeys[i],c=r[0];
   if(s.pbe==='shi'&&!r[8]||s.pbe==='zg'&&!r[9]||s.pbe==='zhou'&&!r[11]||
      s.pbe==='comment'&&!r[14]||s.pbe==='multi'&&byPB.get(c).length<2||
-     s.pbe==='open'&&r[3])return 99;
+     s.pbe==='open'&&r[3]||s.pbe==='heard'&&pbRecording(r)===null)return 99;
   if(!q)return 0;
   if(mode==='note')return pbLong[i].includes(q)?0:99;
   if(mode==='series')return partial(k[2],q);
@@ -62,7 +71,7 @@ function pbTable(ids,short=false){
  return table(short?['字头','文献上古音','义项提示']:['字头','PBOC 拟音','声首 · 谐声域','义项与文献'],ids.map(i=>{
   const r=PB[i],tags=pbTag(r);
   const h=btn('pbdetail',e(r[0]),'char han',i,'释义与考释 · '+r[0])+(short?'':minor('#'+(i+1)));
-  let reader=pbSound(r)+(short||!r[2]?'':minor('转写 '+e(r[2])));
+  let reader=pbSound(r)+pbButton(r)+(short||!r[2]?'':minor('转写 '+e(r[2])));
   let more=btn('pbdetail',pbShort(r,short?28:56),'plain pbRead',i)+(r[14]?' '+tag('有注'):'');
   if(short)return [h,reader,more];
   const series=(r[4]?pbChip(r[4],r[4],{pbf:'initial',pbexact:1}):'')+(r[3]?pbChip(r[3],r[3],{pbf:'series',pbexact:1}):'');
@@ -74,15 +83,15 @@ function pbAbout(){
  para('作者以白一平、沙加尔 2014 年体系为基础，结合押韵、假借、谐声等材料改拟。两者有继承关系。'+url('https://xtext.kkn.moe/onboarding','作者方法说明')+'　'+url('https://qwert-ly.github.io/xtext/','原站'))+
  para('本版收 11,353 条记录，含 10,045 个不同字形。11,339 条有完整音系字段，另有两条存记和十二条未列音。10,821 条有释义，4,451 条有注释。序号按本版 JSON 从 1 起算。')+
  para('原表中的“拼音”指方案转写。“推导普通话”和“推导中古音”由该方案推算。拟音前的 * 是本应用加的标志，导出保留原写。段落数及韵文标记按字统计，不能用来计算某一读音的频率。')+
- para('仅整理作者的 15 个字段，未收外部维基词典栏。拆分检索项，加入繁简匹配、原表顺序编号和本库对照。此栏未配专用音频。')
+ para('仅整理作者的 15 个字段，未收外部维基词典栏。拆分检索项，加入繁简匹配、原表顺序编号和本库对照。101 种简单拟式配有 OC26D 整音节示意，按原式对应 376 条、374 个字形。无对应音频时不显示按钮。')
 }
 function pbView(Q){
  const ids=pbMatches(Q,state),p=page(ids);
  const fieldChoice=sel('pbf','查找范围',[['','字头、音、谐声域或拼音'],['head','字头 / 逐字'],['sound','拟音或方案转写'],['series','谐声域'],['initial','声首'],['note','释义、注释和出处'],['derived','推导中古音与地位'],['mandarin','推导普通话']],state.pbf);
- const evid=sel('pbe','文献与记录',[['','全部'],['shi','见《诗经》韵'],['zg','见战国韵'],['zhou','见西周'],['comment','有注释'],['multi','一字多条'],['open','未定音']],state.pbe);
+ const evid=sel('pbe','文献与记录',[['','全部'],['shi','见《诗经》韵'],['zg','见战国韵'],['zhou','见西周'],['comment','有注释'],['multi','一字多条'],['open','未定音'],['heard','有点读 · 376 条']],state.pbe);
  fileOut('PBOC-'+pbVersion,['版本行号','字','音','方案转写','谐声域','声首','推导音韵地位','推导中古音','推导普通话','见诗经韵','见战国韵','出现段落数','见西周','少见词出处','释义（JSON）','注释','来源与许可'],()=>mapped(ids,i=>[i+1,...PB[i].slice(0,13),PB[i][13]?JSON.stringify(PB[i][13]):'',PB[i][14],pbCredit+' · '+pbVersion+' · CC BY 4.0 · '+pbSource]));
  return pane(title(pbHeading,N(p.n)+' 条 · '+pbVersion,sectionActions(p.n),1)+
- hint('同字分读。点字头看释义、考释和其他方案，点谐声域查看同域字。')+
+ hint('点字头看释义和考释。筛选“有点读”可听 376 条拟音示意，如“方” *paŋ。')+
  panescope(fieldChoice+evid+(state.pbf==='note'?'':check('pbexact','精确匹配',state.pbexact)))+
  (p.n?pbTable(p.ids)+p.ctrl:empty(Q))+
  foot('材料中的韵文标记和篇段统计按字归集。出现一次，未必属于当前读法。　'+e(pbCredit)+' · '+url(pbSource,pbVersion)+' · '+by4))
@@ -102,7 +111,7 @@ async function pbDetail(i){
    (PUBLIC?[3,7]:[4,1,2,3]).filter(j=>z[j].length).map(j=>kv(e(oldnames[j]),rcell(z,j))).join('')+
    btn('ocdetail','查看各家原表与分读','plain',oi);
  return [c+' · PBOC　#'+(+i+1),
- '<div class="pbPron">'+pbSound(r)+(r[1]?copyBtn(r[1]):'')+(r[2]?tag('转写 '+r[2]):'')+'</div>'+
+ '<div class="pbPron">'+pbSound(r)+pbButton(r)+(r[1]?copyBtn(r[1]):'')+(r[2]?tag('转写 '+r[2]):'')+'</div>'+
  (other.length?'<div class="pbSiblings">同字另读　'+other.map(k=>btn('pbdetail',pbSound(PB[k])+' '+pbShort(PB[k],16),'chip',k)).join('')+'</div>':'')+
  kv('声首 / 谐声域',(r[4]?pbChip(r[4],r[4],{pbf:'initial',pbexact:1}):'')+' '+relatives)+
  (gloss.length?group('释义与书证','<ol class="pbText">'+gloss.map(v=>'<li>'+e(v)+'</li>').join('')+'</ol>'):'')+

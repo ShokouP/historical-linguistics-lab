@@ -26,15 +26,15 @@ def assets(base,rec,extra=None):
     out['humidx']=gz({'m':human['m'],'other':human['other']})
     out['creditsrec']=gz(json.loads(read(rec/'credits.json')))
     for path in (rec,rec/'history'):
-        out.update({p.stem:p for p in sorted(path.glob('*.gz')) if re.fullmatch(r'[hv][0-9]{3}|histidx|intro_[a-z]+',p.stem)})
+        out.update({p.stem:p for p in sorted(path.glob('*.gz')) if re.fullmatch(r'[hv][0-9]{3}|histidx|pbvoice|intro_[a-z]+',p.stem)})
     out['guide']=gz(json.loads(read(rec/'guide.json')))
     if extra:
         out.update({p.stem:p for p in sorted(extra.glob('*.gz')) if re.fullmatch(r'z[0-9]{3}|histidx',p.stem)})
     idx=json.loads(gzip.decompress(out['histidx'].read_bytes()))
     if not extra:
-        assert idx['count']==idx['open']
+        assert idx['count']==idx['open'] and idx['run']=='OC26D' and len(idx['modes'])==idx['count'] and len(idx['pboc'])==101
         assert all(not k[0].isdigit() or k.startswith(('3:','7:')) for k in idx['entries'])
-    assert all(n in out for n in ('mid','old','aliases','forms','cedict','v000','h000','histidx','humidx'))
+    assert all(n in out for n in ('mid','old','aliases','forms','cedict','v000','h000','histidx','humidx','pbvoice'))
     assert len([k for k in out if re.fullmatch('h[0-9]{3}',k)])==(len(human['items'])+31)//32
     return out
 def build(output,base=None,counts=None,extra=None):
@@ -45,6 +45,11 @@ def build(output,base=None,counts=None,extra=None):
     files=assets(base,ROOT/'recordings',extra)
     html=read(WEB/'page.html')
     code='\n'.join(read(WEB/(part+'.js')) for part in 'base old pboc compare lesson dictionary other overview credits keys sound time evidence main'.split())
+    # Carry both notices in the reader script shared by the HTML and Android builds.
+    notices={name:read(ROOT/name) for name in ('LICENSE','LICENSE-MIT.txt')}
+    marker='/* @project-notices */'
+    assert code.count(marker)==1
+    code=code.replace(marker,'const atlasLicenses='+compact(notices)+';',1)
     css='\n'.join(read(WEB/(part+'.css')) for part in 'ui polish study'.split())
     license_text=read(WEB/'vendor/pako.lic')
     replacements={'CSS':css,'FONTS':read(WEB/'fonts.css'),'COUNTS':compact(counts),'ZLIB':'/*! '+license_text+' */\n'+read(WEB/'vendor/pako.js'),'APP':code}

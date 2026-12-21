@@ -12,9 +12,19 @@
 
 ## 预制拟音
 
-可用[离线复现工具](../tools/replay/)从公开底表重新生成索引和全部拟音，核对每条音频的字节，或单独导出未支持的拟式。
+v1.2.0 使用 [SkTTS v0.7.0](https://github.com/ShokouP/ShokouTTSv0.5/releases/tag/v0.7.0) 重新制作拟音。可用[离线复现工具](../tools/replay/)重建读式、导出尚未支持的组合或逐块复核音频。底表见[各子库](../compare/other-sources.md)、[分期方案](../periods/late/)和[文献上古音](../research/pboc/)。
 
-[ShokouTTSv0.5](https://github.com/ShokouP/ShokouTTSv0.5/tree/v0.5.0) 用声源和共振峰模拟选定音段。公开版按 35,789 个“方案加拟式”索引共用 14,594 段 MP3。符号解释、保留的假设、略去的成分列在每条索引的注记中。模拟波形由本项目制作，原创部分以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名 ShokouP。底表出处见[各子库](../compare/other-sources.md)及[分期方案](../periods/late/)。
+35,789 组方案与拟式共用 14,594 个历代拟音编号。播放时显示相应的方法。下表中的计数以音频编号为单位。
+
+|方法|编号数|制作方式|
+|---|---:|---|
+|D|109|与已核对的简式完全相符，整音节由 OC26D 路径合成|
+|A|3,726|按规则控制音段与基频，以 OC26D 校正元音末端的韵尾频谱，再用神经声码器重合成|
+|R|10,759|保留规则音的音段与时长，用神经声码器和规则波形混合生成|
+
+另有 101 段整音节示意供 PBOC 的 376 条记录使用。两部分合计 14,695 个音频位置，按 MP3 完整字节去重得到 14,341 段。音频复用不代表拟式之间有亲缘关系。
+
+新生成示意中一安（ShokouP）有权许可的原创部分适用 [LicenseRef-MITNC-1.0](../LICENSE)。既有 v0.5.0 规则示意的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权继续有效。Nulll 的 PBOC 26.11.21、粵音資料集叢和 Conneau 等的 Google FLEURS 依 CC BY 4.0 署名。其他训练材料、转写、录音和组件保留各自许可，详见[发音资料、署名与处理](https://github.com/ShokouP/ShokouTTSv0.5/blob/v0.7.0/oc26d/SOURCES.md)。
 
 - 许氏 OCM 的帽号只记 A 类，后汉的上标调类不指定声调曲线。未知前辅音、存疑成分或省略段在单条播放时另加提示。
 - 中古前三栏采用不同标调体系。高本汉的 ꞉ 与王力的角标按调类处理，只有潘悟云栏按五度调号模拟相对升降。唐、宋附标不直接转成调值。北宋底层音位与元代的两个音位栏只显示。
@@ -26,4 +36,4 @@
 
 ## 按编号提取文件
 
-所有 .gz 音频块都是 gzip 压缩的 JSON 数组，每项为一个完整文件的 Base64。真人索引见 [human.json](human.json) 中的 `items`，每项保存原名和 SHA-256。第 i 项位于 h 开头的三位编号分块中，块号为 i 整除 32，下标为 i 除以 32 的余数。拟音索引为 `history/histidx.gz`，每项依次是音频编号、演示音段、注释编号、保留状态。按 `batch` 分块，块名前缀 v。录音、文字和程序的许可分别适用。
+音频内容块均为 gzip 压缩的 JSON 数组，每项为一个完整文件的 Base64。真人索引见 [human.json](human.json) 中的 `items`，每项保存原名和 SHA-256。第 i 项位于 h 开头的三位编号分块中，块号为 i 整除 32，下标为 i 除以 32 的余数。拟音索引为 `history/histidx.gz`，每项依次是音频编号、演示音段、注释编号、保留状态。按 `batch` 分块，块名前缀 v。`modes` 按音频编号存放生成方式。`pboc` 独立映射简式与 `history/pbvoice.gz` 的数组下标，编号从 0 开始。录音、文字和程序的许可分别适用。

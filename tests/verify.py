@@ -13,7 +13,7 @@ def verify(path,apk):
         key=x[1].decode()
         assert key not in blobs
         blobs[key]=audio(x[2])
-    assert len(blobs)==194
+    assert len(blobs)==195
     assert not any(re.fullmatch(r'z\d{3}|moe(_\d+)?',k) for k in blobs)
     assert b"connect-src 'none'" in html
     common=json.loads(re.search(rb'const COUNT=([^;]+);',html)[1])
@@ -59,6 +59,17 @@ def verify(path,apk):
         assert hashlib.sha256(audio(batch[i%32])).hexdigest()==digest
     hist=load('histidx')
     entries=hist['entries']
+    assert hist['run']=='OC26D' and hist['model']=='SkTTS v0.7'
+    assert len(hist['modes'])==14594 and set(hist['modes'])==set('DAR')
+    forms=hist['pboc']
+    assert len(forms)==101 and set(forms.values())==set(range(101))
+    hits=[r for r in pb['rows'] if r[1] in forms]
+    assert len(hits)==376 and len({r[0] for r in hits})==374
+    clips=load('pbvoice')
+    assert len(clips)==101
+    for s in clips:
+        b=audio(s)
+        assert len(b)>1800 and b[0]==255 and b[1]&224==224
     assert len(entries)==35789 and hist['open']==hist['count']==14594
     assert set(k.split(':')[0] for k in entries)==set('3 7 m0 m1 m2 m3 m4 m5 n0 n1 n2'.split())
     assert {r[0] for r in entries.values()}==set(range(hist['count']))
@@ -76,7 +87,7 @@ def verify(path,apk):
         data=audio(load('intro_'+k)[0])
         assert data.startswith(b'ID3') and len(data)>40000
     assert not any(k in html for k in (b'api.minimax',b'/t2a_v2',b'Authorization: Bearer',b'sk-api-',b'HZVoice.render',b'speechSynthesis'))
-    print(f'OK | {len(blobs)} blocks | 14594 simulated sounds | 1773 real recordings | 4 narrated lessons')
+    print(f'OK | {len(blobs)} blocks | 14594 rebuilt sounds + 101 PBOC slots | 1773 real recordings | 4 narrated lessons')
     if apk:
         with zipfile.ZipFile(apk)as z:
             assert z.testzip() is None

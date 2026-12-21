@@ -33,12 +33,16 @@ function fieldSound(lang,word,text=''){
  if(i==null)return '';
  return soundButton(['h'+i],(D?dName(lang):lang)+' · '+word,'真人录音 · 按语种和词头匹配。方言、语境或词义可能与词条不同。',text)
 }
+function soundRoute(i){
+ const path=arts?.modes?.[i];
+ return path==='D'?'OC26D 整音节':path==='A'?'规则发音与 OC26D 韵尾校正':'规则发音与神经声码器'
+}
 function demonstration(sys,value,name,flag='',text=''){
  const item=arts?.entries[sys+':'+value];
  if(!item||/[ⓧⓍ]/.test(flag))return '';
  const [id,ipa,ids,unc]=item;
  const notes=ids.map(i=>arts.explanations[i]).join('');
- const info=(unc===2?'部分音段 · ':unc?'有疑点 · ':'')+
+ const info='SkTTS v0.7 · '+soundRoute(id)+'。'+(unc===2?'部分音段 · ':unc?'有疑点 · ':'')+
   (sys==='m2'?'五度调号按相对音高近似。':'比较音段用，不据调类猜测调值。')+notes;
  return soundButton(['p'+id],name+' · '+value+'  ['+ipa+']',info,text,'recon')
 }
@@ -58,6 +62,7 @@ function listenList(rows,label,text='顺次对听'){
 function resolveClip(id){
  const num=+id.slice(1), head=id[0];
  const z=n=>('00'+Math.floor(n)).slice(-3);
+ if(head==='b'&&num>=0&&num<101&&Number.isInteger(num))return ['pbvoice',num,.035];
  if(head==='p'&&num>=0&&num<arts.count&&Number.isInteger(num)){
   const pub=num<arts.open, idx=pub?num:num-arts.open;
   return [(pub?'v':'z')+z(idx/arts.batch),idx%arts.batch,.035]
@@ -80,7 +85,7 @@ async function decodeClip(id,ac){
  for(let i=0;i<bytes.length;i++)bytes[i]=data.charCodeAt(i);
  const b=await ac.decodeAudioData(bytes.buffer);
  // Level only the simulated sounds for comfortable comparisons.
- if(id[0]==='p'){
+ if(id[0]==='p'||id[0]==='b'){
   const p=b.getChannelData(0);let peak=0,energy=0;
   for(let n=0;n<p.length;n++){peak=Math.max(peak,Math.abs(p[n]));energy+=p[n]*p[n]}
   const gain=Math.min(1.65,.82/Math.max(.0001,peak),.119/Math.max(.001,Math.sqrt(energy/p.length)));
@@ -111,7 +116,7 @@ async function playClips(spec){
  player.last=spec;player.button=spec.button;player.button?.setAttribute('aria-pressed','true');
  const bar=$('listening');bar.hidden=false;movePlayer();
  const type=spec.ids[0][0];
- $('soundKind').textContent=type==='p'?'ShokouTTS · 合成示意':type==='g'?'AI 合成讲解 · MiniMax':'真人录音';
+ $('soundKind').textContent=(type==='p'||type==='b')?'SkTTS v0.7 · 合成示意':type==='g'?'AI 合成讲解 · MiniMax':'真人录音';
  $('soundCaption').textContent=spec.label;
  $('soundNote').textContent=spec.note+(player.rate!==1?'　慢放会降低音高。':'');
  $('soundStatus').textContent='读取中';
@@ -136,7 +141,7 @@ async function playClips(spec){
     player.button?.setAttribute('aria-pressed','false');player.button=null;
    };
    player.live.push(item);item.start(t,trim);
-   t+=(b.duration-trim)/player.rate+(type==='p'?.32:.06)
+   t+=(b.duration-trim)/player.rate+((type==='p'||type==='b')?.32:.06)
   }
  }catch(ex){
   if(token!==player.token)return;
@@ -174,8 +179,9 @@ async function audioSources(s){
  const highlights=ids.filter(x=>x[0]==='h').map(x=>+x.slice(1)-Object.keys(voices.m).length).filter(x=>x>=0);
  const top=highlights.map(i=>creditsOf(meta.other[i])).join('');
  return ['点读说明与许可',top+group('怎样比较音值',para('所有音频已在制包前录好或生成。仅播放条目绑定的固定片段，不上传检索词。不同方案即使拼写接近，也可能表达不同的分析。没有录音的异读留空。')+
- para('拟音按钮播放用 '+url('https://github.com/ShokouP/ShokouTTSv0.5','ShokouTTSv0.5')+' 预制的声学示意。播放器只做响度平衡、重播与变速。音标先转为演示用音段，再用声源和共振峰模型生成波形。这些音值无法与历史录音相互验证。塞音释放、清化、音长、咽化和辅音丛只能近似。含括号、存疑音段或略读的拟式，请看播放器里的说明。')+
+ para('本版用 '+url('https://github.com/ShokouP/ShokouTTSv0.5/releases/tag/v0.7.0','SkTTS v0.7')+' 预制。OC26D 整音节示意按已验证的简单音段匹配。其他读式用规则控制音段、附标与时长，以神经声码器重合成，部分韵尾还参考 OC26D 的频谱。单条播放时可见生成方法。复辅音、清化、咽化和塞尾均有近似。')+
  para('潘悟云栏按原栏五度调号示意相对升降。其余各栏只演示音段，不按现代字音补调值。相同的音段可共用一段音频，不能据此判断原有区别不存在。音位栏不按字面点读。慢放会降低音高，请在原速下比较。'))+
+ para('SkTTS 模型与新示意中一安有权许可的原创部分适用 LicenseRef-MITNC-1.0。旧版授权继续有效。现代参照与上游数据保留各自许可。'+url('https://github.com/ShokouP/ShokouTTSv0.5/blob/v0.7.0/oc26d/SOURCES.md','语料与处理说明')+'　'+url('https://github.com/jyutnet/jyutnet-cantonese-syllables','粵音資料集叢')+'、Google FLEURS（Conneau 等，2022）、PBOC（Nulll，26.11.21）按 '+url('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' 署名。现代音节与语句曾经裁切、重采样和统计。真人录音及讲解另见下方。')+
  group('普通话真人录音 · '+N(Object.keys(voices.m).length)+' 段',para(e(a.citation))+url(a.version_url,'固定版本')+'　'+url(a.license_url,'CC BY-SA 4.0')+para(e(a.notes))+a.sources.map(creditsOf).join(''))+
  group('其他语言真人录音 · '+meta.other.length+' 段',para('保留原文件。音源逐条标注，点词形还可查词典。同一书写形式可能有不同读法。')+details('逐条查看署名与许可',meta.other.map((z,i)=>fieldSound(z.lang,z.word,z.word)+creditsOf(z)).join('')))+
  group('普通话讲解',para('本项目撰写文稿，使用 MiniMax 合成讲解。成品中的讲解均标明 AI 合成。')+Object.keys(guideBook).map(k=>para(listenGuide(k,guideBook[k].title)+' '+e(guideBook[k].text))).join(''))]

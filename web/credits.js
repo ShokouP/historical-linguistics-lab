@@ -1,3 +1,4 @@
+/* @project-notices */
 const cc4='https://creativecommons.org/licenses/by/4.0/',by4=url(cc4,'CC BY 4.0');
 const pre=v=>'<pre>'+e(v)+'</pre>';
 const noteBtn=v=>btn('readme','整理与校验记录','mini',v);
@@ -60,6 +61,9 @@ async function help(k){
  }
  let open=tabs[k]&&k!=='all'?k:'';
  let docs=Object.keys(tabs).filter(x=>x!=='all').sort((a,b)=>(a===open?-1:b===open?1:0)).map(key=>details(tabs[key]+' · 来源与整理',groups[key]||'',key===open)).join('');
- let rights=details('字库、检索组件与授权原文',para('本文件用浏览器内置 gzip 解压，另内置 Arjun Barrett 的 fflate 0.8.2（MIT）作兼容。字库为 DejaVu Sans 和 Noto 各字体的改名子集。')+Object.entries(lic).filter(([key])=>!['tib.license','mya.license','moedict_README.md'].includes(key)).map(([n,v])=>details(e(n),pre(v))).join('')+Object.entries(fonts).map(([n,v])=>details(e(n),pre(v))).join(''));
+ let project=details('原创程序与文字 · LicenseRef-MITNC-1.0',
+  para('本次变更起，一安（ShokouP）有权授权的原创程序与文字适用下列许可。第 2 节排除 Anthropic, PBC 及条款界定的其他主体。其他贡献者、权属未明和另列来源的内容保留原许可。旧版的 MIT、CC BY 4.0 等授权继续有效。')+
+  pre(atlasLicenses.LICENSE)+details('原 MIT 许可与贡献者署名',pre(atlasLicenses['LICENSE-MIT.txt'])));
+ let rights=project+details('字库、检索组件与授权原文',para('本文件用浏览器内置 gzip 解压，另内置 Arjun Barrett 的 fflate 0.8.2（MIT）作兼容。字库为 DejaVu Sans 和 Noto 各字体的改名子集。')+Object.entries(lic).filter(([key])=>!['tib.license','mya.license','moedict_README.md'].includes(key)).map(([n,v])=>details(e(n),pre(v))).join('')+Object.entries(fonts).map(([n,v])=>details(e(n),pre(v))).join(''));
  return ['说明与来源',top+(open?'':usage+group('分库统计',stat))+group('数据与引用方式',para('引用时请记录资料名、版本、义项或字头、行号和原作者。点击各条中的“来源”可查具体版本。')+docs+(PUBLIC?para('可另行访问 '+url('https://larc-iu.github.io/stedt/about/','STEDT 在线项目')+'，本站未收录其词根数据库。'):'')+rights)+(open?details('检索方法',usage)+details('全库统计',stat):'')+'</div>'];
 }

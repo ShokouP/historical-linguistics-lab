@@ -56,7 +56,7 @@ function compile() {
       return explanations.indexOf(text);
     });
     // The key preserves the original checked-tone symbol even though it
-    // does not impose a pitch contour in v0.5.0.
+    // does not impose a pitch contour in the production front end.
     const signature = JSON.stringify([tone, plan.parts.map(p => [p.c, p.mods, p.aff || 0, p.weak || 0])]);
     if (!sounds.has(signature)) {
       sounds.set(signature, scores.length);
@@ -96,5 +96,5 @@ if (process.argv[3] === 'plan') {
   }
   process.stdout.write(Buffer.concat(frames));
 } else {
-  throw new Error('Use replay.py with the ShokouTTSv0.5 source directory.');
+  throw new Error('Use replay.py with the extracted SkTTS v0.7.0 source directory.');
 }

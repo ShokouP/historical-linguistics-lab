@@ -14,8 +14,8 @@ python.exe tests/verify.py
 pwsh -NoProfile -File android/build.ps1
 ```
 
-输出在 `android/release/HanZang.apk`。脚本用 aapt2、javac、d8、zipalign 和 apksigner 编译及验签。首次运行在 `android/signing/` 生成本地签名密钥，并以 Windows 当前账户保护签名口令。此目录不得提交。用自己的密钥构建的包与项目发行包签名不同。更换签名前请在应用内导出收藏。发布者的密钥不随仓库分发。
+输出在 `android/release/HanZang.apk`。脚本用 aapt2、javac、d8、zipalign 和 apksigner 编译及验签。未指定外部签名目录时，首次运行在 `android/signing/` 生成本地签名密钥，并以 Windows 当前账户保护签名口令。此目录不得提交。已有签名材料时，可用 `ATLAS_SIGNING_DIR` 指向仓库外含 `atlas-release.p12` 和 `password.dpapi` 的现有目录。需由保护口令的同一 Windows 账户运行，缺少任一文件会中止。用自己的密钥构建的包与项目发行包签名不同。更换签名前请在应用内导出收藏。发布者的密钥不随仓库分发。
 
 只有资源发生变更且本地已有相同版本的编译产物时，可给构建命令追加 `-AssetsOnly`。通过 `python.exe tests/verify.py --apk android/release/HanZang.apk` 对比 APK 中的资源与公开 HTML。Android 8.0 起可安装，建议更新系统 WebView。
 
-[脚本和应用代码](../LICENSE) 使用 MIT 许可。其他资料许可见[主说明](../README.md)。
+脚本和应用代码中一安（ShokouP）有权授权的原创部分采用 [LicenseRef-MITNC-1.0](../LICENSE)。其他贡献者的[原 MIT 许可](../LICENSE-MIT.txt)及旧版授权保留。构建后的“说明与来源”列有项目和上游组件的许可。数据、字体和录音分别遵照[主说明](../README.md#署名与许可)所列来源。

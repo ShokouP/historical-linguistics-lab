@@ -1,34 +1,34 @@
-# 从公开拟式复现 1.1.0 的拟音
+# 从公开底表复现 v1.2.0 的点读
 
-这个工具能独立生成点读索引和合成音频，并与[公开版 1.1.0](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.1.0) 的存档逐项比较。它只在制作者的电脑上运行。已经安装的应用不需要合成器、Python 或服务器。
+应用和离线网页直接播放已制好的音频。只有重新制作用到 [SkTTS v0.7.0](https://github.com/ShokouP/ShokouTTSv0.5/releases/tag/v0.7.0)。下列命令均在汉藏仓库的 v1.2.0 根目录运行，假定把引擎发行包解压到相邻目录 `SkTTS-0.7.0-OC26D`。旧规则版复现步骤保存在 [v1.1.5](https://github.com/ShokouP/historical-linguistics-lab/tree/v1.1.5/tools/replay)。
 
-## 先核对读式
+## 单独核对索引
 
-准备本仓库与 [ShokouTTSv0.5 的 v0.5.0 源码](https://github.com/ShokouP/ShokouTTSv0.5/tree/97d2ba93a3ebdd1175e8c5415151ad558af5fa25)。下列命令假定它们在同一父目录下，当前目录是本仓库根目录。读式核对使用 Python 3.10+ 与 Node.js 18.17+，无需额外的包。
+准备 Python 3.10+ 和 Node.js 18.17+。这一项只用标准库，不加载模型。
 
-```sh
-python tools/replay/replay.py ../ShokouTTSv0.5 --index-only
-```
+~~~sh
+python tools/replay/replay.py ../SkTTS-0.7.0-OC26D --index-only --output dist/index-check
+~~~
 
-[plan.js](plan.js) 从两份上古与后汉表、中古六个音值栏和近古三个音值栏重建读式。它逐条比较方案、原式、音段、注记编号和音频索引。只显示音位的栏目不参与合成。共 35,789 组“方案与拟式”对应 14,594 个音频编号。编号不同也可能听起来一样，例如入声标记 ꜊ 在编号中保留，声学模型对它没有单独指定音高曲线。
+[plan.js](plan.js) 读取许氏上古和后汉两栏、中古六个音值栏及近古三个音值栏，重建方案、原式、音段、注记和编号。[replay.py](replay.py) 对比原索引，另用引擎的简式清单核对文献上古音记录。结果存入新目录。省略 --output 时只在内存中核对。
 
-解析器另有 106 个未支持的中古组合。其中潘悟云栏 29 种，北宋表层音值栏 77 种，涉及 1,563 个韵书字次与栏目组合。加上 `--output dist/index-check` 可在新目录中保存重建的索引与 `skipped.json`。目录已存在时程序自动退出，防止覆盖。
+- 历代拟音 35,789 组方案与拟式对应 14,594 个编号。入声符号 ꜊ 参与编号，声学实现未指定独立音高曲线。
+- `skipped.json` 列出无法处理的 106 种中古组合，潘悟云栏 29 种，北宋表层音值栏 77 种。这些位置只显示原式。
+- `pboc.json` 列出 101 种整音节简式的独立下标。按原表复查共 376 条记录，涉及 374 个不同字形。
 
-## 重做音频
+## 全量重建
 
-完整核对需要能调用 libmp3lame 的 PyAV。以下为本次使用的版本，建议在独立 Python 环境中安装。
+编码端安装 PyAV 及 NumPy。推理端按[引擎依赖表](https://github.com/ShokouP/ShokouTTSv0.5/blob/v0.7.0/requirements.txt)安装。两端可以分别使用虚拟环境。命令中最后一段的路径换成推理端 Python 可执行文件的完整路径，两个环境共用同一解释器时省略 --python 及其值。
 
-```sh
+~~~sh
 python -m pip install av==19.0.2 numpy==2.5.3
-python tools/replay/replay.py ../ShokouTTSv0.5 --jobs 4 --output dist/reproduced
-```
+python tools/replay/master.py ../SkTTS-0.7.0-OC26D dist/oc26d-replay --workers 5 --python /path/to/inference/python
+~~~
 
-省去 `--output` 时只在内存中比较。每次从表格生成音段排程，调用引擎的 `render` 和 `toWav` 输出 24 kHz、单声道、16 位 PCM，随后以 32 kbit/s 编成 MP3。每块最多 140 段，最后一块有 34 段。脚本对比每段 MP3 和解压后的索引，再另报压缩文件是否相同。压缩库或编解码器版本差异可能改变字节。请先核实所用的运行环境。
+[master.py](master.py) 在新目录保存排程、PCM、基准 WAV 和 `encoded` 音频块。需要先比较索引时，也可用 `replay.py 引擎目录 --jobs 5 --output 新目录 --python 推理端解释器`。两种入口均会对每个音频块逐字节核对。输出目录已存在时会中止。
 
-在 Windows、Node.js 24.20.0、Python 3.12.10、PyAV 19.0.2、libavcodec 63.1.102、NumPy 2.5.3 下复查，14,594 段 MP3 与 105 个音频块及 1 个索引块均逐字节相同。每一段 PCM 以四字节小端长度开头，按块求 SHA-256，将各块的 32 字节摘要按编号依次连接，再求 SHA-256。所得摘要如下。
+参考环境为 Windows x64、Node.js 24.20.0、编码端 Python 3.12.10、PyAV 19.0.2、NumPy 2.5.3，推理端 Python 3.10.20、PyTorch 2.12.1+cu130 的 CPU 路径、NumPy 2.2.6、SciPy 1.15.3、safetensors 0.5.2、PyWORLD 0.3.5。若系统已设全局 PYTHONPATH，可在运行编码脚本时使用 python -E，避免串用另一套环境的依赖。
 
-```text
-a4544e622812b544b9315236761498f52d2c79ade447418547bcddda84106984
-```
+24 kHz、16 位单声道 PCM 经 libmp3lame 编为 48 kbit/s 的 MP3。历代录音按 140 个一组生成 105 个块，最后一块有 34 个。另有 `pbvoice.gz` 和 `histidx.gz` 各一个。在参考环境仅用公开底表独立重建，107 个压缩文件完全一致。数值库、编解码器与压缩库版本可能影响逐字节复现。
 
-这项测试只说明固定程序和输入可以复现现有输出。音标的学术解释、音段的听辨效果和历史发音的可信度需要分别评价。工具不含训练权重或训练步骤。真人录音和四段 AI 普通话讲解的来源见[点读素材说明](../../recordings/)。
+该检查只检验索引和制作结果。声学效果、拟式的学术解释与实际历史音值需要分开评价。生成方式及适用许可见[点读素材说明](../../recordings/)。
