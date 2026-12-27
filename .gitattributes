@@ -12,3 +12,5 @@
 *.zip binary
 *.png binary
 periods/late/*.txt -text
+android/vendor/lamejs.js binary
+android/src/**/*.java whitespace=cr-at-eol

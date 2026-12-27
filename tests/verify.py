@@ -93,8 +93,8 @@ def verify(path,apk):
             assert z.testzip() is None
             assert len(z.namelist())==len(set(z.namelist()))
             assert not any(x.endswith(('.p12','.jks','.pem','.dpapi','.key','.so')) for x in z.namelist())
-            assert {f'assets/data/{k}.gz'for k in blobs}=={x for x in z.namelist()if x.startswith('assets/data/')}
-            for k,data in blobs.items():assert z.read('assets/data/'+k+'.gz')==data
+            from verify130 import verify_bundle
+            verify_bundle(z,blobs)
             for k in [b'api.minimax',b'sk-api-',b't2a_v2',b'HZVoice.render',b'android/speech/tts']:
                 assert k not in z.read('assets/atlas.js')+z.read('classes.dex')
             assert 'android.permission.INTERNET'.encode('utf-16le')not in z.read('AndroidManifest.xml')

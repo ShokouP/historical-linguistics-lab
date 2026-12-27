@@ -1,0 +1,239 @@
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
+.xScroll13{overflow-x:auto;scrollbar-width:none;margin-bottom:14px;display:flex;align-items:center;gap:5px}
+.xScroll13::-webkit-scrollbar{display:none}
+.trailSelect13{background:none;border:0;max-width:none;padding:0;gap:7px}
+.trailSelect13 .xBtn13{color:var(--mut);padding:8px 14px;border:1px solid #d7e0d9;border-radius:20px;background:white}
+.trailSelect13 .xBtn13.sel13{background:#1e4856;color:#fff;border-color:#1e4856;border-radius:20px;box-shadow:none}
+.trail13,.studyList13{display:flex;flex-direction:column;gap:5px;margin:15px 0}
+.case13{display:flex;align-items:center;gap:6px;padding:3px 12px 3px 2px;border-radius:12px;border:1px solid transparent;transition:background .13s;color:var(--ink)}
+.case13.activeCase13{background:#eff8f3;border-color:#bcdccf}
+.desk13 .case13>.hear,.poemOps13 .hear,.options13 .hear{width:38px;height:38px;margin:0;flex:none;border:1px solid #c7e2da;background:#f8fcfa;color:var(--sea);border-radius:50%;padding:0}
+.pick13{flex:1;font-size:18px;border:none;text-align:left;background:transparent;display:flex;align-items:center;justify-content:flex-start;min-width:0;gap:13px;padding:7px 8px}
+.pick13 b{font:600 27px/1.35 var(--s);min-width:33px;text-align:center}
+.caseWord13{display:flex;flex-direction:column;min-width:0}
+.caseWord13 .ipa{font-size:18px;line-height:1.35;font-weight:550}
+.caseWord13>small,.caseTone13{font:12px/1.55 var(--sys);color:var(--mut)}
+.caseTone13{margin-left:auto;min-width:28px;max-width:76px;text-align:center}
+.studyHint13{border-top:1px solid var(--line);margin-top:12px;padding-top:13px;font-size:14px}
+.heroTop13{display:flex;align-items:center;gap:16px;flex-wrap:nowrap;margin:5px 0 20px}
+.heroData13{flex:1;min-width:0}.heroGlyph13{font:500 48px/1.45 var(--s);text-align:center;background:#f1f7f2;color:#163e43;min-width:80px;min-height:84px;padding:8px;border-radius:10px}
+.heroIpa13{display:flex;gap:2px;align-items:baseline;font-size:27px;font-weight:600;padding:2px 0}
+.heroIpa13>sup{align-self:flex-start;margin-top:1px}
+.heroIpa13>span:not(.ipa){align-self:center;margin-left:9px;font:13px/1.5 var(--sys);color:var(--sea);background:#ebf5ef;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.graphBox13{background:#f7faf7;border-radius:13px;padding:16px 15px;border:1px solid #e2eae4}
+.graphBox13 .xSpread13{font-size:14px}.graphBox13 .xSpread13 span{color:var(--mut);font-variant-numeric:tabular-nums}
+.legend13{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#466963}
+.legend13>span{display:flex;align-items:center;gap:5px}.legend13 i{height:0;width:16px;border-top:2px solid var(--accent13)}
+.legend13 i.target13{border-top:2px dashed #be6839}.legend13 small{margin-left:auto;font-size:11px;color:#596e73}
+.heroOps13{margin-top:16px;justify-content:space-between;gap:4px}
+.studyList13{max-height:540px;overflow-y:auto;overscroll-behavior:contain;margin:10px 0}
+.pag13{margin:12px 0}.pag13 span{font-size:13px;color:var(--mut)}
+.bookPicker13{display:flex;margin-bottom:13px}
+.poem13{max-width:745px;margin:0 auto}.poetHead13{margin:0 0 14px}
+.poetHead13 h2{font:600 26px/1.5 var(--s);letter-spacing:.08em}
+.poetHead13>div span{font-size:13px;color:var(--mut)}
+.poemLine13{padding:13px 0;border-top:1px solid var(--hair);gap:10px}
+.poemWords13{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.poemWords13>span{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:7px;min-width:0;padding:3px 0}
+.poemWords13>span>b{font:500 31px/1.4 var(--s)}
+.poemWords13>span .ipa{font-size:14px;text-align:center;color:#45676d;overflow-wrap:anywhere;max-width:100%}
+.poemOps13{display:flex;align-items:center;gap:2px}
+.poemOps13>.xBtn13{width:35px;height:35px}
+.poem13>p{margin-top:8px}
+.desk13 .phonNow,.desk13 .unitChip13.phonNow{background:#ffe8c9;color:#82390e;border-color:#d99855}
+.xSearch13{display:flex;align-items:center;gap:9px;padding:5px 6px 5px 13px;border:1px solid #adcbc2;border-radius:11px;min-width:0;margin-bottom:14px;background:white}
+.xSearch13:focus-within{border-color:var(--sea);box-shadow:0 0 0 3px #09695f15}
+.xSearch13 .ic{color:#477977}
+.desk13 .xSearch13 input,.desk13 .xSearch13 input:focus{border:none;padding:3px 0;box-shadow:none;font-size:16px;flex:1;outline:0}
+.xSearch13 button{font-weight:550;line-height:1.5;padding:7px 16px;background:var(--accent13);border-radius:8px;font-size:14px;color:#fff;text-decoration:none}
+.xSearch13 button:hover{color:white;background:#03594e}
+.take13{max-width:850px;margin:0 auto}
+.take13 .examples13{margin-top:-6px;margin-bottom:10px;gap:16px}
+.take13 .xField13{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin-bottom:14px}
+.take13 .xField13>span{margin:0}
+.take13 .xField13>select{font:15px var(--sys)}
+.sourceItem13{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:15px 0}
+.sourceGlyph13{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.sourceGlyph13 b{font:500 29px/1.5 var(--s);color:#164047}
+.sourceGlyph13>span{font-size:11px;color:var(--mut)}
+.options13{display:flex;flex-direction:column;gap:7px;min-width:0}
+.choice13{border:1px solid #dfe4e0;border-radius:10px;display:flex;align-items:center;gap:6px;padding:5px 11px 5px 4px}
+.choice13.chosen13{background:#eff8f2;border-color:#81b8aa}
+.choiceText13{flex:1;min-width:0;border:0;background:none;text-align:left;gap:12px;align-items:center;justify-content:flex-start;padding:6px 8px}
+.optMark13{height:16px;width:16px;border-radius:50%;border:1px solid #b2c5c0;background:#fff;flex-shrink:0}
+.chosen13 .optMark13{border:5px solid var(--accent13)}
+.readChoice13{min-width:0}.readChoice13>.ipa{font-size:19px;font-weight:550}
+.readChoice13 small{display:block;font-size:12px;line-height:1.7;color:var(--mut);font-weight:400}
+.readChoice13 em{color:var(--rust);font-size:12px;margin-left:5px;font-style:normal}
+.emptySource13{padding:8px;color:var(--mut);font-size:14px}
+.takeFooter13{padding:14px 0 0;border-top:1px solid var(--hair)}
+.summary13{border-radius:8px;background:#f4f8f4;padding:10px 12px;font-size:15px;color:#335a59;overflow-wrap:anywhere;margin-bottom:14px}
+.summary13 .ipa{font-size:17px;font-weight:500}
+#listening .saytools{flex-wrap:wrap;gap:6px}
+#listening .saytools button{padding:7px 11px;min-height:36px}
+#listening #soundMake{background:#f7e6c9;color:#4a3a20}
+@media(max-width:960px){
+ .paper13{padding:17px}.editorGrid13,.studyGrid13{gap:12px}.parts13{gap:6px}
+ .keys13{gap:4px}.keys13 .xBtn13{padding:4px 6px;min-width:31px}
+ .heroGlyph13{min-width:62px;min-height:62px;font-size:36px;padding:5px}
+ .heroTop13{gap:10px}.heroOps13 .xBtn13,.desk13 .heroOps13 .hear{font-size:13px;padding:7px 8px}
+}
+@media(max-width:750px){
+ .desk13{max-width:625px;margin:0 auto 19px}
+ .desk13 h1{font-size:24px}.desk13 h2{font-size:17px}
+ .deskTitle13{margin:13px 0 11px}.deskTitle13>div:first-child{gap:7px}
+ .deskTitle13>div:first-child>span{font-size:11px}
+ .xSeg13 .xBtn13{padding:6px 13px;font-size:14px}
+ .xSeg13.voicePick13 .xBtn13{padding:4px 13px;min-height:32px}
+ .deskModes13,.modeLine13{margin-bottom:12px}
+ .studyGrid13,.editorGrid13{grid-template-columns:minmax(0,1fr);gap:12px}
+ .paper13{padding:15px 16px;border-radius:14px}
+ .xBtn13.big13{min-height:46px}
+ .bottomTools13{margin-top:8px}
+ .noteLine13{margin:7px 0 11px}
+ .desk13 .notation13 textarea{min-height:75px;font-size:22px;line-height:1.45;padding:10px 12px}
+ .notation13{margin-top:9px}
+ .keys13 .xBtn13.key13{font-size:18px;min-height:37px}
+ .keys13{margin-top:8px}
+ .xBtn13.unitChip13{padding:7px 10px;min-height:39px}
+ .chips13{gap:6px}.primaryLine13{margin-top:15px;padding-top:14px}
+ .inspection13{margin:7px 0 9px}
+ .launch13{gap:9px;margin:0 0 12px}
+ .launch13 .launchTile13{padding:11px 12px;gap:9px}
+ .launchTile13 span{display:block}
+ .launchTile13 b,.launchTile13 small{display:block}
+ .launchTile13 b{font-size:15px}.launchTile13 small{font-size:11.5px}
+ .launch13 .launchTile13>svg:first-child{height:19px;width:19px}
+ .xScroll13{margin-bottom:11px}
+ .trailSelect13 .xBtn13{padding:7px 12px;min-height:38px}
+ .trail13,.studyList13{gap:3px;margin:10px 0}
+ .pick13{padding:4px 6px}.pick13 b{font-size:25px}
+ .case13{padding-right:8px}
+ .studyList13{max-height:345px}.studyHint13{font-size:13px;margin-top:9px;padding-top:10px}
+ .tune13>.xSpread13 .xBtn13{font-size:13px;padding:6px 8px;min-height:36px}
+ .poemWords13{gap:1px}.poemLine13{gap:5px;padding:8px 0}
+ .poemWords13>span>b{font-size:25px}
+ .poemWords13>span .ipa{font-size:clamp(11px,3.2vw,15px);line-height:1.42}
+ .poemOps13{flex-direction:column;gap:1px}
+ .poemOps13>.hear{width:35px;height:35px}.poemOps13>.xBtn13{height:32px;min-height:32px}
+ .sourceItem13{grid-template-columns:38px minmax(0,1fr);gap:9px}
+ .choice13{padding:4px 8px 4px 0}
+ .choiceText13{gap:9px}.readChoice13 small{font-size:12px}
+ .take13 .examples13{gap:8px}
+ .takeFooter13 .xLine13{gap:6px}
+ .takeFooter13 .xBtn13{padding-inline:9px}
+ .desk13 .xField13 select{min-height:43px}
+ #listening .saytools{gap:5px}
+ #listening .saytools button{padding:6px 8px;font-size:12px;min-height:36px}
+ #listening #soundNote{font-size:12px;line-height:1.45;max-height:64px}
+ #listening .sayname{max-height:52px}
+}
+@media(max-width:650px){
+ nav.wrap#tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body[data-audiopage="studio"] nav.wrap#tabs,body[data-audiopage="custom"] nav.wrap#tabs{gap:5px}
+ body[data-audiopage="studio"] #tabs button,body[data-audiopage="custom"] #tabs button{font-size:14px}
+ .launch13 .launchTile13>.ic{display:none}
+ .launch13 .launchTile13{gap:7px;padding:10px}
+ .launch13 .launchTile13 small{font-size:11px}
+ .composer13 .keys13{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) auto;gap:4px}
+ .composer13 .keys13 .xBtn13{min-width:0;padding:3px 2px}
+ .desk13 .parts13 select{padding:5px 3px}
+}
+@media(max-width:405px){
+ .deskTitle13>div:first-child{display:block}
+ .deskTitle13>div:first-child>span{display:block;font-size:10.5px;line-height:1.42;letter-spacing:.01em}
+ .desk13 h1{font-size:23px}.desk13 h2{font-size:16px}
+ .xSeg13 .xBtn13{padding:6px 10px;font-size:13px}
+ .xBtn13.shelfT13{padding:4px 2px;gap:4px}
+ .paper13{padding:12px 13px}
+ .xBtn13.unitChip13{font-size:16px;padding:6px 8px;gap:4px}.unitChip13 small{font-size:10px}
+ .xEnd13{gap:12px}.xBtn13.big13{font-size:15px}
+ .tune13 .method13{font-size:11px}.tune13 .tuningID13{gap:5px}
+ .parts13{gap:6px}.desk13 .long13{gap:3px;font-size:12px}
+ .tonePreset13{gap:4px}
+ .xBtn13.big13,.xBtn13.light13{gap:4px}.bottomTools13 .xBtn13{padding:4px;font-size:12.5px}
+ .heroTop13{gap:8px}.heroIpa13{font-size:24px}
+ .heroTop13 .xNote13{font-size:12px}.heroOps13 .xBtn13,.desk13 .heroOps13 .hear{padding:6px}
+ .legend13{gap:7px}.graphBox13{padding:11px}
+ .desk13 .poem13{padding:12px}.poemWords13>span .ipa{font-size:11.5px}
+ .launch13 .launchTile13{gap:6px;padding:9px 7px}
+ .launch13 .launchTile13>svg:first-child{width:17px}
+ .launch13 .launchTile13 small{font-size:10.5px}
+}
+@media(max-width:355px){
+ .launch13 .launchTile13>svg:first-child{display:none}
+ .launch13 .launchTile13{justify-content:center}.shelfT13 svg{display:none}
+ .paper13{padding:10px 11px}
+ .deskModes13 .xBtn13{padding:5px 8px}
+ .heroIpa13>span:not(.ipa){display:none}
+ .heroGlyph13{min-width:48px;min-height:48px;font-size:30px}
+ .tune13>.xSpread13 .xBtn13{padding:5px}
+ .poemWords13>span .ipa{font-size:10.5px}
+ .studyGrid13 .heroOps13 .xBtn13,.studyGrid13 .heroOps13 .hear{font-size:12px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.desk13 *,.launch13 *{transition:none!important}}
+
+.myBlock13{padding:15px 18px;margin:0 0 16px;border:1px solid var(--line)}
+.myBlock13 h2{margin:0;font-size:17px}
+.myBlock13 .bookmarkLine13{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--hair);margin:8px 0 0}
+.myBlock13 .readShelf13{padding:10px 0}
+.bookmarkLine13 .readShelf13 .ipa{font:17px/1.48 "HCF",var(--sys);color:var(--sea)}
+.bookmarkLine13 .xBtn13{flex:none}
+#compare13{padding:10px 0 0;margin-top:10px;border-top:1px solid var(--hair);display:flex;align-items:center;gap:12px;justify-content:space-between}
+#compare13>div{display:flex;align-items:flex-start;flex-direction:column;gap:3px}
+#compare13 small{font-size:12px;color:var(--mut)}
+#compare13 .ipa{font-size:15px}
+@media(max-width:480px){#compare13 .xBtn13{padding:6px 9px;font-size:13px}}
+
+/* All six sets remain visible on small screens, including the two coda contrasts. */
+@media(max-width:610px){
+ .xScroll13>.xSeg13.trailSelect13{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+ .xSeg13.trailSelect13 .xBtn13{min-height:39px;padding:6px 3px;line-height:1.35}
+}
+@media(max-width:359px){
+ .xSeg13.trailSelect13 .xBtn13{padding:6px 2px;font-size:13px}
+}
+.sourceGlyph13 .xBtn13.hand13{font-size:12px;padding:3px 4px;min-height:34px;min-width:37px;border-radius:9px;border:1px solid #dae9e1;white-space:nowrap;background:#f3f8f5}
+.form13.own13 #hand13{font-family:var(--mono13);font-size:22px}
+.own13 .keys13{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.own13 .keys13 .key13{min-width:0;padding:4px 2px}
+.handSaved13 .readShelf13{display:flex;align-items:flex-start;flex-direction:column;text-align:left;background:#f3f8f5;width:100%;min-width:0;margin:6px 0}
+.handSaved13 small{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+
+.partNav13,.sourceSummary13{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0;flex-wrap:wrap}
+.partNav13{background:#f1f5f1;border-radius:11px;padding:3px}
+.partNav13 .xBtn13{font-size:13px;min-height:34px;padding:5px 9px;line-height:1.45}
+.partNav13 .position13{font-size:12px;flex:1;min-width:70px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sourceSummary13{font-size:13px;color:#426460}
+.sourceSummary13 .xBtn13{padding:8px 12px}
+.sourceItem13{scroll-margin-top:125px}
+.sourceItem13.arrived13{background:#f0f7f1}
+.unitChip13{scroll-margin:105px 0}
+.startFrom13{margin:9px 0 0;width:100%;font-size:14px;min-height:40px}
+#compare13>div{min-width:0;max-width:100%}
+#compare13 .ipa,.sourceList13 .ipa,.summary13,.handSaved13 .readShelf13,.saved13 .readShelf13{overflow-wrap:anywhere}
+@media(max-width:390px){.partNav13 .xBtn13{padding:5px 6px;font-size:12px}.partNav13{gap:2px}}
+
+.launch13{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.launch13 .poemEntry13{background:linear-gradient(112deg,#f7eee1,#fffbf5);border-color:#e8d5bc;color:#79502c}
+#listening .saytools [hidden],#listening [hidden]{display:none!important}
+@media(max-width:650px){
+.launch13{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.launch13 .poemEntry13{grid-column:1/-1;justify-content:center}
+.launch13 .poemEntry13 span{display:flex;align-items:center;gap:12px}
+.launch13 .poemEntry13 small{margin-top:0}
+}
+.freqNote13,.freqNav13{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.freqNote13{padding:0 3px 0 0;margin:-1px 0 12px;font-size:12px;color:#586967}
+.freqNote13 button{display:flex;align-items:center;gap:5px;font-size:13px;background:transparent;padding:6px;color:#146858}
+.freqNav13{padding:8px 0 0}
+.freqNav13 .xField13{display:flex;align-items:center;gap:5px;width:auto;flex:1;justify-content:center}
+.freqNav13 .xField13 select{max-width:125px}
+.freqTiles13{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:14px 0}
+.freqGlyph13{color:var(--ink13);padding:5px;min-height:56px;background:#f5f7f4;border:1px solid #e1e9e4;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.freqGlyph13 small{font-size:10px;letter-spacing:.2px;color:#576b67;font-variant-numeric:tabular-nums}
+.freqGlyph13 b{font-weight:500;font-size:23px;line-height:1.2}
+.studioTabs13{display:flex}
+.studioTabs13 .xBtn13{padding-left:6px;padding-right:6px;flex:1 1 auto}
+@media(max-width:420px){.freqTiles13{grid-template-columns:repeat(5,minmax(0,1fr))}.studioTabs13 .xBtn13{padding:5px 4px;font-size:13px;min-width:0}.freqNote13{gap:2px}.freqNote13 button{font-size:12px}.freqNote13{font-size:11px}.freqNav13>.xBtn13{padding:5px 9px}}
+@media(max-width:355px){.freqNav13 label>span{display:none}.studioTabs13 .xBtn13{font-size:12px}.freqNote13 span:last-child{max-width:160px}}

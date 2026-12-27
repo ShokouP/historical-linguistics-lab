@@ -18,11 +18,25 @@
 | 汉末佛典 | Julien Baley 的[译音对照资料](https://zenodo.org/records/14885154) | CC BY 4.0。取 17 个有效字段，增补译者中文检索名，附注损坏处加缺字说明。123 条资料另作[校记与对照](../research/han/indic.md)，不改底表。 |
 | 字形与拼音 | [Unicode, Inc. 的 UCD](https://www.unicode.org/Public/18.0.0/ucd/)、[OpenCC](https://github.com/BYVoid/OpenCC)、[python-pinyin](https://github.com/mozillazg/python-pinyin) | 选取单字字段，合并繁简异体与拼音。分别保留 Unicode License v3、Apache 2.0、MIT 署名和许可。 |
 
-## 不随公开数据提供
+## 公开点读版与源码排除的材料
 
 - [STEDT 项目说明](https://larc-iu.github.io/stedt/about/)仍将本次再版条件列为待确定。本版保留项目链接，词根库为空。其他独立授权数据中出现 STEDT 的文献出处或供稿署名，仍照原资料列示。
 - [《重編國語辭典修訂本》转换资料](https://github.com/g0v/moedict-data/blob/main/README.md)注明正文依 [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/) 授权，格式转换部分另有 CC0 说明。公开版按禁止改作资料默认排除的口径，不打包索引、正文或分块。
-- 双语 HT 的[数据卡](https://huggingface.co/datasets/HuggingQM/modern-Tibetan-comparative-dictionary)标为 MIT，所据出版辞书的词表再发布授权尚未核实，整组排除。
-- [RIME 上古音转录](https://github.com/Hulenkius/RIME_OC_collections)和[白一平、沙加尔作者表](https://sites.lsa.umich.edu/ocbaxtersagart/)未确认可再分发的明确许可，不附转录、原行号与标记。另行发布的许氏表与 250 词资料依各自授权保留。
+- 双语 HT 的[数据卡](https://huggingface.co/datasets/HuggingQM/modern-Tibetan-comparative-dictionary)标为 MIT，公开点读版未附所据出版辞书的词表。
+- [RIME 上古音转录](https://github.com/Hulenkius/RIME_OC_collections)和[白一平、沙加尔作者表](https://sites.lsa.umich.edu/ocbaxtersagart/)在公开点读版中只作资料说明，不附转录、原行号与标记。另行发布的许氏表与 250 词资料依各自授权保留。
 
 以上收录项目未见单独的 CC BY-NC 限制。字体、程序组件与音频的授权各自独立。
+
+## 个人研习版
+
+v1.3.0 的个人研习版使用独立的 Android 包名和原签名。增补材料按本次分发授权仅随个人研习版签名原包提供。此范围与公开点读版、仓库数据目录、单页及开发用音库分开。应用保留各来源的署名、许可及使用提示。第三方资料的另行提取、改作或再分发须遵循各自的权利条件。
+
+| 增补材料 | 个人研习版收录范围 |
+|---|---|
+| [STEDT](https://larc-iu.github.io/stedt/about/) | J. A. Matisoff 等，2,318 条词根索引。 |
+| [Hulenkius 的 RIME_OC_collections](https://github.com/Hulenkius/RIME_OC_collections) | 十栏上古音转录。保留原栏名、标记及出处。 |
+| [Baxter 与 Sagart 作者表](https://sites.lsa.umich.edu/ocbaxtersagart/) | 4,967 行。两版共有的 Sagart、Ma 250 词比较资料另有独立来源。 |
+| [教育部《重編國語辭典修訂本》第六版](https://github.com/g0v/moedict-data/blob/main/README.md) | 161,194 条。原文 CC BY-ND 3.0 TW，g0v 转换资料中 @kcwu 的格式转换成果为 CC0。 |
+| [HuggingQM《现代藏语对照词典》](https://huggingface.co/datasets/HuggingQM/modern-Tibetan-comparative-dictionary) | 34,987 行双栏词对。数据卡标明 MIT，所指范围为词表。 |
+
+本项目的 LicenseRef-MITNC-1.0 只用于一安有权许可的原创部分，不改变第三方授权。

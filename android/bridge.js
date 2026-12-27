@@ -38,14 +38,14 @@ function applyImported(){
  let items=savedSearches(d.items).map(x=>serialize(cut(x)));
  let count=favorites.length;favorites=uniq(favorites.concat(items));
  try{localStorage.setItem(lsname,JSON.stringify(favorites))}catch{permanent=false}
- favCount();if($('drawer').open)openSaved(true);else openSaved();
+ favCount();refreshShelf13();if($('drawer').open)openSaved(true);else openSaved();
  document.querySelectorAll('#out button.fav').forEach(x=>x.outerHTML=favButton());
  notice(permanent?'已导入 '+N(favorites.length-count)+' 条新收藏':'收藏太多，未能全部存到本机');
 }
 function nativeEvent(kind,data){
  switch(kind){
   case 'next':pumpExport();break;
-  case 'saved':{let x=mobile.saving;endMobile(x?.csv?'完整导出 '+N(x.count)+' 行，引用请保留来源':'收藏备份已保存');break}
+  case 'saved':{let x=mobile.saving;endMobile(x?.mp3stream?'MP3 已保存到所选位置':x?.image?'诗笺已保存到所选位置':x?.csv?'完整导出 '+N(x.count)+' 行，引用请保留来源':'收藏备份已保存');break}
   case 'cancel':endMobile(data||'已取消');break;
   case 'error':endMobile(data||'文件操作未完成');break;
   case 'part':if(mobile.importText!==null)mobile.importText+=data;break;
@@ -58,6 +58,8 @@ function nativeEvent(kind,data){
 }
 function pumpExport(){
  let x=mobile.saving;if(!x)return;
+ if(x.mp3stream)return pumpMp313(x);
+ if(x.image)return pumpPng13(x);
  let str=x.remaining||'';
  if(x.csv&&!x.done){
    while(str.length<44000){

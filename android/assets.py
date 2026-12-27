@@ -1,5 +1,8 @@
 from pathlib import Path as P
-import hashlib,json,re,zipfile,gzip,base64,sys,subprocess as sp,os
+import hashlib,json,re,gzip,base64,subprocess as sp,os
+from integrate13 import skin13,script13
+from voicebank import install
+if not __debug__:raise RuntimeError('Run Python without -O')
 p=P(os.environ.get('ATLAS_INPUT','../dist/atlas.html'))
 out=P('release/assets');out.mkdir(exist_ok=True,parents=True)
 def write(k,v):
@@ -20,27 +23,31 @@ source=(blob[:first]+blob[last:]).decode('utf-8-sig')
 count,fflate,js=re.findall('<script>(.*?)</script>',source,re.S)
 css,fonts=re.findall('<style>(.*?)</style>',source,re.S)
 cnt=json.loads(count.removeprefix('const COUNT=').strip(';'))
-assert cnt['forms']==278330 and cnt['old'] in (7662,15795)
+assert cnt['forms']==278330 and cnt['old']==7662 and cnt.get('pair')
 chunks=re.finditer(rb'id="data-([0-9a-z_]+)">([A-Za-z0-9+=/]+)</script>',blob)
 checks={}
 for match in chunks:
  k=match[1].decode('ascii');data=base64.b64decode(match[2],validate=True)
  assert k not in checks
- write('data/'+k+'.gz',data);checks[k]=hashlib.sha256(data).hexdigest()
+ if not re.fullmatch(r'[vz][0-9]{3}|pbvoice',k):write('data/'+k+'.gz',data)
+ checks[k]=hashlib.sha256(data).hexdigest()
 assert {'old','late','histidx','guide','midperiod','humidx','gloss','research','trans','creditsrec'}<=checks.keys()
 assert {'pboc','indic','pbvoice'} <= checks.keys()
-assert len(checks)==(195 if cnt.get('pair') else 423)
+assert len(checks)==195
 if cnt.get('pair'):
  assert not any(re.fullmatch('z[0-9]{3}',k) or k.startswith('moe') for k in checks)
  assert json.loads(gzip.decompress((out/'data/histidx.gz').read_bytes()))['count']==14594
 del blob,chunks
+checks=install(out,checks)
+
 P('release/source.json').write_text(json.dumps(checks,indent=2),'utf8')
 for j,t in enumerate(re.findall(r'url\(data:font/woff2;base64,([A-Za-z0-9+=/]+)\)',fonts)):
  write('font/'+str(j)+'.woff2',base64.b64decode(t,validate=True));fonts=fonts.replace('url(data:font/woff2;base64,'+t+')','url("font/'+str(j)+'.woff2")')
 assert j==10
 newcss=fonts+'\n'+css+'\n'+load('phone.css')
 newcss=newcss.replace('overflow:clip','overflow:hidden;overflow:clip')
-write('atlas.css',newcss)
+P('release/base13.css').write_text(newcss,'utf8')
+write('atlas.css',skin13(newcss))
 write('fflate.js',fflate)
 top=source[:source.index('<style>')]
 body=source[source.index('</head>'):source.index('<style>',source.index('</head>'))]
@@ -60,6 +67,14 @@ html=top+'<link rel="stylesheet" href="atlas.css">\n'+body+'''
 assert 'unsafe-inline' not in html.partition('script-src')[2].split(';')[0]
 html=html.replace('汉字、词义、拼音、拟音、原文','查字、词义、拟音或原文')
 html=html.replace('离 线 点 读 版','公 开 点 读 版' if cnt.get('pair') else '离 线 点 读 版')
+html=html.replace('1.2.0','1.3.0').replace('SkTTS v0.7','SkTTS 1.0 Beta')
+assert '1.2.0'not in html and 'v0.7'not in html
+mp3code=P('vendor/lamejs.js').read_bytes()
+mp3src=P('vendor/lame-source.zip').read_bytes()
+write('lamejs.js',mp3code)
+write('lame-source.zip',mp3src)
+assert html.count('<script src="fflate.js"></script>')==1
+html=html.replace('<script src="fflate.js"></script>', '<script src="fflate.js"></script><script src="lamejs.js"></script>')
 write('index.html',html)
 js=section(js,'async function unzip(k)','function load(k)','')
 js=section(js,'function saveFile(data','function safeCsv(r)','')
@@ -82,8 +97,13 @@ js=js.replace(r'\p{M}',r'[\u0300-\u036f]')
 # Gzip resources never traverse the network. Native export uses an acknowledged, bounded stream.
 js=patch_str(js,"busy.innerHTML=html;busy.setAttribute","busy.innerHTML=html;makeFilters();busy.setAttribute")
 js=patch_str(js,"ev.preventDefault();clearTimeout(delay);search()","ev.preventDefault();clearTimeout(delay);search();$('q').blur()")
+P("release/base13.js").write_text(js,"utf8")
+P("release/count13.js").write_text(count,"utf8")
+js=script13(js)
 entry=count+'\n'+load('bridge.js')+'\n'+load('filter.js')+'\n'+js
 P('release/input.js').write_text(entry,'utf8')
-sp.run([os.environ.get('ESBUILD','esbuild.exe'),'release/input.js','--target=chrome58','--charset=utf8','--legal-comments=inline','--outfile=release/assets/atlas.js'],check=True)
-sp.run(['node.exe','--check','release/assets/atlas.js'],check=True)
+sp.run([os.environ.get('ESBUILD','esbuild.exe' if os.name=='nt' else 'esbuild'),'release/input.js','--target=chrome58','--charset=utf8','--legal-comments=inline','--outfile=release/assets/atlas.js'],check=True)
+sp.run(['node.exe' if os.name=='nt' else 'node','--check','release/assets/atlas.js'],check=True)
 print('Assets:',len(checks),'data,',j+1,'fonts',sum(f.stat().st_size for f in out.rglob('*')if f.is_file()),flush=True)
+
+P("release/final13.ok").write_text(hashlib.sha256(P("release/source.json").read_bytes()).hexdigest(),"ascii")

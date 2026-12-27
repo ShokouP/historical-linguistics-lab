@@ -1,9 +1,10 @@
-param([switch]$AssetsOnly)
+param([switch]$AssetsOnly, [string]$VoiceSource)
 $ErrorActionPreference = 'Stop'
 if (!(Test-Path -LiteralPath "$env:ANDROID_HOME\platforms\android-36\android.jar")) {throw "Set ANDROID_HOME to an Android SDK with platform 36 and build-tools 36.0.0"}
 if ($env:JAVA_HOME) { $env:Path="$env:JAVA_HOME\bin;$env:Path" }
 $env:PYTHONUTF8='1'
 $env:ATLAS_INPUT="$PSScriptRoot\..\dist\atlas.html"
+if($VoiceSource){ $env:ATLAS_VOICE_SOURCE=(Resolve-Path -LiteralPath $VoiceSource).Path }
 Set-Location -LiteralPath $PSScriptRoot
 $bt = "$env:ANDROID_HOME\build-tools\36.0.0"
 $platform="$env:ANDROID_HOME\platforms\android-36\android.jar"
@@ -14,13 +15,12 @@ function Invoke-CheckedBuildTool {
 }
 foreach ($d in @('release','release\classes','release\dex','signing')) {New-Item -Path $d -ItemType Directory -Force |Out-Null}
 Invoke-CheckedBuildTool 'python.exe' @('-u','assets.py')
-if(!$AssetsOnly){
- Invoke-CheckedBuildTool "$bt\aapt2.exe" @('compile','--dir','res','-o','release\res.zip')
- Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10200','--version-name','1.2.0','release\res.zip')
- Invoke-CheckedBuildTool 'javac.exe' @('-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-g:none','-classpath',$platform,'-d','release\classes','src\org\hanzang\atlas\AtlasActivity.java')
- Invoke-CheckedBuildTool 'jar.exe' @('cf','release\app.jar','-C','release\classes','.')
- Invoke-CheckedBuildTool 'java.exe' @('-Xmx768m','-classpath',"$bt\lib\d8.jar",'com.android.tools.r8.D8','--release','--min-api','26','--lib',$platform,'--output','release\dex','release\app.jar')
-}
+if($AssetsOnly){return}
+Invoke-CheckedBuildTool "$bt\aapt2.exe" @('compile','--dir','res','-o','release\res.zip')
+Invoke-CheckedBuildTool "$bt\aapt2.exe" @('link','-o','release\resources.apk','--manifest','AndroidManifest.xml','-I',$platform,'--min-sdk-version','26','--target-sdk-version','36','--version-code','10300','--version-name','1.3.0','release\res.zip')
+Invoke-CheckedBuildTool 'javac.exe' @('-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-g:none','-classpath',$platform,'-d','release\classes','src\org\hanzang\atlas\AtlasActivity.java')
+Invoke-CheckedBuildTool 'jar.exe' @('cf','release\app.jar','-C','release\classes','.')
+Invoke-CheckedBuildTool 'java.exe' @('-Xmx768m','-classpath',"$bt\lib\d8.jar",'com.android.tools.r8.D8','--release','--min-api','26','--lib',$platform,'--output','release\dex','release\app.jar')
 Invoke-CheckedBuildTool 'python.exe' @('package_apk.py')
 Invoke-CheckedBuildTool "$bt\zipalign.exe" @('-f','-P','16','4','release\raw.apk','release\aligned.apk')
 # Keep an independent private signing key for same-key upgrades in this workspace.

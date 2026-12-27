@@ -25,7 +25,7 @@ public final class AtlasActivity extends Activity {
     private static final String ORIGIN="https://"+HOST;
     private static final String START=ORIGIN+"/index.html";
     private static final int SAVE=7001, READ=7002;
-    private static final Pattern PATH=Pattern.compile("/(?:index\\.html|atlas\\.(?:css|js)|fflate\\.js|font/[0-9]{1,2}\\.woff2|data/[A-Za-z0-9_]{1,50}\\.gz)");
+    private static final Pattern PATH=Pattern.compile("/(?:index\\.html|atlas\\.(?:css|js)|(?:fflate|lamejs)\\.js|font/[0-9]{1,2}\\.woff2|data/[A-Za-z0-9_]{1,50}\\.gz)");
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Handler handler=new Handler(Looper.getMainLooper());
     private FrameLayout root;
@@ -36,6 +36,7 @@ public final class AtlasActivity extends Activity {
     private boolean ready, opening, saving;
     private volatile int operation;
     private OutputStream writer;
+    private int binaryKind;
     private long written;
     private Uri selected;
     private static final int INK=Color.rgb(18,51,65), PAPER=Color.rgb(247,246,240);
@@ -243,11 +244,11 @@ public final class AtlasActivity extends Activity {
     }
     private void chooseSave(String fn){
         if(opening||saving||!hasWindowFocus()){send("error","请等待当前操作完成");return;}
-        String mime=fn.endsWith(".csv")?"text/csv":fn.endsWith(".json")?"application/json":null;
+        String mime=fn.endsWith(".csv")?"text/csv":fn.endsWith(".json")?"application/json":fn.endsWith(".mp3")?"audio/mpeg":fn.endsWith(".png")?"image/png":null;
         if(mime==null||fn.length()>150||fn.contains("/")||fn.contains("\\")||fn.indexOf(0)>=0){send("error","文件名不正确");return;}
         Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime);
         i.putExtra(Intent.EXTRA_TITLE,fn);
-        try{saving=true;operation++;startActivityForResult(i,SAVE);}
+        try{binaryKind="audio/mpeg".equals(mime)?1:"image/png".equals(mime)?2:0;saving=true;operation++;startActivityForResult(i,SAVE);}
         catch(ActivityNotFoundException|SecurityException e){saving=false;send("error","设备缺少可用的文件选择器");}
     }
     private void chooseRead(){
@@ -284,7 +285,7 @@ public final class AtlasActivity extends Activity {
             ByteArrayOutputStream out=new ByteArrayOutputStream();
             byte[] buf=new byte[16384];int got;
             while((got=in.read(buf))!=-1){
-                if(out.size()+got>2000000)throw new IOException();
+                if(out.size()+got>16*1024*1024)throw new IOException();
                 out.write(buf,0,got);
             }
             String json=new String(out.toByteArray(),StandardCharsets.UTF_8);
@@ -306,16 +307,25 @@ public final class AtlasActivity extends Activity {
         }
     }
     private void writeBlock(String s,boolean finish){
+        final int binary=binaryKind;
         if(!saving||selected==null)return;
         final int token=operation;
         io.execute(()->{
             if(gone||token!=operation)return;
             try{
                 if(writer==null)throw new IOException();
-                if(finish){writer.close();writer=null;acknowledge(token,"saved","");return;}
-                byte[] b=s.getBytes(StandardCharsets.UTF_8);
+                if(finish){if(binary!=0 && written==0L)throw new IOException("empty export");writer.close();writer=null;acknowledge(token,"saved","");return;}
+                byte[] b=binary!=0?android.util.Base64.decode(s,android.util.Base64.NO_WRAP):s.getBytes(StandardCharsets.UTF_8);
+                if(binary==1){
+                    if(b.length==0||b.length%288!=0)throw new IOException("MP3 length");
+                    for(int p=0;p<b.length;p+=288)
+                        if((b[p]&255)!=255||(b[p+1]&255)!=243||(b[p+2]&255)!=164||(b[p+3]&192)!=192)
+                            throw new IOException("MP3 frame");
+                }else if(binary==2&&written==0L&&(b.length<24||(b[0]&255)!=137||b[1]!=80||b[2]!=78||b[3]!=71||
+                   b[4]!=13||b[5]!=10||b[6]!=26||b[7]!=10||b[12]!=73||b[13]!=72||b[14]!=68||b[15]!=82))
+                    throw new IOException("PNG header");
                 written+=b.length;
-                if(written>240L*1024*1024)throw new IOException();
+                if(binary!=1 && written>240L*1024*1024)throw new IOException();
                 writer.write(b);
                 acknowledge(token,"next","");
             }catch(IOException|RuntimeException ex){closeWriter();acknowledge(token,"error","未完整写入，请检查设备存储空间或更换目录");}

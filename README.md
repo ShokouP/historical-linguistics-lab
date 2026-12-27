@@ -4,16 +4,38 @@
 
 从一个字、一个词义或一条异文开始，核对汉藏语系的词表、拟音与原文。本仓库还收有 [汉藏和印欧研习读本](books/) 和 [南岛语比较资料](austronesian/)。
 
-**[下载 Android 公开版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.2.0/HanZang-open-1.2.0.apk) · [下载离线单页](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.2.0/HanZang-open-1.2.0.html) · [版本说明与校验值](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.2.0)**
+## 汉藏语言对照大全 v1.3.0
 
-Android 8.0 以上，建议使用较新的系统 WebView。电脑端将 HTML 保存到本地后用现代浏览器打开。词表、查读和音频均可离线使用。查阅标有 ↗ 的外部原典需要联网。公开版包名为 `org.hanzang.atlas.open`，可以与原个人研习版并存，收藏各自保存，可用 JSON 迁移。
+| Android 安装包 | 拟音方案 | 男女声组数 | 单音节拟音段数 | 下载大小 |
+|---|---:|---:|---:|---:|
+| [个人研习版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-personal-1.3.0.apk) | 22 | 31,203 | 62,406 | 336.7 MB |
+| [公开点读版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-open-1.3.0.apk) | 12 | 18,742 | 37,484 | 203.4 MB |
 
-## 1.2.0 更新
+**升级请选原版本，保留旧应用直接安装。** 个人研习版包名为 <code>org.hanzang.atlas</code>，公开点读版为 <code>org.hanzang.atlas.open</code>。两版可并装，收藏和草稿各自保存。升级前建议导出收藏 JSON，诗稿需另存正文或诗笺。设备需 Android 8.0 或更高版本，建议更新系统 WebView。
 
-- 在“文献上古音”的“文献与记录”中选择“有点读 · 376 条”，点“方”旁的播放键听 *paŋ。101 种简式与 374 个字形的 376 条记录精确对应。没有相应示意音的读式仅供查阅。
-- [文献上古音](research/pboc/)收录 Nulll (PBOC / Philology-Based Old Chinese) 的 [26.11.21 版](https://github.com/Qwert-ly/xtext/releases/tag/26.11.21)，共 11,353 条记录，涉及 10,045 个字形。查“行”可分读四条字义，再点谐声域查看同域字。
-- [汉末佛典译音校记](research/han/indic.md)保留 409 条底表。检索“识无边处”或 TG427，可以对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。20 条记录校订梵语或巴利语，26 条以文献定位为主，21 条补充对照，56 条待考。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.2.0/HanZang-indic-1.2.0.csv)可离线筛选。
-- [SkTTS v0.7.0](https://github.com/ShokouP/ShokouTTSv0.5/releases/tag/v0.7.0) 重新生成了全部 14,594 个历代拟音编号的音频。35,789 组方案与读式沿用原索引。播放时可核对整音节合成、韵尾校正或规则与神经声码器等生成方式。
+[电脑离线单页](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-open-1.3.0.html) · [带 24 段试听的使用指南](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-guide-1.3.0.html) · [五千字点读对照表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-5000-1.3.0.csv) · [版本说明](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.3.0) · [SHA-256](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/SHA256SUMS)
+
+单页、指南和 CSV 均采用公开点读版的资料范围。下载 HTML 后用现代浏览器打开即可离线查阅。桌面版建议用 Chrome 或 Edge。阅读器无需语音服务或 API 密钥。打开资料中的外部原典链接时需要联网。
+
+### 从一个字到一首诗
+
+1. 在“试听室 → 分组对听”选切韵四声。听“東、董、凍”时注意调形，听“啄”时留意入声尾。可以换声线、看音高曲线或按字检索五千字表。
+2. 在“自主拟音”从字表取音，或直接输入 <code>pa pʰa ta tʰa ka kʰa</code>。空格分音节，末尾可写五度调值。保存自己的方案，逐句试听或导出 MP3。长稿按段处理，不再设 12 音节上限。
+3. 在“诗词创作”选择五言、七言、六种词牌或自由诗。可自行填词，也可选主题在本机起稿。核对多音字，补齐缺音，再导出 MP3 或宣纸、墨色、朱砂三种样式的 PNG 诗笺。
+
+<p align="center">
+  <img src="android/screens/frequency.png" width="30%" alt="试听室里的五千字表"/>
+  <img src="android/screens/verse.png" width="30%" alt="卜算子《寄书》分片与句长检查"/>
+  <img src="android/screens/export.png" width="30%" alt="《过桥》的 MP3 导出及宣纸诗笺预览"/>
+</p>
+
+### 读音和版本差别
+
+两版沿用 [SkTTS 1.0 Beta](https://github.com/ShokouP/ShokouTTSv0.5/releases/tag/v1.0.0-beta) 的权重，单音节用 R110，三首预制诗读用 R116 classic。应用另做读式解析、时长与调形控制及本地拼接。自由创作按音节和停顿朗读，未模拟连读变调。格律提示检查句式、字数和部分叠句，平仄与押韵仍需作者核对。合成读音只供比较历史语音假设。
+
+两版都含许思莱上古与后汉音、文献上古音、切韵、唐宋音及中原音韵。个人研习版另含王力上古音、郑张尚芳、白一平与沙加尔、李方桂、白一平 1992 系、许氏混编、周法高、金理新及两组斯塔罗斯金资料。**王力的中古切韵方案两版都有。** 详见[两版的资料和许可范围](compare/other-sources.md#个人研习版)。
+
+五千字按现代词频和各版可选读音独立选取，至少有一项候选才入选。两表共有 4,917 字。单个方案会有空缺，字表外材料仍可检索。[音库结构与复查方法](recordings/beta/)说明音频组数和字数的关系。
 
 ## 五个入口
 
@@ -30,27 +52,21 @@ Android 8.0 以上，建议使用较新的系统 WebView。电脑端将 HTML 保
 - [比较词表](compare/)含 31 份来源、577 个来源内样本、278,330 个词形。另有按 250 个基本概念选编的[独立比较页](compare/compare-250.html)。
 - [字音、辞书和佛典资料](compare/other-sources.md)包括许思莱两表 7,662 个字头、20,114 个拟音读项，103,070 个汉字资料条目，42,721 条双语记录，125,597 条 CC-CEDICT 记录和 409 条佛典译音。
 - [上古材料分期](periods/)含八组文献说明，以及 271 条译名和 521 对声训。[中古与近古](periods/late/)含 42,568 个韵书字次的七栏分析、《中原音韵》整理表 5,877 条记录和另行标明的模型推导。原表里的词义、说明、音位、音值各有用途。
-- [点读](recordings/)有 1,694 段普通话真人单音节、79 段其他语言真人录音、14,594 个重制拟音编号、101 段新增文献上古音示意和 4 段 AI 合成普通话讲解。点读包只放固定音频。合成拟音用于比较假设，不表示古人实际发音已获确认。
+- [点读](recordings/)保留 1,694 段普通话真人单音节、79 段其他语言真人录音和 4 段合成讲解。v1.3.0 公开点读版另含 37,484 段拟音与 30 段预制诗读。按整条原式匹配的 3,274 种文献上古音读式对应 10,142 条记录。
 - [证据核对](research/)可查字头对应、反例和筛选条件。另有[声训异韵对逐行核查](periods/notes.md)与[译名版本校勘](research/han/)。
-
-本版逐字上古表仅收有明确再发布依据的资料。个人研习版另有部分授权范围不同的底表，公开版未附带这些表及其专有索引。印欧读本为本项目独立编写。南岛语目录保存已有的资料和查询程序。
+- [汉末佛典译音校记](research/han/indic.md)保留 409 条底表和 123 条校记。检索 TG427，可对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-indic-1.3.0.csv)。
 
 ## 构建与复查
 
-在仓库根目录用 Python 3.10 或更高版本运行。默认构建只用标准库，所有输入都已在仓库中。
+[Android 与离线单页构建说明](android/README.md)提供两条复现路径。已有公开点读版 APK 时，只用 Python 3.10 以上版本的标准库即可在仓库根目录生成同版离线单页。
 
-```sh
-python web/build.py
-python tests/verify.py
-python research/han/check_review.py --csv dist/HanZang-indic-1.2.0.csv
-python research/pboc/import_data.py --offline
-```
+    python android/browser/build.py --apk HanZang-open-1.3.0.apk
 
-输出为 `dist/atlas.html`。Android 工具链和签名方法见 [Android 构建说明](android/README.md)。[制作与复现说明](tools/replay/)列有独立引擎版本、重建索引和核对全部音频的方法。阅读器不需要安装合成器，不接受自由文本合成，不调用外部语音服务。
+从源码构建 Android 时，用 <code>python web/build.py</code> 生成基础数据页，再用公开点读版 APK 或[独立音库](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-voices-1.3.0.zip)接入 v1.3.0 音库。基础页保留上一版数据格式，最终单页为 <code>dist/HanZang-open-1.3.0.html</code>。[旧版复现工具](tools/replay/)仍可用于核查 1.2.0。
 
 ## 署名与许可
 
-本次许可变更起，一安（ShokouP）有权授权的原创程序、文档和研习文字采用 [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）。该许可允许查看源码，第 2 节排除 Anthropic, PBC 及条款界定的其他主体，不符合 OSI 的开源定义。复制或再分发适用部分时请保留版权声明、许可条款和第 2 节。详见[官方说明](https://github.com/the-shop/mitnc)。
+本次许可变更起，一安（ShokouP）有权授权的原创程序、文档和研习文字采用 [MIT + NO CLAUDE 1.0](LICENSE)（`LicenseRef-MITNC-1.0`）。该许可允许查看源码，第 2 节排除 Anthropic, PBC 及条款界定的其他主体，不符合 OSI 的开源定义。复制或再分发适用部分时请保留版权声明、许可条款和第 2 节。详见[上游 1.0 固定文本](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE)。
 
 - **既有许可**　[原 MIT 全文和署名](LICENSE-MIT.txt)保留 ShokouP 与 Historical Linguistics Lab contributors 的声明。其他贡献者的代码继续按原许可使用。此前依 MIT 或 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 等条款获得的授权继续有效，已发布版本和旧版材料仍按随附条款使用。
 - **另有来源的内容**　第三方材料、单列许可的内容以及权属未明确的部分均不改授。请分别查阅[两部研习本](books/)、[比较词表](compare/)、[字典与语料](compare/other-sources.md)、[分期底表和代码](periods/late/)、[录音与合成示意](recordings/)和[南岛资料](austronesian/)的说明。应用内“说明与来源”还列出字体、程序组件等许可。
