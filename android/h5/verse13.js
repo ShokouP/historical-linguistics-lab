@@ -23,7 +23,7 @@ function verseTarget13(form,i){return form.lengths.length===1?form.lengths[0]:fo
 
 // Offsets use UTF-16 for setSelectionRange. Counts and audio positions use Unicode code points.
 function verseRows13(text){
- const ends=/[，,。．.；;！？?!：:\r\n\u2028\u2029]+/gu;
+ const ends=/[，,。．.；;！？?!：:／/\r\n\u2028\u2029]+/gu;
  const rows=[];let start=0,n=0;
  for(;;){
   const m=ends.exec(text),raw=text.slice(start,m?m.index:text.length),line=raw.trim();
@@ -90,10 +90,10 @@ function verseHas13(v){return !!(v.title.trim()||v.author.trim()||v.text.trim())
 // The source editor can return a reading only to the unchanged draft that opened it.
 // A new tab, a reloaded page or an unrelated source lookup has no matching in-memory visit.
 let verseVisit13;
-function verseVisitStart13(draft,piece){
+function verseVisitStart13(draft,piece,at){
  const id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
  const snapshot=JSON.stringify(draft);
- verseVisit13={id,q:piece.lines.join('，'),snapshot,stored:readLocal13('verse13')};
+ verseVisit13={id,q:piece.lines.join('，'),at,picked:piece.picked,filled:piece.filled,snapshot,stored:readLocal13('verse13')};
  return id
 }
 function mountVerseReturn13(dest,lookup){
@@ -121,10 +121,12 @@ function mountVerseReturn13(dest,lookup){
    }
   }
   bank.current={...bank.current,scheme:lookup.scheme,picked:picked.join('.').replace(/\.+$/,''),filled:filled.join('.').replace(/\.+$/,'')};
+  const prior=visit.picked.split('.'),terms=visit.filled.split('.');
+  const changed=picked.findIndex((value,i)=>(value||'0')!==prior[i]||filled[i]!==(terms[i]||''));
   verseVisit13=null;stopAudio();
   await render({t:'verse',q:''},true,'replace');
   if($('verseAudioHint13')){
-   $('verseAudioHint13').scrollIntoView({block:'center'});notice('选读已带回诗稿。')
+   (verseAt13(changed<0?visit.at:changed)||$('verseAudioHint13')).scrollIntoView({block:'center'});notice('选读已带回诗稿。')
   }
  }
 }
@@ -137,6 +139,21 @@ function verseChoice13(rows,oldRows,picked,before=Infinity){
  while(start<before&&start<a.length&&a[start]===b[start]){cur[start]=old[start];start++}
  for(let i=a.length-1,j=b.length-1;i>=start&&j>=start&&a[i]===b[j];i--,j--)cur[j]=old[i];
  return cur.join('.').replace(/\.+$/,'')
+}
+// On the first tap reserve space for the floating controls. Prefer showing
+// the whole reading card, or just the scored text on a shorter screen.
+// Do not pull the page back after a user scroll, pause or speed change.
+function revealVerse13(){
+ const box=$('verseRecite13'),bar=$('listening');
+ if(!box||box.hidden||!bar||bar.hidden)return;
+ const rect=box.getBoundingClientRect(),controls=bar.getBoundingClientRect();
+ if(rect.right<=controls.left||rect.left>=controls.right)return;
+ const top=12,end=controls.top-12;
+ if(end-top<80)return;
+ const card=box.closest('.vAudio13')?.getBoundingClientRect();
+ const target=card&&card.height<=end-top?card:rect;
+ const dy=Math.min(target.top-top,Math.max(0,target.bottom-end));
+ if(Math.abs(dy)>1)window.scrollBy(0,Math.round(dy))
 }
 function verseAt13(i){
  const box=$('verseRecite13');if(!box||box.hidden)return null;
@@ -173,9 +190,10 @@ function versePage13(){
  '<div id="verseMeter13" aria-label="逐句字数"></div><p id="verseHint13" class="xNote13" aria-live="polite"></p>'+
  seed+'<p class="xNote13 vCaption13">'+(seed?'本机按所选句式起稿。':'')+'只校字数，平仄和押韵请自校。</p></section>'+
  '<div class="vOutputs13"><section class="paper13 vAudio13">'+
- '<div class="xSpread13"><h2>拟音朗读</h2>'+vox13()+'</div>'+
- field13('verseScheme13','取音方案',schemes,'m2')+
- '<div id="verseRecite13" aria-label="朗读跟读" hidden></div><div id="verseRepage13" class="vPages13" hidden></div>'+
+ '<div class="xSpread13 vAudioHead13"><h2>拟音朗读</h2><div class="vVoice13">'+vox13()+ratePicker13()+'</div></div>'+
+ '<div class="vTuning13">'+field13('verseScheme13','取音方案',schemes,'m2','aria-label="取音方案"')+
+ '<label class="vIpaSwitch13"><input type="checkbox" id="verseShowIpa13" aria-controls="verseRecite13" checked>显示音标</label></div>'+
+ '<div id="verseRecite13" role="region" tabindex="0" aria-label="逐字读音与跟读" hidden></div><div id="verseRepage13" class="vPages13" hidden></div>'+
  '<p id="verseAudioHint13" class="xNote13" role="status"></p>'+
  '<details id="verseReadings13" hidden><summary id="verseAltLabel13"></summary><div id="verseReadingRows13"></div></details>'+
  '<div class="vActions13">'+btn('Play','试听全文','prime13 big13','play')+btn('Mp3','导出 MP3','soft13 big13','download')+'</div>'+
@@ -194,7 +212,15 @@ function initVerse13(){
  const cutText=(s,n)=>Array.from(s).slice(0,n).join('');
  let v=bank.current,form=verseForm13(v.form),rows=[],undo=null,meterAt=0,choiceAt=0;
  let audioReady=false,audioBusy=false,choices=[],cache=new Map(),audioScheme='';
- const recite=el('Recite');
+ const recite=el('Recite'),showIpa=el('ShowIpa');
+ showIpa.checked=readLocal13('verseIpa13')!=='off';
+ recite.classList.toggle('vNoIpa13',!showIpa.checked);
+ showIpa.onchange=()=>{
+  const anchor=recite.querySelector('.phonNow')||Array.from(recite.querySelectorAll('[data-glyph]')).find(g=>g.offsetTop+g.offsetHeight>recite.scrollTop);
+  recite.classList.toggle('vNoIpa13',!showIpa.checked);
+  if(anchor)verseAt13(+anchor.dataset.index);
+  keepLocal13('verseIpa13',showIpa.checked?'on':'off')
+ };
  let recitation=[],readingStart=0;
  let picture=null,pictureEpoch=0,pictureBusy=false;
  const current=()=>root.isConnected&&$('verseDesk13')===root;
@@ -351,9 +377,10 @@ function initVerse13(){
   rows.forEach((r,line)=>{
    r.other.forEach(c=>foreign.add(c));
    r.han.forEach((ch,j)=>{
-    const i=n++,glyph={ch,line,end:j===r.han.length-1?r.mark||'　':''};
+    const i=n++,glyph={ch,line,j,end:j===r.han.length-1?r.mark:''};
     recitation.push(glyph);
-    let options=readings(ch,picked[i]);
+    const listed=readings(ch,picked[i]);
+    let options=listed;
     if(filled[i]){
      const plan=phones13().single(filled[i]);
      if(!plan.error){
@@ -363,12 +390,17 @@ function initVerse13(){
     }
     if(!options.length){missing.add(ch);glyph.missing=true;return}
     const manual=options.find(x=>String(x.num)===picked[i]),chosen=manual||options[0];
+    // Display the very same reading we send to verseReading13. Zero keeps
+    // the implicit first reading undecided in the separate source editor.
+    glyph.term=chosen.o.term;
+    glyph.pick=(manual||chosen.o.personal||listed.length===1&&!chosen.o.flag)?chosen.num:0;
+    glyph.note=chosen.o.personal?'自填音':chosen.o.flag?'原式存疑':'';
     if(chosen.o.flag)flags++;
     if(chosen.o.personal)personal++;
     if(options.length>1||chosen.o.flag||chosen.o.personal){
      if(manual)selected++;
      glyph.choice=choices.length;glyph.selected=!!manual;
-     choices.push({ch,line,j,i,options,chosen})
+     choices.push({ch,line,j,i,options,chosen,manual:!!manual})
     }
    })
   });
@@ -378,11 +410,11 @@ function initVerse13(){
   if(missing.size)summary.push('本方案缺音「'+sample(missing)+'」，'+(foreign.size?'可换方案或按字补音。':'点红字补音或换方案。'));
   if(!missing.size&&!foreign.size&&n)summary.push(n+' 字均有读音。');
   if(personal)summary.push('含 '+personal+' 处自填音。');
-  if(choices.length>selected&&!foreign.size)summary.push('点下划线选读，未选时用首读。');
+  if(choices.length>selected&&!foreign.size)summary.push('点下划线选读，默认首读。');
   if(flags)summary.push(flags+' 处原式存疑。');
   audioReady=n>0&&!missing.size&&!foreign.size;
   el('AudioHint').textContent=summary.join('');
-  reader.hidden=!choices.length;
+  reader.hidden=!choices.length||!!foreign.size;
   el('AltLabel').textContent='逐字选读 · '+choices.length+' 处'+(selected?'，已选 '+selected+' 处':'');
   choiceAt=Math.max(0,Math.min(choiceAt,Math.floor((choices.length-1)/8)*8));
   recite.hidden=!n||!!foreign.size;
@@ -399,11 +431,15 @@ function initVerse13(){
    if(last!==g.line){
     html+=(last<0?'':'</span>')+'<span class="vRun13">';last=g.line
    }
-   const id=' id="verseGlyph13x'+(readingStart+index)+'"';
-   html+=g.missing?'<button type="button"'+id+' class="vMissing13" data-verse-absent="'+(readingStart+index)+'" aria-label="为'+e(g.ch)+'补音">'+e(g.ch)+'</button>':
-    g.choice==null?'<span'+id+'>'+e(g.ch)+'</span>':
-    '<button type="button"'+id+' data-verse-alt="'+g.choice+'" class="'+(g.selected?'vPicked13':'')+'" aria-label="为第 '+(g.line+1)+' 句的'+e(g.ch)+'选读">'+e(g.ch)+'</button>';
-   html+=e(g.end)
+   const pos=readingStart+index,action=g.missing?'补音':g.choice!=null?'选读':'';
+   const tag=action?'button':'span',cls=g.missing?' vMissing13':g.selected?' vPicked13':'';
+   const label='第 '+(g.line+1)+' 句第 '+(g.j+1)+' 字 '+g.ch+'，'+(g.term||'缺音')+(g.note?'，'+g.note:'');
+   const attr=g.missing?' data-verse-absent="'+pos+'"':g.choice!=null?' data-verse-alt="'+g.choice+'" aria-controls="verseReadings13"':'';
+   const ipa=g.missing?'<span class="vGap13">缺音</span>':
+    '<span class="vIpa13 ipa" dir="ltr">'+e(g.term).replace(/([1-5]+)$/,'<span class="vTone13">$1</span>')+'</span>';
+   html+='<'+tag+' id="verseGlyph13x'+pos+'" data-index="'+pos+'" data-glyph="'+e(g.ch)+'" class="vGlyph13'+cls+'"'+
+    (action?' type="button" aria-label="'+e(label+'，'+action)+'"'+attr:'')+'>'+
+    '<span class="vChar13">'+e(g.ch)+'</span>'+(g.end?'<span class="vMark13">'+e(g.end)+'</span>':'')+ipa+'</'+tag+'>'
   });
   recite.innerHTML=html+(html?'</span>':'');
   const pages=el('Repage');
@@ -416,7 +452,8 @@ function initVerse13(){
   const absent=ev.target.closest('[data-verse-absent]');
   if(absent)return audio('source',+absent.dataset.verseAbsent);
   const b=ev.target.closest('[data-verse-alt]');if(!b)return;
-  const index=+b.dataset.verseAlt;choiceAt=Math.floor(index/8)*8;
+  const index=+b.dataset.verseAlt;
+  choiceAt=Math.floor(index/8)*8;
   reader.open=true;showReadings();
   const sel=reader.querySelector('[data-verse-pick="'+choices[index].i+'"]');
   if(sel){sel.focus({preventScroll:true});sel.scrollIntoView({block:'nearest'})}
@@ -427,11 +464,14 @@ function initVerse13(){
  function showReadings(){
   const size=8;
   const controls=choices.length>size?'<div class="vPages13">'+pager('reads',choiceAt,size,choices.length,'处')+'</div>':'';
-  el('ReadingRows').innerHTML=choices.slice(choiceAt,choiceAt+size).map(({ch,line,j,i,options,chosen})=>{
+  el('ReadingRows').innerHTML=choices.slice(choiceAt,choiceAt+size).map(({ch,line,j,i,options,chosen,manual})=>{
    const label='第 '+(line+1)+' 句第 '+(j+1)+' 字 '+ch;
-   const menu=options.map(({num,o})=>'<option value="'+num+'"'+(chosen.num===num?' selected':'')+'>'+
-    e(o.term+(o.flag?' · 存疑':'')+(o.context?'　'+cutText(o.context,56):''))+'</option>').join('');
-   const o=chosen.o;
+   // A distinct default lets the user confirm the first option, or clear a choice.
+   const first=options[0].o,o=chosen.o;
+   const menu=options.map(({num,o})=>'<option value="'+num+'"'+(manual&&chosen.num===num?' selected':'')+'>'+
+    e(o.term+(o.flag?' · 存疑':'')+(o.context?'　'+cutText(o.context,56):''))+'</option>').join('')+
+    (first.personal?'':'<option value=""'+(manual?'':' selected')+'>'+e(first.term+' · 默认首读'+(first.flag?' · 存疑':''))+'</option>')+
+    (o.personal?'<option value="edit">修改自填音…</option>':'');
    return '<div class="vReading13"><span><b>'+e(ch)+'</b><small>'+(line+1)+'句'+(j+1)+'字</small></span>'+
     '<select aria-label="'+e(label)+'" data-verse-pick="'+i+'">'+menu+'</select>'+
     (o.personal?'<button type="button" class="hear" data-verse-ear="'+i+'" aria-label="试听自填读法">'+horn+'</button>':
@@ -440,28 +480,27 @@ function initVerse13(){
  }
  function selectReading(field){
   const i=+field.dataset.versePick,choice=choices.find(r=>r.i===i);
-  if(!choice||!choice.options.some(o=>String(o.num)===field.value))return;
+  if(!choice)return;
+  if(field.value==='edit'&&choice.chosen.o.personal){
+   field.value=String(choice.chosen.num);
+   return audio('source',i)
+  }
+  if(field.value&&!choice.options.some(o=>String(o.num)===field.value))return;
   stopAudio();
   const picked=v.picked.split('.');picked[i]=field.value;
-  v.picked=picked.join('.');persist();checkAudio();
+  v.picked=picked.join('.').replace(/\.+$/,'');persist();checkAudio();
+  verseAt13(i);
   reader.querySelector('[data-verse-pick="'+i+'"]')?.focus({preventScroll:true})
  }
  async function audio(action,missingAt){
   if(audioBusy||action!=='source'&&!audioReady)return;
-  const lines=rows.map(r=>r.han.join('')),picked=v.picked.split('.');
+  const lines=rows.map(r=>r.han.join(''));
   const payload={title:v.title.trim(),author:v.author.trim(),lines,scheme:v.scheme,splitAt:form.splitAt,
-   filled:v.filled,
-   picked:rows.flatMap(r=>r.han.map((c,i)=>{
-    const mark=picked[r.offset+i]||'';
-    if(/^u/.test(mark))return mark;
-    const list=readings(c,mark),manual=Number(mark);
-    if(list.some(x=>x.num===manual))return manual;
-    return list.length===1&&!list[0].o.flag?list[0].num:0
-   })).join('.')};
+   filled:v.filled,picked:recitation.map(g=>g.pick||0).join('.')};
   audioBusy=true;audioButtons();
   try{
    if(action==='source'){
-    const verseid=verseVisitStart13(v,payload);
+    const verseid=verseVisitStart13(v,payload,missingAt??readingStart);
     await verseToSource13({...payload,verseid});
     if(missingAt!=null&&state.t==='custom'&&state.verseid===verseid&&$('sourceRows13')){
      focusPart13(missingAt,true);manualModal13(missingAt)
@@ -539,6 +578,7 @@ function initVerse13(){
   input.oncompositionend=edit;input.onchange=edit
  }
  el('Form').onchange=ev=>{
+  stopAudio();
   v.form=ev.target.value;form=verseForm13(v.form);
   meterAt=0;frame();meter();clearPicture();persist()
  };
@@ -575,7 +615,7 @@ function initVerse13(){
   b.onclick=()=>{
    text.focus();
    const k=+b.dataset.verseMark,at=text.selectionEnd;
-   const replace=k!==4&&/[，,。．.；;！？?!：:]/u.test(text.value.charAt(at));
+   const replace=k!==4&&/[，,。．.；;！？?!：:／/]/u.test(text.value.charAt(at));
    text.setRangeText(['，','。','？','！','\n'][k],at,at+(replace?1:0),'end');
    edit()
   }
@@ -585,7 +625,14 @@ function initVerse13(){
   if(b.dataset.verseMeter!=null){meterAt=+b.dataset.verseMeter;meter()}
   else if(b.dataset.verseLine!=null)focusLine(+b.dataset.verseLine)
  };
- reader.ontoggle=()=>{if(reader.open&&!el('ReadingRows').children.length)showReadings()};
+ // A pending toggle can arrive after the draft has opened the single-word editor.
+ reader.ontoggle=()=>{if(current()&&reader.open&&!el('ReadingRows').children.length)showReadings()};
+ function markChoice(ev){
+  const i=ev.target.dataset.versePick;
+  if(i!=null)$('verseGlyph13x'+i)?.classList.toggle('vChoosing13',ev.type==='focusin')
+ }
+ reader.addEventListener('focusin',markChoice);
+ reader.addEventListener('focusout',markChoice);
  reader.onchange=ev=>{if(ev.target.dataset.versePick!=null)selectReading(ev.target)};
  reader.onclick=ev=>{
   const ear=ev.target.closest('[data-verse-ear]');

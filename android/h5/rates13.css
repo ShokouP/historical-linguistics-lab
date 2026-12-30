@@ -1,0 +1,89 @@
+/* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
+.studyVoice13{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.deskTitle13:has(.studyVoice13){flex-wrap:wrap}
+.desk13 .ratePicker13,.ratePicker13{
+ position:relative;display:inline-flex;align-items:center;flex:none;
+ color:#1a5a51;font-size:13px;font-weight:650;line-height:1.2;margin:0;
+ width:78px;min-height:38px;cursor:pointer
+}
+.desk13 .ratePicker13 select,.ratePicker13 select{
+ display:block;appearance:none;-webkit-appearance:none;width:100%;min-width:0;
+ border-radius:10px;border:1px solid #cadad4;background:#f4faf7;color:inherit;
+ font:inherit;font-variant-numeric:tabular-nums;padding:0 2px 0 24px;
+ height:38px;min-height:38px;cursor:pointer;text-align:center;text-align-last:center
+}
+.ratePicker13>svg{position:absolute;left:8px;pointer-events:none}
+.ratePicker13 select:focus-visible,.rates13 button:focus-visible,#listening button:focus-visible{outline:2px solid #ebaf58;outline-offset:1px}
+.rates13{display:grid;gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.rates13 button{display:flex;align-items:center;justify-content:center;line-height:1.15;min-width:0;min-height:40px;
+ padding:6px 0;border-radius:9px;color:#1d5955;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;
+ border:1px solid #cdded9;background:#fff;white-space:nowrap}
+.rates13 button[aria-pressed=true]{background:#11685e;color:#fff;border-color:#11685e}
+#listening .saybody{padding:6px 12px 11px}
+#listening .sayhead{display:flex;align-items:center;gap:9px;line-height:1.35;min-height:34px;flex-wrap:nowrap}
+#soundStatus{font-variant-numeric:tabular-nums;flex-shrink:0}
+#soundKind{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#listening #soundAbout,#listening #soundQuit{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:36px;padding:0;background:none;border:0}
+#listening #soundAbout{margin-left:auto;color:#c9ede7;font-size:13px;min-width:34px}
+#listening #soundQuit{margin-left:0;margin-right:-6px;min-width:36px;color:#fff;font-size:23px}
+#listening .sayTitle13{display:flex;align-items:baseline;gap:9px;justify-content:space-between}
+#listening .sayname{font-size:16px;line-height:1.44;min-width:0;max-height:3em}
+#soundNow13{flex:none;max-width:63%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffe0aa;font:600 16px/1.4 "HCF","Segoe UI",sans-serif}
+#soundNow13:empty,#soundNote:empty{display:none}
+#listening #soundNote{max-height:4.6em}
+#listening .saytools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+#listening .saytools button{flex:1 0 auto;display:inline-flex;justify-content:center;align-items:center;gap:4px;min-height:40px;min-width:38px;padding:7px 9px;font-weight:550;font-size:13px;line-height:1.2;color:#eff9fb;background:#294f5e;border-radius:9px;white-space:nowrap;margin:0}
+#listening #soundPause,#listening #soundPause[hidden]+#soundAgain{color:#0a493f;background:#d3f4e9;font-weight:700}
+#listening #soundMake{background:#fae7c7;color:#41371f}
+#listening .speedNative13{position:relative;display:flex;align-items:center;flex:1 0 70px;min-height:40px;color:#eff9fb;margin:0}
+#listening .speedNative13 svg{position:absolute;right:7px;pointer-events:none}
+#listening .speedNative13 select{font-family:inherit;font-size:13px;line-height:1.2;font-weight:600;width:100%;height:40px;min-height:40px;margin:0;border-radius:9px;color:inherit;background:#294f5e;border:0;padding:6px 18px 6px 4px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+#listening .speedNative13 select:focus-visible{outline:2px solid #ebaf58;outline-offset:1px}
+#listening .speedNative13 option{background:white;color:#154a43}
+#listening #soundSpeed{font-variant-numeric:tabular-nums;min-width:58px}
+#listening #soundSpeed[aria-expanded=true]{background:#ecfbf9;color:#154a43}
+#listening #soundSpeed[aria-expanded=true] svg{transform:rotate(180deg)}
+#listening #soundPop13{margin-top:9px;padding:7px 0 0;border-top:1px solid #ffffff35}
+#soundRates13 button{color:#eef9ff;background:#264b5a;border-color:#446978;font-size:13px}
+#soundRates13 button[aria-pressed=true]{color:#123644;background:#cef2e9;border-color:#cef2e9}
+#listening .saytools button:active,.rates13 button:active{filter:brightness(.91)}
+#listening #soundStop span,#listening #soundPause:not([hidden])+#soundAgain span{display:none}
+#listening #soundStop,#listening #soundPause:not([hidden])+#soundAgain{flex:0 0 40px}
+#listening{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:400px){
+ #listening .saybody{padding:4px 10px 10px}
+ #listening .sayhead{gap:6px}
+ #listening .saytools{gap:5px}
+ #listening .saytools button{padding:6px 7px;font-size:13px}
+ #listening #soundPause:not([hidden])+#soundAgain,#listening #soundStop{flex-basis:36px;min-width:36px}
+ #listening #soundSpeed{min-width:54px}
+ #listening #soundNote{max-height:3em}
+ #soundRates13{gap:4px}
+}
+@media(max-width:358px){
+ .rates13{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .desk13 .ratePicker13{width:72px}
+ .ratePicker13>svg{left:6px}
+ #listening .saytools button{font-size:12px;padding:6px 5px}
+}
+@media(max-height:490px){
+ #listening #soundNote{max-height:1.55em}
+ #listening .sayname{max-height:1.45em}
+}
+/* Android 11's original WebView has grid gap but lacks flex gap. */
+@supports not (aspect-ratio:1/1){
+ #listening #soundStatus{margin-left:6px}
+ #listening .saytools>:not([hidden])~:not([hidden]){margin-left:4px}
+ .vCell13 small{margin-right:5px}
+ .vVoice13 .voicePick13,.vTuning13 .xField13,.vIpaSwitch13 input#verseShowIpa13{margin-right:5px}
+ .mp3Form13 .mp3Footer13 #saveMp313{margin-left:8px}
+}
+.mp3Form13{padding:2px 0 10px}
+.mp3Form13 .rates13{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mp3Form13 .rates13 button{min-height:46px;font-size:16px}
+.mp3Form13 .xNote13{color:#496863;font-size:13px;line-height:1.6}
+.mp3Form13 h3{margin:18px 0 4px;font-size:16px}
+.mp3Form13 .mp3Title13{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.mp3Form13 .mp3Footer13{display:flex;margin-top:16px;gap:8px}
+.mp3Form13 .xBtn13{min-height:45px;padding:8px 15px}
+.mp3Form13 #saveMp313{flex:1;color:white;background:#11685e}

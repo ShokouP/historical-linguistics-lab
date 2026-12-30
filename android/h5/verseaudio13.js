@@ -39,7 +39,7 @@ function verseReading13({title,author,lines,scheme,picked,splitAt,filled}){
 async function verseAudio13(piece,download=false){
  try{
   const spec=verseReading13(piece);
-  if(download)return await exportMp313(spec,piece.title||piece.lines[0]||'无题');
+  if(download)return chooseMp313(spec,piece.title||piece.lines[0]||'无题');
   if(spec.button&&player.button===spec.button){stopAudio(false);return false}
   await playClips(spec);return true
  }catch(ex){notice(ex?.help13?ex.message:'诗读准备失败。请检查逐字读音。');return false}

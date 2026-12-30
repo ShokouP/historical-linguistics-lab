@@ -4,18 +4,26 @@
 
 从一个字、一个词义或一条异文开始，核对汉藏语系的词表、拟音与原文。本仓库还收有 [汉藏和印欧研习读本](books/) 和 [南岛语比较资料](austronesian/)。
 
-## 汉藏语言对照大全 v1.3.0
+## 汉藏语言对照大全 v1.3.1
 
 | Android 安装包 | 拟音方案 | 男女声组数 | 单音节拟音段数 | 下载大小 |
 |---|---:|---:|---:|---:|
-| [个人研习版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-personal-1.3.0.apk) | 22 | 31,203 | 62,406 | 336.7 MB |
-| [公开点读版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-open-1.3.0.apk) | 12 | 18,742 | 37,484 | 203.4 MB |
+| [个人研习版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.1/HanZang-personal-1.3.1.apk) | 22 | 31,203 | 62,406 | 336.7 MB |
+| [公开点读版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.1/HanZang-open-1.3.1.apk) | 12 | 18,742 | 37,484 | 203.4 MB |
 
 **升级请选原版本，保留旧应用直接安装。** 个人研习版包名为 <code>org.hanzang.atlas</code>，公开点读版为 <code>org.hanzang.atlas.open</code>。两版可并装，收藏和草稿各自保存。升级前建议导出收藏 JSON，诗稿需另存正文或诗笺。设备需 Android 8.0 或更高版本，建议更新系统 WebView。
 
-[电脑离线单页](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-open-1.3.0.html) · [带 24 段试听的使用指南](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-guide-1.3.0.html) · [五千字点读对照表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-5000-1.3.0.csv) · [版本说明](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.3.0) · [SHA-256](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/SHA256SUMS)
+[电脑离线网页版](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.1/HanZang-open-1.3.1.html) · [《桑中》变速对听与逐字音高图](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.1/HanZang-Sangzhong-AB.html) · [版本说明](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.3.1) · [SHA-256](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.1/SHA256SUMS)
+
+[图文指南（v1.3.0）](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-guide-1.3.0.html) · [五千字点读对照表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-5000-1.3.0.csv)
 
 单页、指南和 CSV 均采用公开点读版的资料范围。下载 HTML 后用现代浏览器打开即可离线查阅。桌面版建议用 Chrome 或 Edge。阅读器无需语音服务或 API 密钥。打开资料中的外部原典链接时需要联网。
+
+### 逐字标音与保调变速
+
+打开“诗词创作 → 拟音朗读”，字下会显示实际采用的 IPA。点带下划线的字可以选读，缺音处可以补音。切换取音方案后，音标跟着更新。
+
+播放和 MP3 导出可选 **0.8×、1×、1.25×、1.5×、1.75×、2×**。试着在播放条上选 2×，暂停后换速，再点“继续”。保存 MP3 时可单独选 1.25×，不改变下次试听的速度。原速沿用既有音频，其他档位采用波形相似性叠加法（WSOLA）尽量保持音高。快速转折和短韵尾可能略有变化，校音时建议用 1×。
 
 ### 从一个字到一首诗
 
@@ -25,8 +33,8 @@
 
 <p align="center">
   <img src="android/screens/frequency.png" width="30%" alt="试听室里的五千字表"/>
-  <img src="android/screens/verse.png" width="30%" alt="卜算子《寄书》分片与句长检查"/>
-  <img src="android/screens/export.png" width="30%" alt="《过桥》的 MP3 导出及宣纸诗笺预览"/>
+  <img src="android/screens/verse-ipa.png" width="30%" alt="《桑中》文献上古音逐字标音与播放高亮"/>
+  <img src="android/screens/tempo-export.png" width="30%" alt="《过桥》单独选择 MP3 导出速度"/>
 </p>
 
 ### 读音和版本差别
@@ -52,7 +60,7 @@
 - [比较词表](compare/)含 31 份来源、577 个来源内样本、278,330 个词形。另有按 250 个基本概念选编的[独立比较页](compare/compare-250.html)。
 - [字音、辞书和佛典资料](compare/other-sources.md)包括许思莱两表 7,662 个字头、20,114 个拟音读项，103,070 个汉字资料条目，42,721 条双语记录，125,597 条 CC-CEDICT 记录和 409 条佛典译音。
 - [上古材料分期](periods/)含八组文献说明，以及 271 条译名和 521 对声训。[中古与近古](periods/late/)含 42,568 个韵书字次的七栏分析、《中原音韵》整理表 5,877 条记录和另行标明的模型推导。原表里的词义、说明、音位、音值各有用途。
-- [点读](recordings/)保留 1,694 段普通话真人单音节、79 段其他语言真人录音和 4 段合成讲解。v1.3.0 公开点读版另含 37,484 段拟音与 30 段预制诗读。按整条原式匹配的 3,274 种文献上古音读式对应 10,142 条记录。
+- [点读](recordings/)保留 1,694 段普通话真人单音节、79 段其他语言真人录音和 4 段合成讲解。v1.3.1 公开点读版另含 37,484 段拟音与 30 段预制诗读。按整条原式匹配的 3,274 种文献上古音读式对应 10,142 条记录。
 - [证据核对](research/)可查字头对应、反例和筛选条件。另有[声训异韵对逐行核查](periods/notes.md)与[译名版本校勘](research/han/)。
 - [汉末佛典译音校记](research/han/indic.md)保留 409 条底表和 123 条校记。检索 TG427，可对照梵语校读 vijñānānantyāyatana、原表短写与犍陀罗语 ayadana。[下载逐行校勘表](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-indic-1.3.0.csv)。
 
@@ -60,9 +68,9 @@
 
 [Android 与离线单页构建说明](android/README.md)提供两条复现路径。已有公开点读版 APK 时，只用 Python 3.10 以上版本的标准库即可在仓库根目录生成同版离线单页。
 
-    python android/browser/build.py --apk HanZang-open-1.3.0.apk
+    python android/browser/build.py --apk HanZang-open-1.3.1.apk
 
-从源码构建 Android 时，用 <code>python web/build.py</code> 生成基础数据页，再用公开点读版 APK 或[独立音库](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-voices-1.3.0.zip)接入 v1.3.0 音库。基础页保留上一版数据格式，最终单页为 <code>dist/HanZang-open-1.3.0.html</code>。[旧版复现工具](tools/replay/)仍可用于核查 1.2.0。
+从源码构建 Android 时，用 <code>python web/build.py</code> 生成基础数据页，再用公开点读版 APK 或[独立音库](https://github.com/ShokouP/historical-linguistics-lab/releases/download/v1.3.0/HanZang-voices-1.3.0.zip)接入 v1.3.0 音库。基础页保留上一版数据格式，最终单页为 <code>dist/HanZang-open-1.3.1.html</code>。[旧版复现工具](tools/replay/)仍可用于核查 1.2.0。
 
 ## 署名与许可
 

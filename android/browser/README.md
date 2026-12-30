@@ -1,17 +1,17 @@
 <!-- SPDX-License-Identifier: LicenseRef-MITNC-1.0 -->
-# 汉藏语言对照大全 1.3.0 公开离线网页版
+# 汉藏语言对照大全 1.3.1 公开离线网页版
 
-用桌面浏览器打开 `HanZang-open-1.3.0.html` 即可使用。索引、字库、录音、SkTTS 1.0 Beta 高频字音库、诗词创作和 MP3 编码器都在同一个文件中。查字、点读和导出无需联网。只有主动点击带 ↗ 的文献链接时才会打开外部网页。
+用桌面浏览器打开 `HanZang-open-1.3.1.html` 即可使用。索引、字库、录音、SkTTS 1.0 Beta 高频字音库、诗词创作和 MP3 编码器都在同一个文件中。查字、点读和导出无需联网。只有主动点击带 ↗ 的文献链接时才会打开外部网页。
 
 ## 从公开版 APK 构建
 
-在仓库根目录运行以下命令。构建只依赖 Python 3.10 或更新版本的标准库。将参数换成实际下载的公开版 APK 路径。
+在仓库根目录运行以下命令。构建只依赖 Python 3.10 或更新版本的标准库。将参数换成本地 v1.3.1 公开版 APK 路径。
 
 ```sh
-python android/browser/build.py --apk HanZang-open-1.3.0.apk
+python android/browser/build.py --apk HanZang-open-1.3.1.apk
 ```
 
-默认核对仓库中的 `android/assets-1.3.0.json`，直接从 APK 读取资源。输出为 `dist/HanZang-open-1.3.0.html`。无需安装应用、Android SDK、模型或服务器。
+默认核对仓库中的 `android/assets-1.3.0.json`，直接从 APK 读取资源。输出为 `dist/HanZang-open-1.3.1.html`。无需安装应用、Android SDK、模型或服务器。若传入 v1.3.0 的公开版原包，脚本会保留原版界面并生成带 v1.3.0 版本号的单页。
 
 如果已完成本地 Android 构建，也可以直接运行下列命令。
 
@@ -22,6 +22,12 @@ python android/browser/build.py
 此模式读取 `android/release/assets/` 和 `android/release/source.json`。若同目录有 `HanZang.apk`，会逐件比对 APK 内的资源。可用 `--assets`、`--manifest` 和 `--output` 指定路径。`--assets` 与 `--apk` 二选一。
 
 脚本核对 1.3.0 公开版数据清单的固定摘要和 719 个数据块，检查 5,000 字音库、公开版检索范围、11 份字体以及编码器源码。收到预览版、个人版、缺件或混合资源时会停止。请从可信的发行渠道取得 APK。数据核验不代替 APK 发行签名验证。
+
+## 逐字音标与倍速
+
+诗词创作的“拟音朗读”默认显示每个字采用的读音，点击有下划线的字可选读。朗读时当前字和音标同步高亮。“显示音标”可切换到纯文字视图。
+
+点播放栏的速度可在 0.8×、1×、1.25×、1.5×、1.75×、2× 之间切换。键盘可用方向键选择，回车确认，Esc 收起。“导出 MP3”默认跟随试听，保存前可单独选速。变速同时调整停顿并尽量保留音高。细听声调建议用 1×。
 
 ## 保存和迁移
 
@@ -38,9 +44,12 @@ python android/browser/build.py
 python -m pip install playwright av Pillow
 python android/browser/test_browser.py
 python android/browser/test_browser.py --browser chrome --long --report dist/browser-test.json
+python android/browser/test_apk.py --apk android/release/HanZang.apk
 ```
 
 可用 `--browser edge`、`--browser chrome` 或 `--browser chromium` 选择浏览器，用 `--html` 指定单页，用 `--screenshots` 指定截图目录。测试在断网的独立浏览器上下文中通过 `file://` 打开 HTML，操作真实按钮和文件选择器，检查查字、真人录音和分期点读、CSV、收藏与方案的 JSON 往返、诗稿恢复、补音、图片和 MP3 解码、源码 ZIP 及窄屏布局。`--long` 另外检查 325 字的 MP3 导出。
+
+`test_apk.py` 直接载入签名包中的页面、数据和编码器，模拟 Android 文件接收端。它会检查多音字、逐字音标、暂停换速、六档 MP3 的时长与完整性、同小韵选字。系统文件选择器和签名覆盖安装仍需在 Android 上另测。
 
 ## 许可与编码器源码
 

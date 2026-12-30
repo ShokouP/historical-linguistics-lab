@@ -54,20 +54,52 @@ async function pumpPng13(x){
   binaryBlock13(x,bytes)
  }catch(ex){abortExport13(x,ex)}finally{x.busy=false}
 }
-async function exportMp313(spec=null,filename=''){
+function chooseMp313(spec=null,filename=''){
+ if(!fileReady13())return false;
+ const plans=(spec?spec.plans:units13).slice();
+ if(!plans.length||plans.some(q=>!q||q.error)){notice('请先检查音节。');return false}
+ const job=spec?{...spec,plans}:{plans,gender:sex13,gap:gap13()};
+ const title=filename||state.name||state.q||'自拟音节';
+ let rate=player.rate;
+ modal('导出 MP3',
+  '<section class="mp3Form13"><div class="mp3Title13">'+e(clip(title,55))+'</div>'+
+  '<div class="xNote13">'+vName13[job.gender]+' · '+plans.length+' 个音节 · 24 kHz</div>'+
+  '<h3>导出速度</h3><div id="mp3Rates13" class="rates13" role="group" aria-label="导出速度">'+choicesRate13(rate)+'</div>'+
+  '<p class="xNote13">默认跟随试听速度。改速只对本次导出生效，停顿按比例调整。变速尽量保持原调，细听声调建议用 1×。</p>'+
+  '<div class="mp3Footer13">'+btn('close','取消','xBtn13 light13')+
+  '<button id="saveMp313" type="button" class="xBtn13 prime13" aria-label="保存 MP3 · '+rateLabel13(rate)+'">'+artIcon13('download',17)+'<span id="mp3Label13" aria-live="polite" aria-atomic="true">保存 MP3 · '+rateLabel13(rate)+'</span></button></div></section>');
+ const group=$('mp3Rates13'),save=$('saveMp313');
+ group.onclick=event=>{
+  const b=event.target.closest('[data-rate13]');
+  if(!b)return;
+  rate=validRate13(b.dataset.rate13);
+  group.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+  // WebView 83 can cache the button name when only its nested text changes.
+  const caption='保存 MP3 · '+rateLabel13(rate);
+  save.setAttribute('aria-label',caption);
+  $('mp3Label13').textContent=caption
+ };
+ save.onclick=()=>{
+  if(save.disabled||!$('drawer').open)return;
+  save.disabled=true;close();exportMp313(job,title,rate)
+ };
+ return true
+}
+async function exportMp313(spec=null,filename='',speed=player.rate){
+ const rate=validRate13(speed);
  if(!fileReady13())return false;
  const plans=spec?spec.plans.slice():units13.slice();
  if(!plans.length||plans.some(z=>!z||z.error)){notice('请先检查音节。');return false}
  saveBusy13=true;stopAudio();
  const gender=spec?spec.gender:sex13;
  const title=filename||state.name||state.q;
- const fn=(spec?.verse?'诗读_':'汉藏自拟_')+safeStem13(title)+'_'+vName13[gender]+'.mp3';
+ const fn=(spec?.verse?'诗读_':'汉藏自拟_')+safeStem13(title)+'_'+vName13[gender]+(rate===1?'':'_'+rate+'x')+'.mp3';
  try{
   const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
   if(!AC||!window.lamejs?.Mp3Encoder)cannot13('当前系统缺少 MP3 编码支持。请检查 Android WebView。');
   const ac=new AC(1,24000,24000);
   if(ac.sampleRate!==24000)cannot13('系统未能创建 24 kHz 音频环境。');
-  const x={mp3stream:true,ac,plans,gender,gap:spec?.gap??gap13(),gaps:spec?.gaps,index:0,
+  const x={mp3stream:true,ac,plans,gender,rate,gap:spec?.gap??gap13(),gaps:spec?.gaps,index:0,
    encoder:new window.lamejs.Mp3Encoder(1,24000,96),bytes:new Uint8Array(0),flushed:false,pcmFrames:0,emitted:0,buffers:new Map()};
   if(nativeSend('save',fn)){mobile.saving=x;return true}
   return false
@@ -83,14 +115,18 @@ async function encodeNext13(x){
  const p=x.plans[x.index];
  const key=p.value+'|'+p.units.join('/')+'|'+p.kind;
  if(!x.buffers.has(key)){
-  x.buffers.set(key,await planBuffer13(p,x.gender,x.ac));
+  const original=await planBuffer13(p,x.gender,x.ac);
+  if(mobile.saving!==x)return;
+  const paced=await tempoBuffer13(x.ac,original,x.rate,()=>mobile.saving===x);
+  if(mobile.saving!==x||!paced)return;
+  x.buffers.set(key,paced);
   if(x.buffers.size>10)x.buffers.delete(x.buffers.keys().next().value)
  }
  if(mobile.saving!==x)return;
  const {b,trim}=x.buffers.get(key);
  if(b.sampleRate!==24000||b.numberOfChannels!==1)cannot13('音频格式不匹配。');
  const pcm=b.getChannelData(0).subarray(Math.round((trim||0)*24000));
- const tail=x.index===x.plans.length-1?0:Math.round(gapAfter13(x,x.index)*24000);
+ const tail=x.index===x.plans.length-1?0:Math.round(rateTime13(gapAfter13(x,x.index),x.rate)*24000);
  if(tail<0||tail>48000||!pcm.length)cannot13('音节间隔或长度超出范围。');
  const v=new Int16Array(pcm.length+tail);
  for(let j=0;j<pcm.length;j++)v[j]=Math.round(clamp13(pcm[j],-1,1)*32767);
@@ -115,7 +151,7 @@ async function pumpMp313(x){
     const start=performance.now();
     await encodeNext13(x);
     if(mobile.saving!==x)return;
-    mobileProgress('正在导出 MP3　'+x.index+' / '+x.plans.length+' 音节');
+    mobileProgress('导出 MP3 · '+rateLabel13(x.rate)+'　'+x.index+' / '+x.plans.length+' 音节');
     if(performance.now()-start>12||x.index%3===0)await new Promise(r=>setTimeout(r,0));
     if(mobile.saving!==x)return
    }else{

@@ -1,15 +1,25 @@
-# 汉藏语言对照大全 · Android v1.3.0
+# 汉藏语言对照大全 · Android v1.3.1
 
-[获取两个签名原包](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.3.0) · [桌面离线单页](browser/) · [音库](../recordings/beta/)
+[v1.3.0 签名原包](https://github.com/ShokouP/historical-linguistics-lab/releases/tag/v1.3.0) · [桌面离线单页](browser/) · [音库](../recordings/beta/)
 
 | 版本 | 包名 | 方案 | 升级方式 |
 |---|---|---:|---|
-| 公开点读版 | <code>org.hanzang.atlas.open</code> | 12 | 对应 v1.2.0 公开点读版 |
-| 个人研习版 | <code>org.hanzang.atlas</code> | 22 | 对应 v1.2.0 个人研习版 |
+| 公开点读版 | <code>org.hanzang.atlas.open</code> | 12 | 对应 v1.3.0 公开点读版 |
+| 个人研习版 | <code>org.hanzang.atlas</code> | 22 | 对应 v1.3.0 个人研习版 |
 
 Android 8.0 起可安装，建议更新系统 WebView。包名不同，可并装。升级时选原包名直接安装，卸载会清除本机记录。收藏和自拟方案可从“收藏”导出 JSON。诗词草稿独立保存，迁移前请另存正文或诗笺。
 
 APK 不请求系统权限。内置词表、音频和字体可离线使用。外部原典链接转交给系统浏览器。MP3 与 PNG 由本地程序生成，保存时选择系统文件位置。长文 MP3 分块编码，不限 12 音节。设备存储和 WebView 可用内存仍会影响长文处理。
+
+## 试听与导出
+
+在“诗词创作 → 拟音朗读”“自主拟音”和“试听室”可预选速度。点读其他条目时，点底部播放器的倍速即可改速。可选 0.8×、1×、1.25×、1.5×、1.75×、2×。播放中换速从当前读音继续，暂停期间换速仍保持暂停。选择保存在本机。
+
+“导出 MP3”默认沿用试听速度，可为这一次导出单独选速。非原速文件名标明倍速。读音与停顿一起按比例伸缩，1× 沿用原音。其他档位使用波形相似性叠加法（WSOLA）保留音高，快速转折、塞音和极短韵尾可能有局部差异。细听音值请用 1×。MP3 编码有少量首尾填充，时长会略有出入。
+
+“显示音标”默认开启。字下是当前实际取用的读式，改选多音字、补音或切换取音方案后同步更新。单击带下划线的字可选读，缺音字可直接补音。上古音未指定词汇声调的读式仍不标调。
+
+可用 `node tests/tempo13.cjs` 检查变速时长、保调、去除前置留白和声道对齐。完整界面测试见[浏览器说明](browser/)。
 
 ## Windows 构建公开点读版
 
@@ -24,7 +34,7 @@ APK 不请求系统权限。内置词表、音频和字体可离线使用。外�
     python.exe tests/verify.py --apk android/release/HanZang.apk
     python.exe android/browser/build.py
 
-第一步生成兼容早期数据整理流程的基础页 <code>dist/atlas.html</code>。第二步从基础页保留 88 个数据块，载入 631 个 v1.3.0 新块，合并 <code>h5/</code> 的界面与音频处理源码，编译后签名。第三步校验基础页和新包的全部数据块、37,484 个单音节及 30 段诗读，检查 LAME 源码与项目许可。最后一步可选，生成 <code>dist/HanZang-open-1.3.0.html</code>。也可按[单页说明](browser/)直接从公开原包构建 HTML。
+第一步生成兼容早期数据整理流程的基础页 <code>dist/atlas.html</code>。第二步从基础页保留 88 个数据块，载入 631 个 v1.3.0 新块，合并 <code>h5/</code> 的界面与音频处理源码，编译后签名。第三步校验基础页和新包的全部数据块、37,484 个单音节及 30 段诗读，检查 LAME 源码与项目许可。最后一步可选，生成 <code>dist/HanZang-open-1.3.1.html</code>。也可按[单页说明](browser/)直接从 v1.3.1 公开版 APK 构建 HTML。
 
 构建器先比对[输入清单](../recordings/beta/manifest.json)固定的 SHA-256，再按文件名读取和校验数据。附加参数 <code>-AssetsOnly</code> 只生成资源和数据清单。个人研习版增补资料仅随该版原 APK 提供，收录范围见[材料清单](../compare/other-sources.md#个人研习版)。
 

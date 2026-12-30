@@ -56,7 +56,7 @@ function listenList(rows,label,text='顺次对听'){
  const picked=rows.filter(([sys,v,flag,,pos])=>sys&&v&&!/[ⓧⓍ]/.test(flag||'')&&at13(sys,v,pos));
  if(picked.length<2)return '';
  const used=picked.map(([sys,v,,,pos])=>at13(sys,v,pos));
- return soundButton(used.map(x=>voiceId13(x[0])),label,picked.map(([sys,v,flag,name],j)=>(name||selected[sys-1])+' '+v+' ['+phoneticLabel13(used[j][0])+']').join(' → ')+'。按表中顺序播放。',text,'recon').replace('data-hear=','data-auto13="1" data-hear=')
+ return soundButton(used.map(x=>voiceId13(x[0])),label,picked.map(([sys,v,flag,name],j)=>(name||selected[sys-1])+' '+v+' ['+phoneticLabel13(used[j][0])+']').join(' → ')+'。按表中顺序播放。',text,'recon').replace('data-hear=','data-auto13="1" data-steps13="'+e(JSON.stringify(picked.map(([sys,,,name])=>name||selected[sys-1]||'')))+'" data-hear=')
 }
 function resolveClip(id){
  const num=+id.slice(1),head=id[0];
@@ -78,7 +78,7 @@ function voiceCredits13(){
  return group('历史拟音与自主拟音',
   para('字音和诗读用 '+url(repo+'/releases/tag/v1.0.0-beta','SkTTS 1.0 Beta')+' 预制。自拟区还可以在本机调整音高、时长，或在相同的元音内连接两个录音片段。应用不会上传文字或调用语音服务。')+
   para('这些音频用来比较语音假设。上古音没有可直接录得的范本，字表中的空白和存疑记号仍以原文为准。没有调值时不按普通话补调。调值数字 1 到 5 由低到高。调号、调类、相对调值各有依据，应结合原栏阅读。')+
-  para('清浊、送气、塞音尾、复辅音、喉部动作与音长都有近似。选择慢放会降低整体音高，请在原速下比较调域。自拟句子按音节依次读出，不推断变调和连读。')+
+  para('清浊、送气、塞音尾、复辅音、喉部动作与音长都有近似。变速尽量保持原调。快放时收尾和调形可能较难分辨，比较音值请用 1×。自拟句子按音节依次读出，不推断变调和连读。')+
   para('《登鹳雀楼》《春晓》《江雪》采用切韵系教学读法。唐代各地的实际读音仍有待考证。诗句韵律及用字说明见'+src+'。'))+
  group('本机导出 MP3',para('编码器采用 '+url('https://github.com/shijinyu/lamejs','@breezystack/lamejs 1.2.7')+'，基于 '+url('https://lame.sourceforge.io/','LAME')+'。编码器适用 LGPL-3.0，安装包 assets/lame-source.zip 含对应源码、许可及替换说明。'))+
  group('合成音的来源与许可',

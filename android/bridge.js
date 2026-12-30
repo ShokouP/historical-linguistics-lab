@@ -4,7 +4,7 @@ if(!Object.entries)Object.entries=function(o){return Object.keys(o).map(k=>[k,o[
 if(!String.prototype.replaceAll)String.prototype.replaceAll=function(a,b){return this.split(a).join(b)};
 if(!Array.prototype.flat)Array.prototype.flat=function(){return [].concat.apply([],this)};
 if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f){return this.map(f).flat()};
-const mobile={port:null,saving:null,importText:null,lastTap:0};
+const mobile={systemRates:true,port:null,saving:null,importText:null,lastTap:0};
 function nativeSend(kind,data=''){
  if(!mobile.port){notice('应用还在准备，请稍后重试');return false}
  try{mobile.port.postMessage(JSON.stringify({kind,data}));return true}
@@ -86,6 +86,7 @@ async function exportNow(){
 }
 async function copyText(s){if(s)nativeSend('copy',String(s))}
 window.atlasBack=function(){
+ if(closeRates13())return true;
  if($('listening')&&!$('listening').hidden){stopAudio();return true}
  if($('drawer').open){if(hist.length)back();else close();return true}
  if(!$('tipkeys').hidden){showKeys();return true}

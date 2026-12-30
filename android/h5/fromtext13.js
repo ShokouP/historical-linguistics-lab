@@ -61,7 +61,40 @@ function sourcePage13(){
  '<div class="xScroll13 examples13">'+[['好','n1'],['東董凍啄','m2'],['白日依山盡','m2'],['水','p']].map(([q,v])=>xbtn13('Example',e(q),q,'light13','',' data-code="'+v+'"')).join('')+'</div>'+
  field13('sourceScheme13','取音方案',choices13(),selectedSys13())+'<div id="sourceRows13"></div></section>'
 }
+// A voice change, a pager or a dialog may request a redraw before “取音”.
+// Keep the live field authoritative until its text has actually been submitted.
+function sourcePending13(){
+ const field=$('sourceQ13');
+ if(!field)return '';
+ if(field.dataset.composing)return '请先完成文字输入。';
+ return field.value.trim()!==(state.q||'').replace(/[\r\n]/g,'').trim()?'文字已改变，点“取音”列出对应读法。':''
+}
+function mountSource13(){
+ const field=$('sourceQ13'),scheme=$('sourceScheme13');
+ let pendingScheme=false;
+ const update=()=>{
+  stopAudio();
+  if(pendingScheme&&!field.dataset.composing){
+   pendingScheme=false;sourceStart13=0;
+   const q=field.value.trim();
+   setDraftState13({q,scheme:scheme.value,picked:'',filled:''},false);
+   $('q').value=q
+  }
+  sourceBody13()
+ };
+ field.addEventListener('compositionstart',()=>{field.dataset.composing='1';update()});
+ field.addEventListener('compositionend',()=>{delete field.dataset.composing;update()});
+ field.oninput=ev=>{if(!ev.isComposing||!field.dataset.composing)update()};
+ $('fromChar13').onsubmit=ev=>{
+  ev.preventDefault();
+  if(field.dataset.composing)return;
+  field.blur();newSource13(field.value.trim(),selectedSys13())
+ };
+ scheme.onchange=()=>{pendingScheme=true;update()};
+ sourceBody13()
+}
 function sourceLookup13(){
+ const pending=sourcePending13();if(pending)return {error:pending};
  const q=(state.q||'').trim(),scheme=selectedSys13(),word=Array.from(q).filter(isHan);
  if(!q)return {error:'输入一个汉字或一句诗，选择时代和构拟方案。遇到多音字可以先对听再选读。'};
  if(!isSource13(q)||word.length===0)return {error:'请在这里输入汉字。国际音标请填在“音标编辑”里。'};
@@ -104,16 +137,20 @@ function sourceBody13(){
  }).join('');
  const msg=n?'还有 '+n+' 个字待选。多音字不会自动代选。':x.result.map(r=>r.options[r.selected].term).join(' ');
  const pager=pageBar13('MoreSource',sourceStart13,count,sourceStep13,'字');
- const unresolved=n&&count>sourceStep13?xbtn13('NextUnchosen','定位待选字','','soft13'):'';
- const top=count>sourceStep13?'<div class="sourceSummary13"><span>共 '+count+' 字　'+(n?n+' 字待选':'全部已选')+'</span>'+(n?unresolved:xbtn13('ChooseAll',artIcon13('pen')+'带入全文','','prime13'))+'</div>':'';
+ const top=count>=4?'<div class="sourceSummary13"><span>共 '+count+' 字　'+(n?n+' 字待选':'全部已选')+'</span>'+(n?xbtn13('NextUnchosen','定位待选字','','soft13'):xbtn13('ChooseAll',artIcon13('pen')+'带入全文','','prime13'))+'</div>':'';
  dest.innerHTML=(x.scheme==='own'?'<p class="xNote13">只列出在本机保存、关联一个汉字且只有一个音节的方案。可逐字补音，当前选择的声线适用于整组。</p>':'')+top+pager+'<div class="sourceList13">'+cards+'</div>'+pager+'<div class="takeFooter13"><div class="summary13">'+(n?e(msg):raw(clip(msg,150)))+'</div><div class="xLine13">'+
  xbtn13('ChooseAll',artIcon13('pen')+'带入编辑','','prime13','',n?' disabled':'')+
  (state.ipa?xbtn13('AppendAll','追加到末尾','','soft13','',n?' disabled':''):'')+xbtn13('UseAll','跨方案选读','','light13')+'</div></div>';
  if(typeof mountVerseReturn13==='function')mountVerseReturn13(dest,x)
 }
 function newSource13(q,scheme){
+ const field=$('sourceQ13');
+ if(field?.dataset.composing)return;
  if(!q)return notice('请先填入要查的汉字。');
- if(q===state.q&&scheme===selectedSys13())return sourceBody13();
+ if(q===state.q&&scheme===selectedSys13()){
+  if(field)field.value=q;
+  return sourceBody13()
+ }
  sourceStart13=0;
  return render({...state,t:'custom',q,picked:'',filled:'',scheme,view:'source'},false)
 }
@@ -123,7 +160,8 @@ function sourceSelect13(v){
  rememberSource13(x,i,x.result[i].options[j])
 }
 function applySource13(append){
- const x=sourceLookup13();if(x.error||x.result.some(r=>r.selected<0))return notice('请为每个字选好读法。');
+ const x=sourceLookup13();if(x.error)return notice(x.error);
+ if(x.result.some(r=>r.selected<0))return notice('请为每个字选好读法。');
  const forms=x.result.map(r=>r.options[r.selected]);
  const ipa=[append?state.ipa||'':'',forms.map(v=>v.term).join(' ')].join(' ').trim();
  const result=phones13().batch(ipa);
@@ -154,7 +192,7 @@ function personalOptions13(glyph){
  return out
 }
 function rememberSource13(x,idx,chosen){
- if($('sourceQ13').value.trim()!==state.q)return notice('文字已变动，请重新取音。');
+ const pending=sourcePending13();if(pending)return notice(pending);
  const filled=[],picked=[];
  x.result.forEach((r,i)=>{
   const o=i===idx?chosen:r.options[r.selected];

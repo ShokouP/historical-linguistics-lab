@@ -30,8 +30,11 @@ function renderChips13(at){
  const tools=n>chipStep13?pageBar13('More',chipStart13,n,chipStep13,'音节'):'';
  $('navigate13').innerHTML=tools+(n>1&&selected13>0?xbtn13('StartHere','从第 '+(selected13+1)+' 个音节开始听','','light13 startFrom13','',' id="startHere13"'):'');
  $('row13').innerHTML=units13.slice(chipStart13,Math.min(chipStart13+chipStep13,n)).map((q,index)=>{
-  const i=index+chipStart13;
-  return xbtn13('Pick','<small>'+String(i+1).padStart(2,'0')+'</small>'+raw(q.value||q.input||'?'),i,'unitChip13 '+(q.error?'bad13 ':'')+(i===selected13?'sel13':''),'',' id="plan'+i+'" aria-pressed="'+(i===selected13)+'"')
+  const i=index+chipStart13,glyph=pairedGlyphs13[i],label=q.value||q.input||'?';
+  const number='<small>'+String(i+1).padStart(2,'0')+'</small>';
+  const head=glyph?'<span class="unitGlyph13">'+number+'<b class="han">'+e(glyph)+'</b></span>':number;
+  const name=glyph?' aria-label="第 '+(i+1)+' 音节 '+e(glyph)+' '+e(label)+'"':'';
+  return xbtn13('Pick',head+raw(label),i,'unitChip13 '+(glyph?'paired13 ':'')+(q.error?'bad13 ':'')+(i===selected13?'sel13':''),'',' id="plan'+i+'" aria-pressed="'+(i===selected13)+'"'+name)
  }).join('')
 }
 function focusPart13(i,source){

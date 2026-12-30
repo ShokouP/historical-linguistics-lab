@@ -12,7 +12,7 @@ def sub(s,a,b,n=1):
   raise ValueError('Unexpected template fragment: '+a[:90])
  return s.replace(a,b)
 
-def skin13(s):return s+'\n'+load(UI/'style13.css')+'\n\n'+load(UI/'listen13.css')+'\n'+load(UI/'verse13.css')
+def skin13(s):return s+'\n'+load(UI/'style13.css')+'\n\n'+load(UI/'listen13.css')+'\n'+load(UI/'verse13.css')+'\n'+load(UI/'rates13.css')
 def block(s,a,b,t):
  assert s.count(a)==1 and s.count(b)==1,(a,s.count(a),b,s.count(b))
  i=s.index(a);j=s.index(b,i+len(a));return s[:i]+t+'\n'+s[j:]
@@ -60,15 +60,9 @@ sample.time=[""")
  s=sub(s,"if(id[0]==='p'||id[0]==='b'){","if(id[0]==='u'){")
  s=sub(s,"if(player.decoded.has(id))return player.decoded.get(id);","const key13=ac.sampleRate+':'+id;if(player.decoded.has(key13))return player.decoded.get(key13);")
  s=sub(s,"player.decoded.set(id,out);","player.decoded.set(key13,out);")
- s=sub(s,'<button id="soundStop">停止</button>','<button id="soundPause" hidden>暂停</button><button id="soundStop">停止</button>')
- s=sub(s,"$('soundStop').onclick=()=>stopAudio(false);","$('soundPause').onclick=togglePlayback13; $('soundStop').onclick=()=>stopAudio(false);")
- s=block(s,"async function playClips(spec)","function audioCard(){",load(UI/'play13.js'))
- s=sub(s,"function stopAudio(hide=true){","function stopAudio(hide=true){\n clearPlayhead13();if($('soundPause')){$('soundPause').hidden=true;$('soundPause').textContent='暂停'}")
- s=sub(s,'<button id="soundAbout">音源与说明</button>','<button id="soundMake" hidden>按此自拟</button><button id="soundSwitch" hidden>换声</button><button id="soundAbout">音源</button>')
- s=sub(s,"$('soundQuit').onclick=()=>stopAudio();","""$('soundQuit').onclick=()=>stopAudio();
- $('soundMake').onclick=()=>importPlaying13(player.last);
- $('soundSwitch').onclick=()=>swapPlaying13(player.last);""")
- s=sub(s,"playClips({ids:el.dataset.hear.split(','),label:el.dataset.caption,note:el.dataset.annotation,button:el})","playClips(heard13(el))")
+ s=block(s,'function stopAudio(hide=true){','function creditsOf(a){',load(UI/'play13.js'))
+ s=sub(s,"demonstration('m2',middleSets.rows[i][2],'中古 · 潘悟云')","demonstration('m2',middleSets.rows[i][2],'中古 · 潘悟云','','',r[4],r[7])",2)
+ s=sub(s,"demonstration(sys,value,eraLabel+' '+name,flag)","demonstration(sys,value,eraLabel+' '+name,flag,'','',c)")
  s=block(s," return ['点读说明与许可',top+group('怎样比较音值'"," group('普通话真人录音 · '"," return ['点读说明与许可',top+voiceCredits13()+")
  s=block(s,'function pbButton(r){','function pbSound(r){',"""function pbButton(r){
  const x=pbRecording(r);if(x===null)return xbtn13('PBManual','自行补音',PB.indexOf(r),'light13');
@@ -78,8 +72,8 @@ sample.time=[""")
  s=sub(s,"有点读 · 376 条","有点读 · '+N(arts.pbHit||11214)+' 条")
  s=sub(s,"可听 376 条拟音示意","可听 '+N(arts.pbHit||11214)+' 条拟音示意")
  s=sub(s,"return raw((r[3]?'*':'')+r[1])+(r[3]?'':minor('原栏存记 · 未定'))","return raw((r[3]?'*':'')+r[1])+(r[3]?(pbRecording(r)===null?minor('原式待核 · 未配音'):''):minor('原栏存记 · 未定'))")
- s=sub(s,'audioCard();','\n'.join(load(UI/f)for f in ['syllables13.js','dsp13.js','long13.js','common13.js','studio13.js','fromtext13.js','lab13.js','options13.js','memory13.js','freq13.js','queue13.js','export13.js','verseaudio13.js','verseseed13.js','verseart13.js','verse13.js'])+'\naudioCard();')
- s=s.replace('安卓离线版 1.2.0 · SkTTS v0.7','安卓离线版 1.3.0 高频字版 · SkTTS 1.0 Beta')
+ s=sub(s,'audioCard();','\n'.join(load(UI/f)for f in ['syllables13.js','dsp13.js','long13.js','common13.js','studio13.js','fromtext13.js','lab13.js','options13.js','memory13.js','freq13.js','tempo13.js','rates13.js','queue13.js','export13.js','verseaudio13.js','verseseed13.js','verseart13.js','verse13.js'])+'\naudioCard();')
+ s=s.replace('安卓离线版 1.2.0 · SkTTS v0.7','安卓离线版 1.3.1 高频字版 · SkTTS 1.0 Beta')
  for obs in ['v0.7','OC26D','pbvoice','1.2.0','SkTTS Next','R124']:
   assert obs not in s,obs
  return s

@@ -67,7 +67,7 @@ html=top+'<link rel="stylesheet" href="atlas.css">\n'+body+'''
 assert 'unsafe-inline' not in html.partition('script-src')[2].split(';')[0]
 html=html.replace('汉字、词义、拼音、拟音、原文','查字、词义、拟音或原文')
 html=html.replace('离 线 点 读 版','公 开 点 读 版' if cnt.get('pair') else '离 线 点 读 版')
-html=html.replace('1.2.0','1.3.0').replace('SkTTS v0.7','SkTTS 1.0 Beta')
+html=html.replace('1.2.0','1.3.1').replace('SkTTS v0.7','SkTTS 1.0 Beta')
 assert '1.2.0'not in html and 'v0.7'not in html
 mp3code=P('vendor/lamejs.js').read_bytes()
 mp3src=P('vendor/lame-source.zip').read_bytes()

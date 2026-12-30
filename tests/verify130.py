@@ -76,7 +76,10 @@ def verify_bundle(z, previous):
         assert {'COPYING', 'COPYING.LESSER', 'LICENSE', 'USE-IN-HANZANG.txt'} <= set(src.namelist())
     html = z.read('assets/index.html').decode('utf8')
     app = z.read('assets/atlas.js').decode('utf8')
-    assert '1.3.0' in html and 'SkTTS 1.0 Beta' in html
+    assert ('1.3.1' in html or '1.3.0' in html) and 'SkTTS 1.0 Beta' in html
     assert all(t in app for t in ('自主拟音', '诗词创作', '导出 MP3', '试听室'))
     assert all(t not in app for t in ('v0.7', 'OC26D', 'pbvoice'))
-    print('Verified v1.3.0 public APK | 719 data blocks | 5,000 heads | 37,484 distinct voices | 30 verse clips')
+    if '1.3.1' in html:
+        assert all(t in app for t in ('tempoBuffer13', 'mp3Rates13', 'soundRates13', 'verseShowIpa13'))
+        assert '.playbackRate =' not in app
+    print('Verified v1.3 public APK | 719 data blocks | 5,000 heads | 37,484 distinct voices | 30 verse clips')

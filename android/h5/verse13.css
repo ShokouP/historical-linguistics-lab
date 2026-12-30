@@ -79,22 +79,44 @@ body[data-audiopage="verse"] #tabs button{min-width:max-content;padding-inline:1
 .vSeed13 .xBtn13{padding:8px 17px}
 .vCaption13{margin-top:8px;font-size:12px}
 
-.vAudio13 .xField13{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin-top:16px}
+.vVoice13,.vTuning13,.vIpaSwitch13{display:flex;align-items:center;gap:9px}
+.vVoice13{flex-wrap:wrap;min-width:0}
+.vTuning13{gap:14px;margin-top:16px}
+.vAudio13 .xField13{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;flex:1;min-width:0}
 .vAudio13 .xField13 span{margin:0}
 .vAudio13 #verseScheme13{font:15px/1.4 var(--sys);max-width:100%}
-#verseRecite13{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 3px;padding:8px 11px;margin-top:13px;background:#fcfbf5;border:1px solid #e8e6d9;border-radius:10px;max-height:155px;overflow:auto;overscroll-behavior:contain}
-.vRun13{min-width:calc(50% - 2px);max-width:100%;font:500 19px/1.7 var(--s);color:#273d43}
-.vRun13>span,.vRun13>button{display:inline-block;min-width:1.16em;line-height:1.6;text-align:center;border-radius:4px}
-.vRun13>button{font:inherit;color:var(--accent13);text-decoration:underline dotted;text-underline-offset:4px}
-.vRun13>button:hover{background:var(--jade13)}
-.vRun13 .vPicked13{text-decoration-style:solid}
-.vRun13 .vMissing13{color:#983f20;background:#faeadf}
-.vRun13 .phonNow,.vRun13 .phonNow:hover{background:#f8da9a;color:#803c0f}
+.vIpaSwitch13{gap:6px;min-height:40px;cursor:pointer;font-size:14px;color:var(--accent13)}
+.vIpaSwitch13 input#verseShowIpa13{appearance:auto;accent-color:var(--accent13);width:17px;height:17px;padding:0;cursor:pointer}
+.vIpaSwitch13 input#verseShowIpa13:focus-visible,#verseRecite13:focus-visible{outline:2px solid var(--accent13);outline-offset:2px}
+#verseRecite13{position:relative;padding:6px 9px;margin-top:13px;background:#fcfbf5;border:1px solid #e8e6d9;border-radius:10px;max-height:clamp(165px,42vh,240px);overflow:auto;overscroll-behavior:contain}
+.vRun13{display:block;text-align:center;line-height:0;text-wrap:balance;color:#273d43}
+.vRun13+.vRun13{margin-top:3px;padding-top:3px;border-top:1px solid #e8e6d9}
+/* A character and its reading wrap together. Sentence punctuation shares
+   the final character's first row, outside the centered IPA column. */
+.vRun13 .vGlyph13{display:inline-grid;grid-template-columns:minmax(0,auto) auto;align-items:baseline;justify-content:center;vertical-align:top;gap:2px 0;min-width:2.3em;max-width:100%;padding:2px 4px;border-radius:6px;text-align:center;font:500 20px/1.26 var(--s)}
+.vChar13{grid-area:1/1}
+.vMark13{grid-area:1/2;max-width:2em;font-size:.8em;margin-left:-.17em;color:#536662}
+.vGlyph13 .vIpa13.ipa,.vGlyph13 .vGap13{grid-area:2/1;font:400 15px/1.25 var(--mono13);letter-spacing:0;color:#365960}
+.vGlyph13 .vTone13{font-size:.82em;vertical-align:.14em;margin-left:.04em;color:var(--accent13)}
+.vRun13 button.vGlyph13{color:var(--accent13)}
+.vRun13 button.vGlyph13:hover,.vRun13 .vChoosing13{background:var(--jade13);text-decoration:none}
+.vRun13 button.vGlyph13:focus-visible{outline:2px solid var(--accent13);outline-offset:-1px}
+.vRun13 [data-verse-alt] .vChar13{text-decoration:underline dotted;text-underline-offset:3px}
+.vRun13 .vPicked13 .vChar13{text-decoration-style:solid}
+.vRun13 button.vMissing13,.vRun13 button.vMissing13:hover{color:#983f20;background:#faeadf}
+.vGlyph13 .vGap13{font:500 12px/1.5 var(--sys);color:inherit}
+.vRun13 .vGlyph13.phonNow,.vRun13 .vGlyph13.phonNow:hover{background:#f8da9a;color:#803c0f}
+.vRun13 .phonNow .vIpa13,.vRun13 .phonNow .vTone13{color:#69320c}
+#verseRecite13.vNoIpa13{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px;max-height:155px}
+.vNoIpa13 .vRun13{min-width:calc(50% - 1px);max-width:100%;padding:0;margin:0;border:0}
+.vNoIpa13 .vRun13 .vGlyph13{min-width:1.35em;min-height:34px;padding:4px 1px}
+.vNoIpa13 .vIpa13,.vNoIpa13 .vGap13{display:none}
 .vReturn13{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-size:13px;color:var(--mute13);border-block:1px solid var(--hair);padding:10px 0 12px;margin-bottom:12px}
 #verseAudioHint13{margin-top:11px}
 #verseReadings13{margin-top:10px;border-radius:10px;background:var(--washed13);padding:2px 12px}
 #verseReadings13 summary{font-size:14px;color:var(--accent13);min-height:37px;line-height:1.5;padding:8px 0;cursor:pointer}
 .vReading13{display:grid;grid-template-columns:48px minmax(0,1fr) 36px;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--hair)}
+.vReading13:focus-within>span{color:var(--accent13)}
 .vReading13>span{text-align:center}
 .vReading13 b{display:block;font:550 23px/1.25 var(--s)}
 .vReading13 small{display:block;color:var(--mut);font-size:10.5px;line-height:1.45}
@@ -118,6 +140,22 @@ body[data-audiopage="verse"] #tabs button{min-width:max-content;padding-inline:1
  .vGrid13{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
  .vGrid13,.vOutputs13{gap:12px}
  .vCell13{padding:5px 7px;gap:6px}
+ #verseRecite13{padding:5px}
+ .vRun13 .vGlyph13{min-width:1.82em;padding-inline:3px;font-size:19px}
+ .vGlyph13 .vIpa13.ipa{font-size:14px}
+}
+@media(max-width:405px),(min-width:751px) and (max-width:900px){
+ .vAudioHead13,.vVoice13,.vAudio13 .xField13,.vTuning13{gap:6px}
+ .vAudio13 .voicePick13 .xBtn13{padding-inline:12px}
+ .vTuning13 .xField13 span,.vIpaSwitch13{font-size:13px}
+ .vIpaSwitch13{gap:4px}
+ .vTuning13 #verseScheme13{font-size:14px;padding-inline:4px}
+}
+@media(max-width:355px),(min-width:751px) and (max-width:810px){
+ .vAudio13 .voicePick13 .xBtn13{padding-inline:9px}
+ #verseRecite13{padding-inline:4px}
+ .vRun13 .vGlyph13{font-size:18px;min-width:1.7em;padding-inline:2.5px}
+ .vGlyph13 .vIpa13.ipa{font-size:13.5px}
 }
 @media(max-width:750px){
  .vGrid13{grid-template-columns:minmax(0,1fr)}
@@ -126,9 +164,8 @@ body[data-audiopage="verse"] #tabs button{min-width:max-content;padding-inline:1
  .vSheet13 input#verseAuthor13{font-size:17px}
  #verseText13{--verse-line:39px;--verse-pad:6px;font-size:22px;letter-spacing:.08em;padding-inline:23px 9px}
  .vSeed13{padding-top:10px;margin-top:10px}
- .vActions13,.vThemes13,.vAudio13 .xField13{margin-top:12px}
- #verseRecite13{padding:7px 9px;margin-top:10px;max-height:145px}
- .vRun13{font-size:18px}
+ .vActions13,.vThemes13,.vTuning13{margin-top:12px}
+ #verseRecite13{margin-top:10px}
  #verseAudioHint13{margin-top:9px}
  body[data-audiopage="verse"] #tabs{gap:5px}
  body[data-audiopage="verse"] #tabs button{font-size:14px}
@@ -148,6 +185,8 @@ body[data-audiopage="verse"] #tabs button{min-width:max-content;padding-inline:1
  #verseReadings13{padding-inline:8px}
 }
 @media(max-width:355px){
+ .vTuning13 .xField13{grid-template-columns:minmax(0,1fr)}
+ .vTuning13 .xField13 span{display:none}
  .vTools13 .xBtn13.light13 svg,.vFoot13 .xBtn13 svg{display:none}
  .vTools13 .xBtn13.light13{padding:4px}
  .vCell13{padding:4px;gap:4px}
@@ -157,6 +196,5 @@ body[data-audiopage="verse"] #tabs button{min-width:max-content;padding-inline:1
  .vActions13 .xBtn13{font-size:14px}
  .vBar13,.vMarks13,.vHeading13{gap:5px}
  .vRule13{gap:3px}
- .vRun13{font-size:17px}
  .vFoot13 .xBtn13{font-size:12px}
 }

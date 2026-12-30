@@ -24,7 +24,7 @@ from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_HTML = HERE.parent.parent / 'dist' / 'HanZang-open-1.3.0.html'
+DEFAULT_HTML = HERE.parent.parent / 'dist' / 'HanZang-open-1.3.1.html'
 PUBLIC_DATA = "84dd48c977eed85675ae6a5b9878f770bffaba2ef1dfd141d455dd97d01dd9a3"
 BROWSER_ARGS = [
     '--disable-gpu', '--disable-gpu-compositing', '--disable-accelerated-2d-canvas',
@@ -111,9 +111,18 @@ def decoded_mp3(raw):
     return dict(seconds=round(samples / 24000, 3), peak=peak, rate=24000, kbps=96)
 
 
-def download(page, selector, extension):
+def download(page, selector, extension, rate=None):
     with page.expect_download(timeout=120000) as ready:
         page.locator(selector).click()
+        if selector in ('#mp313', '#verseMp313'):
+            current = page.locator('select[data-pace13]').first.input_value()
+            picked = page.locator('#mp3Rates13 [aria-pressed=true]')
+            expect(picked).to_have_attribute('data-rate13', current)
+            if rate is not None:
+                page.click(f'#mp3Rates13 [data-rate13="{rate}"]')
+                expect(picked).to_have_attribute('data-rate13', rate)
+            page.click('#saveMp313')
+            expect(page.locator('select[data-pace13]').first).to_have_value(current)
     item = ready.value
     check(item.suggested_filename.endswith(extension), item.suggested_filename)
     check(item.failure() is None, f'download failed at {selector}')
@@ -148,7 +157,7 @@ def test_ui(page, info, pictures, long_test):
         page.click('#soundQuit')
 
     expect(loc('#out')).to_contain_text('U+6C34')
-    expect(loc('footer')).to_contain_text('公开离线网页版 1.3.0')
+    expect(loc('footer')).to_contain_text('公开离线网页版 1.3.1')
     expect(loc('#webNotice13')).to_be_hidden()
     check('公开离线网页' in page.title(), 'missing edition label')
     shot('home')
@@ -195,7 +204,7 @@ def test_ui(page, info, pictures, long_test):
 
     page.click('#help')
     expect(loc('#detail')).to_contain_text('LicenseRef-MITNC-1.0')
-    expect(loc('#detail')).to_contain_text('公开离线网页版 1.3.0')
+    expect(loc('#detail')).to_contain_text('公开离线网页版 1.3.1')
     page.click('#detail [data-do=sourcesaudio]')
     expect(loc('#detail')).to_contain_text('LGPL-3.0')
     code = download(page, '#detail [data-lame-source]', '.zip')
@@ -223,10 +232,23 @@ def test_ui(page, info, pictures, long_test):
     page.click('#verseExample13')
     page.fill('#verseAuthor13', '一安')
     expect(loc('#verseCount13')).to_contain_text('20 / 20')
+    expect(loc('#verseShowIpa13')).to_be_checked()
+    expect(loc('#verseRecite13 .vIpa13')).to_have_count(20)
+    loc('#verseShowIpa13').uncheck()
+    expect(loc('#verseRecite13 .vIpa13').first).to_be_hidden()
+    loc('#verseShowIpa13').check()
+    expect(loc('#verseRecite13 .vIpa13').first).to_be_visible()
     page.click('#versePlay13')
     expect(loc('#verseRecite13 .phonNow')).to_be_visible(timeout=20000)
     page.click('#soundPause')
     expect(loc('#soundPause')).to_have_text('继续')
+    for rate in ['1.25', '1.5', '1.75', '2', '0.8', '1']:
+        page.click('#soundSpeed')
+        expect(loc('#soundRates13 button')).to_have_count(6)
+        page.click(f'#soundRates13 [data-rate13="{rate}"]')
+        expect(loc('#soundPause')).to_have_text('继续')
+        expect(loc('#soundRate13')).to_have_text(rate + '×')
+        expect(loc('.vAudio13 select[data-pace13]')).to_have_value(rate)
     page.click('#soundPause')
     expect(loc('#soundPause')).to_have_text('暂停')
     page.click('#soundQuit')
@@ -234,6 +256,19 @@ def test_ui(page, info, pictures, long_test):
     info['poem_mp3'] = decoded_mp3(poem)
     check(info['poem_mp3']['seconds'] > 7, 'poem cut short')
     check(download(page, '#webRetry13', '.mp3') == poem, 'download retry failed')
+    # Export at all supported speeds without changing the local listening speed.
+    info['speed_seconds'] = {'1': info['poem_mp3']['seconds']}
+    page.select_option('.vAudio13 [data-pace13]', '1.5')
+    page.click('#verseMp313')
+    page.click('#mp3Rates13 [data-rate13="1.25"]')
+    page.click('#drawer [data-do=close]')
+    expect(loc('.vAudio13 [data-pace13]')).to_have_value('1.5')
+    for rate in ['0.8', '1.25', '1.5', '1.75', '2']:
+        raw = download(page, '#verseMp313', '.mp3', rate)
+        secs = decoded_mp3(raw)['seconds']
+        check(abs(secs - info['poem_mp3']['seconds'] / float(rate)) < .085,
+              f'bad export duration at {rate}x')
+        info['speed_seconds'][rate] = secs
     images = {}
     for theme in ('paper', 'ink', 'red'):
         page.click(f'[data-verse-theme="{theme}"]')
@@ -252,6 +287,8 @@ def test_ui(page, info, pictures, long_test):
     page.reload(wait_until='load')
     expect(loc('#verseText13')).to_have_value(re.compile('夜静溪桥小'))
     expect(loc('#verseAuthor13')).to_have_value('一安')
+    expect(loc('.vAudio13 [data-pace13]')).to_have_value('1.5')
+    page.select_option('.vAudio13 [data-pace13]', '1')
     expect(loc('#nSaved')).to_have_text('2')
     page.set_viewport_size({'width': 360, 'height': 800})
     check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'narrow layout overflow')

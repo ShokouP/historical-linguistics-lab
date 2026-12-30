@@ -1,11 +1,26 @@
 /* SPDX-License-Identifier: LicenseRef-MITNC-1.0 */
-let units13=[],selected13=0,fromIME13=false,saveBusy13=false;
+let units13=[],selected13=0,fromIME13=false,saveBusy13=false,pairedGlyphs13=[];
 const demoIPA13='tuŋ33 tuŋ35 tuŋ51 tuk3';
 const value13=()=>$('ipa13')?$('ipa13').value.trim():state.ipa||'';
 const savedPlans13=()=>favorites.filter(s=>cut(s).t==='custom'&&cut(s).ipa);
 function remembered13(){
- const {name,q,ipa,origin,base,memo,uid,scheme,gap}=state;
- return {t:'custom',name,q,ipa,origin,base,memo,sex:String(sex13),uid,scheme,gap}
+ const {name,q,ipa,origin,base,memo,uid,scheme,gap,unpaired}=state;
+ return {t:'custom',name,q,ipa,origin,base,memo,sex:String(sex13),uid,scheme,gap,unpaired}
+}
+// Position labels are trustworthy for a one-to-one reading, not after a
+// structural edit. Keep that distinction across draft reloads and bookmarks.
+function invalidateAlignment13(){if(state.q)state.unpaired='1'}
+function restoreAlignment13(){delete state.unpaired}
+function alignGlyphs13(next,typed){
+ if(!state.q||state.unpaired||!isSource13(state.q))return [];
+ const chars=Array.from(state.q).filter(isHan);
+ if(typed){
+  let changes=0;
+  if(next.length!==units13.length||next.some((x,i)=>x.input!==units13[i].input&&++changes>1)){
+   invalidateAlignment13();return []
+  }
+ }
+ return chars.length===next.length?chars:[]
 }
 function rememberDraft13(){
  if(state.t!=='custom'||state.view==='source')return;
@@ -31,7 +46,7 @@ function saveStatus13(){
 }
 function customView13(Q){
  const source=state.view==='source';
- const head='<div class="deskTitle13"><div><h1>自主拟音</h1><span>SkTTS 1.0 Beta</span></div>'+vox13()+'</div>';
+ const head='<div class="deskTitle13"><div><h1>自主拟音</h1><span>SkTTS 1.0 Beta</span></div><div class="studyVoice13">'+vox13()+ratePicker13()+'</div></div>';
  const tabs=segment13('Mode',[['edit','音标编辑'],['source','从字表取音']],source?'source':'edit','deskModes13')+
  xbtn13('Shelf',artIcon13('shelf',17)+'我的方案 <span id="planTotal13">'+savedPlans13().length+'</span>','','light13 shelfT13');
  return '<div class="desk13 lab13">'+head+'<div class="modeLine13">'+tabs+'</div>'+
@@ -74,7 +89,8 @@ function renderTuner13(){
  const bank=studio13.vocab,tone=valid?r.tone:'',num=units13.length;
  const selectSegs='<div class="parts13">'+field13('start13','声母',[['','零声母'],...bank.on],body.a)+field13('vowel13','韵腹',bank.v,body.v)+field13('end13','韵尾',bank.c.map(v=>v||['','无']),body.c)+
  '<label class="long13"><input id="long13" type="checkbox"'+(body.long?' checked':'')+'><span>长音</span></label></div>';
- const title=valid?'第 '+(selected13+1)+' 音节':'声韵选择';
+ const glyph=pairedGlyphs13[selected13];
+ const title=valid?'第 '+(selected13+1)+' 音节'+(glyph?' · <span class="han">'+e(glyph)+'</span>':''):'声韵选择';
  const main='<div class="xSpread13"><div class="tuningID13"><h2>'+title+'</h2>'+(valid?'<span class="method13 '+r.kind+'13">'+e(r.label)+'</span>':'')+'</div>'+
  '<div class="xLine13">'+(valid?xbtn13('Solo',horn+'单听','','soft13'):'')+xbtn13('Add',artIcon13('plus',16)+'加音节','','light13')+'</div></div>';
  const text=valid?'<div class="inspection13"><div class="focusIPA13">'+raw(r.ipa)+'<sup>'+e(tone)+'</sup></div><div class="targetLabel13">'+toneRead13(tone)+'</div></div>':'';
@@ -124,10 +140,12 @@ function syncTuner13(){
  const note=document.querySelector('#tuner13 .origin13');
  if(note)note.innerHTML=(r.kind==='exact'?exactNote13(r):'原片段 '+raw(r.from)+'。'+(r.retune?t?'按所选调值调整。':'淡化原调。':'')+(r.lengthen?'延长韵腹。':''))+(r.notes.length?'<p>'+e(r.notes.join('。')+'。')+'</p>':'')
 }
-function refreshInput13(keepTone=false){
+function refreshInput13(keepTone=false,typed=false){
  const area=$('ipa13');if(!area)return;
  const v=area.value.trim();
- units13=phones13().batch(v);selected13=clamp13(selected13,0,Math.max(0,units13.length-1));
+ const next=phones13().batch(v);
+ pairedGlyphs13=alignGlyphs13(v?next:[],typed);
+ units13=next;selected13=clamp13(selected13,0,Math.max(0,units13.length-1));
  const fault=units13.findIndex(q=>q.error);
  renderChips13(selected13);
  $('count13').textContent=(v?units13.length:0)+' 个音节';
@@ -148,25 +166,16 @@ function captureIndex13(){
  selected13=n
 }
 function mountLab13(){
- if(state.view==='source'){
-  sourceStart13=0;
-  $('sourceQ13').oninput=()=>{
-   if($('sourceQ13').value.trim()===state.q)sourceBody13();
-   else $('sourceRows13').innerHTML='<p class="xNote13 info13">文字已改变，点“取音”列出对应读法。</p>'
-  };
-  $('fromChar13').onsubmit=ev=>{ev.preventDefault();$('sourceQ13').blur();newSource13($('sourceQ13').value.trim(),selectedSys13())};
-  $('sourceScheme13').onchange=ev=>{sourceStart13=0;setDraftState13({q:$('sourceQ13').value.trim(),scheme:ev.target.value,picked:'',filled:''},false);sourceBody13()};
-  sourceBody13();return
- }
+ if(state.view==='source'){sourceStart13=0;mountSource13();return}
  selected13=0;fromIME13=false;chipStart13=0;
  const a=$('ipa13');
  if(!a)return;
- const typing=()=>{if(!fromIME13){stopAudio();captureIndex13();refreshInput13()}};
- a.oncompositionstart=()=>{fromIME13=true};
- a.oncompositionend=()=>{fromIME13=false;typing()};
- a.oninput=typing;
+ const typing=()=>{if(!fromIME13){stopAudio();captureIndex13();refreshInput13(false,true)}};
+ a.addEventListener('compositionstart',()=>{fromIME13=true;stopAudio()});
+ a.addEventListener('compositionend',()=>{fromIME13=false;typing()});
+ a.oninput=ev=>{if(!ev.isComposing)typing()};
  a.onkeydown=ev=>{
-  if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&!ev.isComposing){ev.preventDefault();if(!$('play13').disabled)$('play13').click()}
+  if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&!ev.isComposing&&!fromIME13){ev.preventDefault();if(!$('play13').disabled)$('play13').click()}
  };
  a.onclick=a.onkeyup=ev=>{
   if(fromIME13)return;
@@ -175,6 +184,7 @@ function mountLab13(){
  refreshInput13()
 }
 function assign13(seq,idx=selected13,keepTone=false){
+ if(!seq.length)invalidateAlignment13();
  const text=seq.join(' ');
  stopAudio();const area=$('ipa13');area.value=text;
  selected13=Math.max(0,Math.min(idx,seq.length-1));
@@ -198,5 +208,5 @@ function enterSymbol13(t){
   const z=l===h?Array.from(v.slice(0,l)).slice(0,-1).join('').length:l;
   a.setRangeText('',z,h,'end')
  }else a.setRangeText(t,l,h,'end');
- stopAudio();captureIndex13();refreshInput13()
+ stopAudio();captureIndex13();refreshInput13(false,true)
 }

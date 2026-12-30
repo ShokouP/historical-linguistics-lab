@@ -72,6 +72,10 @@ body[data-audiopage="custom"] #tabs button,body[data-audiopage="studio"] #tabs b
 .chips13{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
 .xBtn13.unitChip13{color:var(--ink);border-radius:10px;gap:5px;padding:9px 12px;min-height:42px;min-width:0;max-width:100%;font-weight:500;font-size:17px}
 .unitChip13 small{font-size:10px;color:#658185;font-variant-numeric:tabular-nums}
+.chips13 .unitChip13.paired13{flex-direction:column;gap:1px;padding:5px 9px;min-width:min(68px,100%)}
+.unitGlyph13{display:inline-flex;align-items:center;gap:6px}
+.unitGlyph13 b{font:600 19px/1.24 var(--s)}
+.unitChip13.paired13 .ipa{line-height:1.35;max-width:100%}
 .unitChip13.sel13,.tonePreset13 .sel13{background:#e8f6ef;color:#005548;border-color:#178574}
 .unitChip13.sel13 small{color:#167367}
 .unitChip13.bad13{color:#913615;background:#fef0e7;border-color:#c17855}

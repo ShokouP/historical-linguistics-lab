@@ -12,7 +12,7 @@ function heard13(el){
   if(k[0]==='j')return 'j'+(10*Math.floor(n/10)+5*sex13+n%5);
   return k
  });
- return {ids,label:el.dataset.caption,note:el.dataset.annotation,button:el,glyph:el.dataset.symbol||'',seq:el.dataset.seq||''}
+ return {ids,label:el.dataset.caption,note:el.dataset.annotation,button:el,glyph:el.dataset.symbol||'',seq:el.dataset.seq||'',steps:el.dataset.steps13?JSON.parse(el.dataset.steps13):null}
 }
 function sexOf13(id){
  return id[0]==='u'?+id.slice(1)%2:id[0]==='j'?Math.floor(+id.slice(1)/5)%2:null
@@ -22,7 +22,7 @@ function swapPlaying13(spec){
  if(spec.plans){
   const gender=1-spec.gender;
   changeVoice13(gender,false);
-  return playClips({...spec,gender,button:null})
+  return playClips({...spec,gender})
  }
  const ids=spec.ids.map(k=>{
   let n=+k.slice(1);
@@ -31,8 +31,10 @@ function swapPlaying13(spec){
   return k
  });
  const g=sexOf13(ids[0]);if(g==null)return;
+ const fromHero=spec.button?.closest('.heroTop13');
  changeVoice13(g,false);
- return playClips({...spec,ids,button:null})
+ const button=fromHero?document.querySelector('.hero13 .heroTop13 [data-hear]'):spec.button;
+ return playClips({...spec,ids,button})
 }
 function importPlaying13(spec){
  if(!spec||spec.plans)return;
@@ -43,50 +45,60 @@ function importPlaying13(spec){
   return poemCustom13(Math.floor(j/10),l-1)
  }
  const sid=Math.floor(+ids[0].slice(1)/2);if(!arts.u[sid])return;
- return openCustom13(sid,spec.glyph||singleGlyph13(),spec.label)
+ const glyph=spec.glyph||singleGlyph13(),target=singleGlyph13();
+ return openCustom13(sid,target&&glyph.includes(target)?target:glyph,spec.label)
 }
-function playhead13(spec,ac,tracks,token,rate){
- const marked=[];
- if(spec.ids[0][0]==='j'){
-  const k=+spec.ids[0].slice(1),j=Math.floor(k/10),part=k%5;
-  const poet=studio13.books[j].voices[sexOf13(spec.ids[0])];
-  poet.lines.forEach((l,r)=>{
-   if(part&&r!==part-1)return;
-   l.words.forEach((v,i)=>marked.push([tracks[0][0]+((part?0:l.s)+v[4])/(1000*rate),tracks[0][0]+((part?0:l.s)+v[5])/(1000*rate),'vword'+r+'x'+i]))
-  })
- }else if(spec.plans||spec.seq){
-  for(let i=0;i<tracks.length;i++)marked.push([tracks[i][0],tracks[i][1],spec.verse?'verseGlyph13x'+i:spec.plans?(spec.split&&i<spec.split?'compare13':'plan'+(spec.one==null?i-(spec.split||0)+(spec.startAt||0):spec.one)):'serie'+spec.seq+'x'+i])
- }
- if(!marked.length)return;
- let active=null;
- function step(){
-  if(player.token!==token)return;
-  const q=marked.find(x=>ac.currentTime>=x[0]&&ac.currentTime<x[1]);
-  const el=q?$(q[2]):null;
-  if(el!==active){if(active)active.classList.remove('phonNow');if(el)el.classList.add('phonNow');active=el}
-  if(ac.currentTime<tracks[tracks.length-1][1])frame13=requestAnimationFrame(step)
-  else clearPlayhead13()
- }
- step()
+function finishPlayer13(message){
+ player.session13=null;
+ player.live=[];
+ clearPlayhead13();
+ if(player.button?.isConnected)player.button.setAttribute('aria-pressed','false');
+ player.button=null;
+ if(!$('listening'))return;
+ $('soundNow13').textContent='';
+ $('soundPause').hidden=true;$('soundPause').textContent='暂停';
+ $('soundStop').hidden=true;
+ $('soundStatus').textContent=message
 }
-async function audioContext13(){
+function stopAudio(hide=true){
+ player.token++;
+ for(const source of player.live){
+  source.onended=null;
+  try{source.stop()}catch(ex){}
+  try{source.disconnect()}catch(ex){}
+ }
+ finishPlayer13(hide?'':'已停止');
+ closeRates13();
+ if(hide&&$('listening'))$('listening').hidden=true
+}
+function failPlayback13(session,ex,index=1){
+ if(player.session13!==session)return;
+ stopAudio(false);
+ $('soundStatus').textContent=index>1?'播放中断':'无法播放';
+ $('soundNote').textContent=ex?.help13?ex.message:arts?.preview?'预览仅载入原版 300 条核验音频。':
+  (index>1?'第 '+index+' 个音节无法解码。':'')+'请检查系统的音频解码和播放设置，或重新打开应用。未调用外部服务。'
+}
+async function audioContext13(paused=false){
  const AC=window.AudioContext||window.webkitAudioContext;
  if(!AC)throw Error('当前系统不支持音频播放');
  if(!player.ctx||player.ctx.state==='closed')player.ctx=new AC();
  const ac=player.ctx;
- if(ac.state!=='running')await ac.resume();
+ if(paused&&ac.state==='running')await ac.suspend();
+ else if(!paused&&ac.state!=='running')await ac.resume();
  return ac
 }
 function secondsGap13(spec){
  return spec.plans?(spec.gap==null?.17:spec.gap):spec.ids[0][0]==='u'?.32:.06
 }
-async function playClips(spec){
- stopAudio();const token=player.token;
+async function playClips(spec,resume={index:0,offset:0,delay:0,paused:false}){
+ stopAudio(false);
  if(!spec||!spec.ids.length)return;
+ const session={spec,rate:player.rate,paused:resume.paused,ready:false,cursor:()=>resume};
+ player.session13=session;
  player.last=spec;player.button=spec.button;
- if(player.button)player.button.setAttribute('aria-pressed','true');
+ if(player.button?.isConnected)player.button.setAttribute('aria-pressed','true');
  const bar=$('listening');bar.hidden=false;movePlayer();
- const type=spec.ids[0][0],isManual=!!spec.plans,mixed=new Set(spec.ids.map(sexOf13)).size>1;
+ const type=spec.ids[0][0],isManual=!!spec.plans,mixed=!isManual&&new Set(spec.ids.map(sexOf13)).size>1;
  const g=isManual?spec.gender:sexOf13(spec.ids[0]);
  const sex=mixed?'男女声':vName13[g];
  $('soundKind').textContent=spec.verse?'诗词创作 · '+sex:isManual?'自主拟音 · '+sex:type==='u'||type==='j'?'SkTTS 1.0 Beta · '+sex:type==='g'?'AI 合成讲解 · MiniMax':'真人录音';
@@ -94,41 +106,13 @@ async function playClips(spec){
  $('soundSwitch').hidden=!isManual&&(g==null||mixed);
  $('soundSwitch').textContent='换'+(vName13[1-g]||'声');
  $('soundCaption').textContent=clip(spec.label||'',96);
- $('soundNote').textContent=(spec.note||'')+(player.rate!==1?'　慢放会降低音高。':'');
+ $('soundNote').textContent=spec.note||'';
  $('soundStatus').textContent='读取中';
- $('soundSpeed').textContent=player.rate===1?'1×':'0.8×';
+ $('soundStop').hidden=false;
+ paintRate13();
  try{
-  const ac=await audioContext13();if(token!==player.token)return;
-  let buf=[];
-  if(isManual&&spec.plans.length>6)return await queueLong13(spec,ac,token);
-  if(isManual)buf=await customBuffers13(spec,ac,token);
-  else{
-   for(let j=0;j<spec.ids.length;j+=4){
-    buf.push(...await Promise.all(spec.ids.slice(j,j+4).map(k=>decodeClip(k,ac))));
-    if(token!==player.token)return
-   }
-  }
-  if(token!==player.token)return;
-  if(buf.length!==spec.ids.length)throw Error('分段数不符');
-  let time=ac.currentTime+.045,played=0;const tracks=[],rate=player.rate;
-  $('soundPause').hidden=buf.length<2&&buf[0].b.duration<2;
-  $('soundStatus').textContent=buf.length===1?'播放中':'1 / '+buf.length;
-  for(const {b,trim}of buf){
-   const item=ac.createBufferSource();item.buffer=b;item.playbackRate.value=rate;item.connect(ac.destination);
-   item.onended=()=>{
-    if(token!==player.token)return;
-    try{item.disconnect()}catch(ex){}
-    if(++played<buf.length){$('soundStatus').textContent=(played+1)+' / '+buf.length;return}
-    player.live=[];$('soundStatus').textContent='已播完';clearPlayhead13();$('soundPause').hidden=true;
-    if(player.button?.isConnected)player.button.setAttribute('aria-pressed','false');player.button=null
-   };
-   tracks.push([time,time+(b.duration-trim)/rate]);player.live.push(item);item.start(time,trim);
-   time+=(b.duration-trim)/rate+gapAfter13(spec,tracks.length-1)
-  }
-  playhead13(spec,ac,tracks,token,rate)
- }catch(ex){
-  if(token!==player.token)return;
-  stopAudio(false);$('soundStatus').textContent='无法播放';
-  $('soundNote').textContent=ex&&ex.help13?ex.message:arts?.preview?'预览仅载入原版 300 条核验音频。':'请检查系统的音频解码和播放设置，或重新打开应用。未调用外部服务。'
- }
+  const ac=await audioContext13(resume.paused);
+  if(session!==player.session13)return;
+  await queueClips13(session,ac,resume)
+ }catch(ex){failPlayback13(session,ex)}
 }

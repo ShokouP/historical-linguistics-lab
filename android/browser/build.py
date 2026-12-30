@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # Copyright (c) 一安 (ShokouP)
-"""Build the public HanZang 1.3.0 offline HTML from the approved Android payload."""
+"""Build the public HanZang 1.3.x offline HTML from the approved Android payload."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ANDROID = HERE.parent
 RELEASE = ANDROID / "release"
-OUTPUT = ANDROID.parent / "dist" / "HanZang-open-1.3.0.html"
+VERSIONS = ("1.3.0", "1.3.1")
 # The digest covers sorted, compact JSON, so checkout line endings do not matter.
 PUBLIC_DATA = "84dd48c977eed85675ae6a5b9878f770bffaba2ef1dfd141d455dd97d01dd9a3"
 READER_FILES = {"atlas.js", "atlas.css", "index.html", "fflate.js", "lamejs.js", "lame-source.zip"}
@@ -49,7 +49,7 @@ def b64(data):
 
 
 def once(text, old, new):
-    require(text.count(old) == 1, f"Unexpected 1.3.0 reader layout near {old[:55]!r}")
+    require(text.count(old) == 1, f"Unexpected 1.3.x reader layout near {old[:55]!r}")
     return text.replace(old, new, 1)
 
 
@@ -112,7 +112,7 @@ def validate_public(read):
         require(archive.testzip() is None, "Damaged LAME source archive")
 
 
-def adapt_atlas(script):
+def adapt_atlas(script, version):
     match = re.search(r"^const COUNT = (\{[^\n]+\});$", script, re.M)
     require(match, "Missing app inventory")
     counts = json.loads(match[1])
@@ -140,7 +140,7 @@ def adapt_atlas(script):
                   'nativeSend("data", bytes)')
     script = script.replace("nativeSend(", "webWrite13(")
     replacements = {
-        "安卓离线版 1.3.0 高频字版": "公开离线网页版 1.3.0 高频字版",
+        f"安卓离线版 {version} 高频字版": f"公开离线网页版 {version} 高频字版",
         "收藏保存在本机应用内。卸载前请导出备份。":
             "收藏保存在当前浏览器。移动、改名或清理浏览器数据前，请导出 JSON 备份。诗稿不在收藏备份内。",
         "按手机返回键可关闭详情或回到上一次查询。导出与备份时，可在系统文件选择器里指定保存位置。":
@@ -158,7 +158,7 @@ def adapt_atlas(script):
             "请检查浏览器的音频解码和播放权限，或重新打开本页。",
         "采样率不一致，请重新打开应用。": "采样率不一致，请重新打开本页。",
         "未能准备 MP3。请重新打开应用后再试。": "未能准备 MP3。请重新打开本页后再试。",
-        " | 汉藏语言对照大全\";": " | 汉藏语言对照大全 · 1.3.0 公开离线网页\";",
+        " | 汉藏语言对照大全\";": f" | 汉藏语言对照大全 · {version} 公开离线网页\";",
     }
     for before, after in replacements.items():
         script = once(script, before, after)
@@ -185,13 +185,13 @@ def stylesheet(read):
     return css
 
 
-def html_parts(read):
+def html_parts(read, version):
     html = read("index.html").decode("utf-8")
     scripts = [
         ("fflate", read("fflate.js").decode("utf-8")),
         ("lamejs", read("lamejs.js").decode("utf-8")),
         ("browser-io", (HERE / "browser.js").read_text(encoding="utf-8-sig")),
-        ("atlas", adapt_atlas(read("atlas.js").decode("utf-8"))),
+        ("atlas", adapt_atlas(read("atlas.js").decode("utf-8"), version)),
     ]
     require(all("</script" not in text.lower() and "\r" not in text for _, text in scripts),
             "A script cannot be embedded safely")
@@ -205,9 +205,9 @@ def html_parts(read):
                           '<meta http-equiv="x-dns-prefetch-control" content="off">', html)
     require(count == 1, "Missing security policy")
     html = once(html, '<link rel="stylesheet" href="atlas.css">', '<style>' + stylesheet(read) + '</style>')
-    html = once(html, '1.3.0 离线点读版</title>', '1.3.0 公开离线网页版</title>')
+    html = once(html, f'{version} 离线点读版</title>', f'{version} 公开离线网页版</title>')
     html = once(html, '公 开 点 读 版', '公 开 离 线 网 页')
-    html = once(html, '安卓离线版 1.3.0', '公开离线网页版 1.3.0')
+    html = once(html, f'安卓离线版 {version}', f'公开离线网页版 {version}')
     html = once(html, '<main id="out"', '<p id="webNotice13" role="status" hidden></p>\n<main id="out"')
     html = once(html, '</footer>', LAME_BUTTON + '<a id="webRetry13" hidden download></a></footer>')
     html = once(html, '正在打开本地词表…', '正在打开页内词表和音库…')
@@ -232,14 +232,18 @@ def build(args):
     if assets and (assets.parent / 'HanZang.apk').is_file():
         apk = assets.parent / 'HanZang.apk'
     manifest = public_manifest(manifest_path)
-    output = args.output.resolve()
-    require(output.suffix.lower() == ".html", "An HTML output path is required")
-    if assets:
-        require(not output.is_relative_to(assets.resolve()), "Keep the HTML outside the Android assets")
     with ExitStack() as stack:
         read = asset_reader(stack, manifest, assets, apk)
         validate_public(read)
-        start, tail = html_parts(read)
+        index = read("index.html").decode("utf-8")
+        matches = [v for v in VERSIONS if f"{v} 离线点读版</title>" in index]
+        require(len(matches) == 1, "Use the public HanZang 1.3.0 or 1.3.1 APK")
+        version = matches[0]
+        output = (args.output or ANDROID.parent / "dist" / f"HanZang-open-{version}.html").resolve()
+        require(output.suffix.lower() == ".html", "An HTML output path is required")
+        if assets:
+            require(not output.is_relative_to(assets.resolve()), "Keep the HTML outside the Android assets")
+        start, tail = html_parts(read, version)
         output.parent.mkdir(parents=True, exist_ok=True)
         temp = tempfile.NamedTemporaryFile(dir=output.parent, prefix=".hanzang-", suffix=".part", delete=False)
         path = Path(temp.name)
@@ -257,7 +261,7 @@ def build(args):
     with output.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
-    print(f"Public 1.3.0 · {len(manifest)} verified data blocks · {len(FONTS)} fonts")
+    print(f"Public {version} · {len(manifest)} verified data blocks · {len(FONTS)} fonts")
     print(f"{output} · {output.stat().st_size:,} bytes")
     print(f"SHA-256 {digest.hexdigest()}")
 
@@ -269,7 +273,7 @@ def main():
     inputs.add_argument("--assets", type=Path, default=RELEASE / "assets",
                         help="Extracted asset directory (default: android/release/assets)")
     parser.add_argument("--manifest", type=Path, help="Override public manifest location")
-    parser.add_argument("--output", type=Path, default=OUTPUT, help="Target HTML in dist/")
+    parser.add_argument("--output", type=Path, help="Output HTML (default in dist/, named by APK version)")
     try:
         build(parser.parse_args())
     except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:

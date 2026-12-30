@@ -16,6 +16,7 @@ function commit13(mode){
  if(words&&!isSource13(words))return notice('请填汉字、句子或留空。');
  const q=Array.from(words).filter(isHan).join('');
  const data={...remembered13(),name,memo,uid,q};
+ if(q!==Array.from(state.q||'').filter(isHan).join(''))delete data.unpaired;
  let value=serialize(data);
  const items=mode==='same'&&old?favorites.map(x=>x===old?value:x):[value,...favorites];
  const json=JSON.stringify(items);
@@ -36,7 +37,7 @@ function listShelf13(){
 }
 function gap13(){return pause13(state.gap)}
 function intervalDialog13(){
- modal('音节间隔','<p>选择逐音节试听和导出时的停顿。每个音节本身的发音速度保持不变。</p>'+
+ modal('音节间隔','<p>下方为原速时的停顿。试听和 MP3 会按各自所选倍速同步调整读音和停顿。</p>'+
  segment13('Gap',[['short','紧凑 60 ms'],['mid','常规 180 ms'],['wide','对听 380 ms']],state.gap||'mid','gaps13')+
  '<p class="xNote13">连续试听保留各音节标出的调值，未模拟自然变调。</p>')
 }
@@ -102,28 +103,28 @@ function labAction13(a,v,el){
  if(a==='Insert'){enterSymbol13(v);$('kprev13').innerHTML=raw(value13());return}
  if(a==='Key')return enterSymbol13(v);
  if(a==='Play'||a==='Solo')return playManual13(a==='Solo',el);
- if(a==='Mp3')return exportMp313();
+ if(a==='Mp3')return chooseMp313();
  if(a==='StartHere')return playManual13(false,el,true);
  if(a==='UseParts')return applyParts13();
  if(a==='Tone')return replaceTone13(v);
  if(a==='Pick'){
-  if(player.live.length)stopAudio();selected13=+v;const a=$('ipa13');
+  if(player.session13||!$('listening').hidden)stopAudio();selected13=+v;const a=$('ipa13');
   if(a){
    const re=/[^\s,，、；;。·]+/g;let m,i=0;
    while((m=re.exec(a.value))){if(i===selected13){a.setSelectionRange(m.index,m.index+m[0].length);break}i++}
   }
   return refreshInput13()
  }
- if(a==='Original'&&state.base)return assign13(state.base.split(/\s+/),0);
+ if(a==='Original'&&state.base){restoreAlignment13();return assign13(state.base.split(/\s+/),0)}
  if(a==='Reset')return assign13([],0);
  const x=texts13(),i=selected13;
- if(a==='Remove'){x.splice(i,1);return assign13(x,i)}
+ if(a==='Remove'){invalidateAlignment13();x.splice(i,1);return assign13(x,i)}
  if(a==='Repeat'||a==='Add'){
-  const at=a==='Repeat'?i+1:x.length;
+  invalidateAlignment13();const at=a==='Repeat'?i+1:x.length;
   x.splice(at,0,a==='Repeat'?x[i]:'a');return assign13(x,at)
  }
  if(a==='Left'||a==='Right'){
   const other=i+(a==='Right'?1:-1);
-  if(other>=0&&other<x.length){[x[other],x[i]]=[x[i],x[other]];return assign13(x,other)}
+  if(other>=0&&other<x.length){invalidateAlignment13();[x[other],x[i]]=[x[i],x[other]];return assign13(x,other)}
  }
 }

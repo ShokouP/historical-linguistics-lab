@@ -86,7 +86,7 @@ function poemView13(){
 }
 function studioView13(Q){
  const page=['index','poem','freq'].includes(state.view)?state.view:'series';
- return '<div class="desk13"><div class="deskTitle13"><div><h1>试听室</h1><span>SkTTS 1.0 Beta</span></div>'+vox13()+'</div>'+
+ return '<div class="desk13"><div class="deskTitle13"><div><h1>试听室</h1><span>SkTTS 1.0 Beta</span></div><div class="studyVoice13">'+vox13()+ratePicker13()+'</div></div>'+
  segment13('S_View',[['series','分组对听'],['index','三百音'],['poem','古诗试读'],['freq','五千字']],page,'deskModes13 studioTabs13')+
  (page==='freq'?freqPage13():page==='index'?indexPage13():page==='poem'?poemView13():series13())+
  '<div class="xEnd13">'+xbtn13('Draft',artIcon13('pen')+'自主拟音','','light13')+jump('verse','','诗词创作','xBtn13 light13')+xbtn13('VoiceInfo','音源与许可','','light13')+'</div></div>'
